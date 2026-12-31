@@ -1,0 +1,173 @@
+/* UIFrame. MIT licence. */
+/* The layout answers to the room the bar is given, not to the window. */
+.frame { container-type: inline-size; width: 100%; min-width: 0; }
+/* The menu sits at the end of the page, outside the bar, so both carry the same values. */
+.bar, .pop {
+  --paper: var(--uf-surface);
+  --floating: var(--uf-raised);
+  --line: var(--uf-line);
+  --ink: var(--uf-ink);
+  --soft: var(--uf-ink-3);
+  --caption: var(--uf-ink-2);
+  --rollover: var(--uf-muted);
+  --blue: var(--uf-accent);
+  --wash: var(--uf-wash);
+  --cast: var(--uf-shadow-3);
+  --hit: 32px;
+  --remove: 24px;
+  --back: 28px;
+  color: var(--ink);
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: 16px;
+  background-color: var(--paper);
+  border: solid 1px var(--line);
+  padding: 12px 16px;
+  border-radius: var(--uf-r-panel);
+}
+.flush { border: 0; border-radius: 0; padding: 0; background: none; }
+.lead { grid-template-columns: minmax(180px, 240px) minmax(0, 1fr) max-content; gap: 12px; }
+.lead .chips { min-height: var(--uf-h-md); }
+.lead .actions { min-height: var(--uf-h-md); }
+.leading { min-width: 0; }
+
+.bar button, .pop button {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 14px;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+
+.bar button:focus-visible, .pop button:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.bar button:active, .pop button:active { scale: var(--uf-press); }
+.actions, .chips, .chip, .title, .bar button, .pop button, .list small {
+  display: flex;
+  align-items: center;
+}
+.chips {
+  flex-wrap: wrap;
+  position: relative;
+  min-height: var(--hit);
+  gap: 8px;
+}
+.chip {
+  min-height: var(--hit);
+  max-width: 100%;
+  border-radius: 14px;
+  background-color: color-mix(in oklab, var(--blue) var(--wash), var(--paper));
+  border: solid 1px color-mix(in oklab, var(--line) 80%, var(--blue));
+  font-size: 12px;
+  color: var(--caption);
+  padding-inline: 12px 8px;
+  gap: 8px;
+}
+.chip > span, .empty, .list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chip strong { font-weight: 500; color: var(--blue); animation: change 150ms ease; }
+.chip button, .title button {
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.chip button { width: var(--remove); color: var(--blue); }
+.empty { color: var(--soft); font-size: 13px; }
+.actions, .pop {
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: -.005em;
+}
+.actions {
+  gap: 12px;
+  justify-content: flex-end;
+}
+.bar .reset, .bar .add {
+  padding-inline: 12px;
+  white-space: nowrap;
+  min-height: var(--hit);
+  letter-spacing: inherit;
+}
+.bar .reset { color: var(--soft); }
+.bar .add {
+  border: solid 1px var(--line);
+  font-weight: 500;
+  gap: 8px;
+}
+.add[aria-expanded=true] { opacity: 0; pointer-events: none; }
+.pop {
+  z-index: var(--uf-z-pop);
+  box-sizing: border-box;
+  background: var(--floating);
+  box-shadow: var(--cast), inset 0 0 0 1px var(--line);
+  width: min(256px, calc(100vw - 32px));
+  border-radius: 20px;
+  padding: 6px;
+  outline: none;
+  animation: grow var(--uf-considered) var(--uf-ease-enter);
+}
+.title {
+  gap: 2px;
+  font-weight: 500;
+  padding-inline-start: 10px;
+  min-height: var(--hit);
+}
+.title button { width: var(--back); margin-left: -6px; color: var(--caption); }
+.list {
+  overflow-y: auto;
+  max-height: min(320px, 55vh);
+  margin-top: 2px;
+  outline: none;
+}
+.list button {
+  min-height: var(--hit);
+  width: 100%;
+  padding-inline: 10px;
+  gap: 10px;
+  letter-spacing: inherit;
+}
+.list small {
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+  gap: 6px;
+}
+.list button:focus { background: color-mix(in oklab, var(--ink) 6%, transparent); outline: none; }
+.list button[aria-checked=true], .list button[aria-checked=true] svg { color: var(--blue); }
+@keyframes grow { from { opacity: .7; transform: scale(.43, .22); } }
+@keyframes change { from { opacity: .4; } }
+@media (hover: hover) and (pointer: fine) {
+  .chip button:hover { background-color: var(--line); }
+  .bar :is(.reset, .add):hover, .title button:hover { background-color: var(--rollover); color: var(--ink); }
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .bar, .pop { --hit: var(--uf-tap); --remove: 32px; --back: var(--uf-tap); }
+  /* Chips stay lighter than the buttons. The area a finger can hit is 44px, which rows 8px apart leave free. */
+  .chip { min-height: 36px; gap: 0; padding-inline-end: 0; }
+  .chip button { position: relative; }
+  .chip button::after { content: ""; position: absolute; inset: calc((var(--remove) - var(--uf-tap)) / 2); }
+}
+@container (max-width: 760px) {
+  .lead { grid-template-columns: minmax(0, 1fr) max-content; }
+  .lead .leading { grid-column: 1 / -1; }
+}
+@container (max-width: 480px) {
+  .bar { grid-template-columns: minmax(0, 1fr); }
+  .lead .actions { justify-content: space-between; }
+  .lead .chips:has(> .empty:only-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar button, .pop, .pop button, .chip strong { animation: none; transition: none; }
+  .bar button:active, .pop button:active { scale: 1; }
+}

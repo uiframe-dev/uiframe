@@ -1,0 +1,1 @@
+.frame { box-sizing: border-box; width: 100%; min-width: 0; padding: clamp(16px, 4vw, 28px); border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }

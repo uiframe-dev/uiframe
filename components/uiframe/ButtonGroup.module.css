@@ -1,0 +1,105 @@
+/* UIFrame. MIT licence. */
+.group {
+  --size: var(--uf-h-md);
+  --pad: 14px;
+  --rule: var(--uf-line);
+  --glow: var(--uf-muted);
+  --glow-press: color-mix(in oklab, var(--uf-muted), var(--uf-line-strong) 45%);
+  --quiet: var(--uf-ink-2);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.group::-webkit-scrollbar { display: none; }
+.sm { --size: var(--uf-h-sm); --pad: 12px; }
+.solid {
+  --rule: color-mix(in oklab, var(--uf-on-fill) 26%, transparent);
+  --glow: color-mix(in oklab, var(--uf-fill) calc(100% - var(--uf-step-amount)), var(--uf-step));
+  --glow-press: color-mix(in oklab, var(--uf-fill) calc(100% - var(--uf-step-amount) * 2), var(--uf-step));
+  --quiet: currentColor;
+  border-color: var(--uf-fill);
+  background: var(--uf-fill);
+  color: var(--uf-on-fill);
+}
+.vertical { flex-direction: column; overflow: visible; }
+.group[aria-disabled] { opacity: .52; }
+
+/* The box follows the segment exactly; the visible shape sits inside it, clear of the border. */
+.highlight { position: absolute; z-index: 0; inset: 0 auto auto 0; pointer-events: none; }
+.highlight::before { content: ""; position: absolute; inset: 3px; border-radius: calc(var(--uf-r-control) - 4px); background: var(--glow); transition: background-color var(--uf-fast) var(--uf-ease); }
+.highlight[data-pressed]::before { background: var(--glow-press); }
+
+.segment {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  box-sizing: border-box;
+  min-width: calc(var(--size) - 2px);
+  height: calc(var(--size) - 2px);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 var(--pad);
+  border: 0;
+  border-radius: calc(var(--uf-r-control) - 2px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.segment:focus-visible { outline: var(--uf-focus); outline-offset: -3px; }
+.solid .segment:focus-visible { outline-color: var(--uf-on-fill); }
+.segment:is(:disabled, [aria-disabled]) { cursor: not-allowed; }
+.segment[aria-disabled]:not(:disabled) .content { opacity: .45; }
+.bare { width: calc(var(--size) - 2px); padding: 0; }
+.more { width: calc(var(--size) - 6px); min-width: 0; color: var(--quiet); }
+.vertical .segment { width: 100%; }
+.vertical .segment:not(.bare) { justify-content: flex-start; }
+
+.segment + .segment::before {
+  content: "";
+  position: absolute;
+  inset: 9px auto 9px 0;
+  width: 1px;
+  margin-inline-start: -.5px;
+  background: var(--rule);
+  transition: opacity var(--uf-fast) var(--uf-ease);
+}
+.vertical .segment + .segment::before { inset: 0 9px auto; width: auto; height: 1px; margin: -.5px 0 0; }
+.segment[data-quiet]::before { opacity: 0; }
+
+/* A press moves the content, never the joined surface. */
+.content { display: inline-flex; align-items: center; transition: scale var(--uf-standard) var(--uf-ease); }
+.segment:active:not([aria-disabled]) .content { scale: var(--uf-press); }
+.lone > span { gap: 0; }
+.value { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+.chevron { transition: rotate var(--uf-standard) var(--uf-ease); }
+.more[aria-expanded="true"] { color: inherit; }
+.more[aria-expanded="true"] .chevron { rotate: 180deg; }
+
+@media (pointer: coarse) {
+  .group { --size: calc(var(--uf-tap) + 2px); }
+  .more { width: var(--uf-tap); }
+}

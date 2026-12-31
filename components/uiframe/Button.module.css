@@ -1,0 +1,102 @@
+/* UIFrame. MIT licence. */
+.button {
+  --size: var(--uf-h-md);
+  --face: var(--uf-surface);
+  --edge: color-mix(in oklab, var(--uf-line) 65%, var(--uf-surface));
+  --text: var(--uf-ink);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size);
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--edge);
+  border-radius: var(--uf-r-control);
+  background: var(--face);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--uf-text-sm);
+  font-weight: 500;
+  line-height: var(--uf-leading);
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--uf-fast) var(--uf-ease),
+    border-color var(--uf-fast) var(--uf-ease),
+    color var(--uf-fast) var(--uf-ease),
+    scale var(--uf-standard) var(--uf-ease);
+}
+.button:focus-visible { outline: 2px solid var(--uf-accent); outline-offset: 2px; }
+.button:active:not(:disabled, [aria-disabled="true"], [data-loading], [aria-haspopup]) { scale: var(--uf-press); transition-duration: var(--uf-instant); }
+
+.sm { --size: var(--uf-h-sm); padding-inline: 12px; border-radius: calc(var(--uf-r-control) - 1px); }
+.lg { --size: var(--uf-h-lg); padding-inline: 18px; }
+.icon { width: var(--size); height: var(--size); padding: 0; }
+
+.primary { --face: var(--uf-fill); --edge: var(--uf-fill); --text: var(--uf-on-fill); }
+.ghost { --face: transparent; --edge: transparent; --text: var(--uf-ink-2); }
+.danger { --text: var(--uf-red); }
+
+.button:is(:disabled, [aria-disabled="true"]:not([data-loading])) { cursor: not-allowed; }
+.primary:is(:disabled, [aria-disabled="true"]:not([data-loading])) { opacity: .52; }
+.secondary:is(:disabled, [aria-disabled="true"]:not([data-loading])), .danger:is(:disabled, [aria-disabled="true"]:not([data-loading])) { --face: var(--uf-muted); --edge: var(--uf-line); --text: var(--uf-ink-3); }
+.danger:is(:disabled, [aria-disabled="true"]:not([data-loading])) { --text: color-mix(in oklab, var(--uf-red) 55%, var(--uf-muted)); }
+.ghost:is(:disabled, [aria-disabled="true"]:not([data-loading])) { --text: var(--uf-ink-3); }
+.button[data-loading] { cursor: progress; }
+
+.slot { position: relative; display: inline-flex; min-width: 0; justify-content: center; transition: opacity var(--uf-fast) var(--uf-ease); }
+.label, .leaving { display: inline-flex; flex: none; align-items: center; gap: 8px; }
+.label { animation: arrive var(--uf-standard) var(--uf-ease-enter); }
+.leaving { position: absolute; top: 50%; left: 50%; width: max-content; translate: -50% -50%; pointer-events: none; }
+.label svg, .leaving svg { flex: none; }
+[data-loading] .slot { opacity: 0; }
+
+.spinner {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: turn .7s linear infinite, settle var(--uf-standard) var(--uf-ease-enter);
+}
+
+@keyframes arrive { from { opacity: 0; } }
+@keyframes settle { from { opacity: 0; scale: .7; } }
+@keyframes turn { to { rotate: 360deg; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled, [aria-disabled="true"]) {
+    --face: color-mix(in oklab, var(--uf-fill) calc(100% - var(--uf-step-amount)), var(--uf-step));
+    --edge: var(--face);
+  }
+  .secondary:hover:not(:disabled, [aria-disabled="true"]), .danger:hover:not(:disabled, [aria-disabled="true"]) {
+    --face: color-mix(in oklab, var(--uf-surface) calc(100% - var(--uf-step-amount) / 2), var(--uf-step));
+    --edge: color-mix(in oklab, var(--uf-line) calc(100% - var(--uf-step-amount)), var(--uf-step));
+  }
+  .ghost:hover:not(:disabled, [aria-disabled="true"]) {
+    --face: color-mix(in oklab, var(--uf-surface) calc(100% - var(--uf-step-amount) / 2), var(--uf-step));
+    --text: var(--uf-ink);
+  }
+}
+
+/* Touch: the visible size stays, the tap target grows to 44px. Icon buttons grow for real so neighbours never overlap. */
+@media (pointer: coarse) {
+  .button::after { content: ""; position: absolute; inset: min(0px, (100% - 44px) / 2); }
+  .icon { --size: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .slot { transition: none; }
+  .label { animation: none; }
+  .spinner { animation: turn .7s linear infinite; }
+}

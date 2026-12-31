@@ -1,0 +1,5 @@
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; width: 100%; min-height: 340px; }
+.list { margin: 0; padding: 4px 0; list-style: none; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 10px 16px; }
+.list li + li { border-top: 1px solid var(--uf-line-soft); }
+.list small { color: var(--uf-ink-2); font-size: var(--uf-text-xs); }

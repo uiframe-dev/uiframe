@@ -1,0 +1,62 @@
+/* UIFrame. MIT licence. */
+.root {
+  display: inline-flex;
+  vertical-align: top;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.root[data-disabled] { color: var(--uf-ink-3); cursor: not-allowed; }
+
+.box { position: relative; flex: none; width: 18px; height: 18px; }
+/* The real input is invisible but stays on top, a little larger than the square, so a bare box is easy to hit. */
+.input { position: absolute; z-index: 1; inset: -7px; width: 32px; height: 32px; margin: 0; opacity: 0; cursor: inherit; }
+
+.square {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 1px solid color-mix(in oklab, var(--uf-ink-3) 45%, var(--uf-line-strong));
+  border-radius: 6px;
+  background: var(--uf-surface);
+  color: var(--uf-on-fill);
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease),
+    scale var(--uf-standard) var(--uf-ease);
+}
+.square svg { position: absolute; inset: -1px; display: block; }
+.square[data-on] { border-color: var(--uf-fill); background: var(--uf-fill); }
+.input[aria-invalid="true"] + .square:not([data-on]) { border-color: var(--uf-red); }
+.input[aria-invalid="true"] + .square[data-on] { box-shadow: 0 0 0 2px var(--uf-surface), 0 0 0 3px var(--uf-red); }
+.input:focus-visible + .square { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.root:active:not([data-disabled]) .square { scale: var(--uf-press); }
+.input:disabled + .square { border-color: var(--uf-line-strong); background: var(--uf-muted); color: var(--uf-ink-3); }
+
+.copy { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.label { font-weight: 500; }
+.description { display: flex; gap: 6px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.description svg { flex: none; margin-top: calc((1.45em - 14px) / 2); }
+.description span { min-width: 0; }
+/* An invalid box turns its second line into the reason, so the problem is said with an icon and words, not only by the red edge. */
+.description[data-invalid] { color: var(--uf-red); }
+
+@media (hover: hover) and (pointer: fine) {
+  .root:hover:not([data-disabled]) .input:not([aria-invalid="true"]) + .square:not([data-on]) { border-color: var(--uf-ink-3); }
+  .root:hover:not([data-disabled]) .square[data-on] {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--uf-fill) calc(100% - var(--uf-step-amount)), var(--uf-step));
+  }
+}
+@media (pointer: coarse) {
+  .input { inset: -13px; width: 44px; height: 44px; }
+  .root:has(.copy) { padding-block: calc((var(--uf-tap) - 1.45em) / 2); }
+}
+@media (prefers-reduced-motion: reduce) { .square { transition: none; } }

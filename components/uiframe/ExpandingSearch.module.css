@@ -1,0 +1,158 @@
+/* UIFrame. MIT licence. */
+/* The root is the lane the field may grow into. An idle lane lets presses through to whatever sits under it. */
+.root {
+  --size: var(--uf-h-md);
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: var(--size);
+  height: var(--size);
+  font-size: var(--uf-text-sm);
+  letter-spacing: var(--uf-tracking);
+  pointer-events: none;
+}
+.root[data-anchor="start"] { justify-content: flex-start; }
+.root[data-anchor="center"] { justify-content: center; }
+.shell {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  max-width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink-2);
+  pointer-events: auto;
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease),
+    color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.shell[data-open] { border-color: var(--uf-line-strong); }
+.shell:has(> .input:focus) { border-color: var(--uf-accent); color: var(--uf-accent); }
+.shell:has(> .trigger:focus-visible) { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.shell:not([data-open]):has(> .trigger:active) { scale: var(--uf-press); }
+.trigger { position: absolute; z-index: 1; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.trigger:focus-visible { outline: none; }
+.trigger[inert] { display: none; }
+.lead { position: absolute; top: calc(50% - 8px); left: calc(var(--size) / 2 - 9px); display: grid; place-items: center; width: 16px; height: 16px; pointer-events: none; }
+.spinner {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: turn .7s linear infinite;
+}
+.input {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 38px 0 var(--size);
+  border: 0;
+  background: transparent;
+  color: var(--uf-ink);
+  font: inherit;
+  font-size: var(--uf-text-field);
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+  outline: none;
+  transition: opacity var(--uf-fast) var(--uf-ease);
+}
+.input[inert] { opacity: 0; }
+.input::placeholder { color: var(--uf-ink-3); opacity: 1; }
+.clear {
+  position: absolute;
+  top: calc(50% - 13px);
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uf-r-small);
+  background: transparent;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+  animation: arrive var(--uf-standard) var(--uf-ease-enter);
+  -webkit-tap-highlight-color: transparent;
+}
+.clear:focus-visible { outline: var(--uf-focus); outline-offset: -1px; }
+
+.panel {
+  z-index: var(--uf-z-pop);
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+/* Long result sets scroll inside the panel instead of running down the page. */
+.list {
+  display: grid;
+  gap: 4px;
+  max-height: min(352px, 60vh);
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  transition: opacity var(--uf-fast) var(--uf-ease);
+}
+.list[data-busy] { opacity: .5; }
+.head { padding: 8px 10px 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: calc(var(--uf-r-panel) - 6px);
+  color: var(--uf-ink);
+  cursor: pointer;
+  scroll-margin-block: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* One highlight that travels from option to option, behind the icon and the words. */
+.glow { position: absolute; z-index: 0; inset: 0; background: var(--uf-accent-soft); pointer-events: none; }
+.icon, .words { position: relative; z-index: 1; }
+.icon { display: grid; flex: none; place-items: center; width: 18px; color: var(--uf-ink-3); }
+.option[data-active] .icon { color: var(--uf-accent); }
+.words { display: grid; min-width: 0; }
+.title, .meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.title mark { background: none; color: var(--uf-accent); font-weight: 500; }
+.meta { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.empty { padding: 14px 16px 16px; }
+.empty p { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.empty span { color: var(--uf-ink-2); font-size: var(--uf-text-xs); }
+
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes arrive { from { opacity: 0; } }
+@keyframes breathe { 50% { opacity: .4; } }
+@media (hover: hover) and (pointer: fine) {
+  .shell:not([data-open]):hover { background: var(--uf-muted); color: var(--uf-ink); }
+  .clear:hover { background: var(--uf-hover); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .root { --size: var(--uf-tap); }
+  .clear { top: -1px; right: -1px; width: var(--uf-tap); height: var(--uf-tap); }
+  .input { padding-right: var(--uf-tap); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: breathe 1.6s ease-in-out infinite; }
+}

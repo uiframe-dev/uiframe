@@ -1,0 +1,44 @@
+/* UIFrame. MIT licence. */
+.root { min-width: 0; }
+
+.layer {
+  z-index: var(--uf-z-pop);
+  box-sizing: border-box;
+  padding: 5px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 15px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.option svg { flex: none; }
+.option[data-active] { background: color-mix(in oklab, var(--uf-ink) 6%, transparent); }
+.option[aria-selected="true"] { background: var(--uf-accent-soft); color: var(--uf-accent); font-weight: 500; }
+/* The moving highlight stays visible on the chosen row too. */
+.option[aria-selected="true"][data-active] { background: color-mix(in oklab, var(--uf-accent) 16%, var(--uf-raised)); }
+.option[aria-disabled="true"] { color: var(--uf-ink-3); cursor: not-allowed; text-decoration: line-through; opacity: .7; }
+/* Focus stays on the trigger; the list never shows a ring of its own. */
+.layer:focus-visible { outline: none; }
+.empty { margin: 0; padding: 10px 12px; color: var(--uf-ink-3); }
+
+@media (pointer: coarse) { .option { min-height: var(--uf-tap); } }

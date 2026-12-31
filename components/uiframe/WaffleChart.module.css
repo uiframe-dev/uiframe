@@ -1,0 +1,33 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; container-type: inline-size; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; justify-items: center; gap: 20px; min-width: 0; }
+.grid { width: 100%; max-width: 280px; }
+.cell, .mark { --round: 24%; --turn: 0deg; --fit: 1; background: color-mix(in oklab, var(--tone) 84%, var(--uf-surface)); border-radius: var(--round); rotate: var(--turn); }
+/* A shape for each category: block, disc, pierced block, diamond, frame. */
+.cell::after, .mark::after { position: absolute; inset: 32%; border-radius: 50%; background: var(--uf-surface); scale: 0; content: ""; }
+[data-shape="1"]:is(.cell, .mark) { --round: 50%; }
+[data-shape="3"]:is(.cell, .mark) { --round: 18%; --turn: 45deg; --fit: .76; }
+[data-shape="4"]:is(.cell, .mark)::after { inset: 24%; border-radius: 18%; }
+[data-shape="2"]:is(.cell, .mark)::after, [data-shape="4"]:is(.cell, .mark)::after { scale: 1; }
+.cell { position: absolute; top: 0; left: 0; opacity: 0; scale: .5; transition: translate 520ms var(--uf-ease) var(--wait), background-color 320ms var(--uf-ease) var(--wait), border-radius 320ms var(--uf-ease) var(--wait), rotate 320ms var(--uf-ease) var(--wait), opacity var(--uf-considered) var(--uf-ease) var(--wait), scale var(--uf-considered) var(--uf-ease) var(--wait); }
+.cell::after { transition: scale 320ms var(--uf-ease) var(--wait); }
+.grid[data-seen] .cell { opacity: 1; scale: var(--fit); }
+/* Dimming answers the pointer at once; only travel and entrance are staggered. */
+.grid[data-seen] .cell[data-dim] { opacity: .24; }
+.cell[data-cursor] { outline: 2px solid var(--uf-ink); outline-offset: 1px; }
+
+.legend { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; width: 100%; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.row { display: grid; width: 100%; min-height: 36px; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--uf-ink); font: inherit; font-size: var(--uf-text-sm); letter-spacing: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--uf-fast) var(--uf-ease); }
+.row:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.row[data-on] { background: var(--uf-hover); }
+.row[aria-pressed="true"] { background: var(--uf-accent-soft); }
+.row[aria-pressed="true"] .name { color: var(--uf-accent); font-weight: 500; }
+.mark { position: relative; width: 12px; height: 12px; scale: var(--fit); }
+.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.share { font-weight: 500; font-variant-numeric: tabular-nums; }
+.empty { position: relative; min-height: 160px; }
+
+@media (hover: hover) and (pointer: fine) { .row:not([aria-pressed="true"]):hover { background: var(--uf-hover); } }
+@media (pointer: coarse) { .row { min-height: var(--uf-tap); } }
+@container (min-width: 440px) { .body[data-legend] { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 32px; } }
+@media (prefers-reduced-motion: reduce) { .cell { opacity: 1; scale: var(--fit); transition: none; } .cell::after { transition: none; } }

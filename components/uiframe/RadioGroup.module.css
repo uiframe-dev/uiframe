@@ -1,0 +1,113 @@
+/* UIFrame. MIT licence. */
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.legend { margin: 0 0 8px; padding: 0; font-weight: 500; overflow-wrap: anywhere; }
+.hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.options { position: relative; display: grid; gap: 8px; }
+.inline { display: flex; flex-wrap: wrap; }
+.option {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.inline .option { padding: 8px 14px 8px 11px; }
+.option:has(.input:checked) { border-color: var(--uf-accent); background: var(--uf-accent-soft); }
+/* Once measured, a single highlight carries the choice and glides from row to row. It lies over the row and tints it. */
+.glide {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--uf-accent);
+  border-radius: var(--uf-r-control);
+  background: color-mix(in oklab, var(--uf-accent) var(--uf-wash), transparent);
+  pointer-events: none;
+  transition: translate var(--uf-considered) var(--uf-ease), width var(--uf-considered) var(--uf-ease), height var(--uf-considered) var(--uf-ease);
+}
+.glide[data-still] { transition: none; }
+.glide[data-off] { border-color: var(--uf-line-strong); background: none; }
+.options[data-glide] .option:has(.input:checked) { border-color: transparent; background: var(--uf-surface); }
+.options[data-glide] .option[data-disabled]:has(.input:checked) { background: var(--uf-muted); }
+.group[aria-invalid="true"] .option:not(:has(.input:checked)) { border-color: color-mix(in oklab, var(--uf-red) 55%, var(--uf-line)); }
+.option:has(.input:focus-visible) { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.option[data-disabled] { background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
+.option[data-disabled]:has(.input:checked) { border-color: var(--uf-line-strong); }
+
+/* Flush rows are plain text lines; only the mark carries the state. */
+.flush { gap: 12px; }
+.flush.inline { gap: 10px 20px; }
+.flush .option, .flush .option:has(.input:checked) { padding: 0; border: 0; border-radius: var(--uf-r-small); background: none; }
+
+.input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.mark {
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid color-mix(in oklab, var(--uf-ink-3) 45%, var(--uf-line-strong));
+  border-radius: 50%;
+  background: var(--uf-surface);
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease),
+    scale var(--uf-standard) var(--uf-ease);
+}
+.mark::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--uf-on-fill);
+  opacity: 0;
+  scale: .4;
+  transition: opacity var(--uf-fast) var(--uf-ease), scale var(--uf-considered) var(--uf-ease);
+}
+.input:checked + .mark { border-color: var(--uf-fill); background: var(--uf-fill); }
+.input:checked + .mark::after { opacity: 1; scale: 1; }
+.option:active:not([data-disabled]) .mark { scale: .94; }
+.input:disabled + .mark { border-color: var(--uf-line-strong); background: var(--uf-muted); }
+.input:disabled + .mark::after { background: var(--uf-ink-3); }
+
+.copy { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.label { font-weight: 500; }
+.description { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+
+.message { display: flex; gap: 6px; margin: 0; padding-top: 8px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.message[data-invalid] { color: var(--uf-red); }
+.message svg { flex: none; margin-top: calc((1.45em - 14px) / 2); }
+.message span { min-width: 0; overflow-wrap: anywhere; }
+
+@media (hover: hover) and (pointer: fine) {
+  .options:not(.flush) .option:hover:not([data-disabled], :has(.input:checked)) { background: var(--uf-muted); }
+  .flush .option:hover:not([data-disabled]) .input:not(:checked) + .mark { border-color: var(--uf-ink-3); }
+}
+@media (pointer: coarse) {
+  .option { min-height: var(--uf-tap); min-width: var(--uf-tap); }
+  .inline .option { padding-block: 12px; }
+  .flush { gap: 0; }
+  .flush .option, .flush .option:has(.input:checked) { padding-block: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .option, .glide, .mark, .mark::after { transition: none; }
+  .option:active:not([data-disabled]) .mark { scale: 1; }
+}

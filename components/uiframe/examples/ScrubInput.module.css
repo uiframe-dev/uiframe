@@ -1,0 +1,6 @@
+.panel { display: grid; gap: 16px; width: 100%; max-width: 320px; margin-inline: auto; padding: 18px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); font-size: var(--uf-text-sm); }
+.stage { display: grid; place-items: center; height: 132px; overflow: hidden; border-radius: 12px; background: var(--uf-muted); }
+.shape { background: var(--uf-fill); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.note { margin: 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); line-height: var(--uf-leading); }
+@media (max-width: 420px) { .panel { padding: 12px; } }

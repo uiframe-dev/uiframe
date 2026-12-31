@@ -1,0 +1,52 @@
+/* UIFrame. MIT licence. */
+.panel {
+  --tone: var(--uf-ink-2);
+  --tile: var(--uf-muted);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  text-align: center;
+}
+/* The frame carries the height while it moves; the flow inside always has its final size. */
+.frame { flex: none; width: 100%; min-width: 0; }
+.flow { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.md { padding: 40px 20px; }
+.sm { padding: 24px 16px; }
+.accent { --tone: var(--uf-accent); }
+.warning { --tone: var(--uf-amber); }
+.danger { --tone: var(--uf-red); }
+.accent, .warning, .danger { --tile: color-mix(in oklab, var(--tone) 8%, var(--uf-surface)); }
+
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--tile);
+  color: var(--tone);
+  animation: settle var(--uf-considered) var(--uf-ease-enter) both;
+  transition: background-color var(--uf-standard) var(--uf-ease), color var(--uf-standard) var(--uf-ease);
+}
+.sm .tile { margin-bottom: 10px; }
+.tile svg { display: block; }
+.swap { display: block; }
+.copy { max-width: 100%; overflow-wrap: anywhere; }
+.title { position: relative; margin: 0; font-size: var(--uf-text-md); font-weight: 500; line-height: inherit; text-wrap: balance; }
+.description { position: relative; max-width: 36ch; margin: 4px auto 0; color: var(--uf-ink-2); text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 100%; margin-top: 18px; }
+.sm .actions { margin-top: 14px; }
+
+@keyframes settle { from { opacity: 0; transform: scale(.92); } }
+@media (prefers-reduced-motion: reduce) { .tile { animation: none; } }

@@ -1,0 +1,47 @@
+/* UIFrame. MIT licence. */
+.shimmer { position: relative; }
+.plain { user-select: none; -webkit-user-select: none; }
+.stage { position: relative; display: inline-block; max-width: 100%; vertical-align: bottom; }
+/* While the width glides the line keeps to one row instead of rewrapping on the way. */
+.stage[data-moving] .label { max-width: none; white-space: nowrap; }
+
+.label {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.words { transition: color var(--uf-considered) var(--uf-ease); }
+[data-active] .words { color: color-mix(in oklab, currentColor 10%, var(--uf-ink-3)); }
+
+/* The same words in the full text colour, seen only through a soft band that travels from left to right. */
+.light {
+  --reach: 5em;
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg,
+    transparent,
+    color-mix(in oklab, currentColor 45%, transparent) 26%,
+    currentColor 44%, currentColor 56%,
+    color-mix(in oklab, currentColor 45%, transparent) 74%,
+    transparent);
+  background-repeat: no-repeat;
+  background-size: var(--reach) 100%;
+  background-position: calc(-1 * var(--reach)) 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: cross var(--sweep, 2.4s) linear infinite;
+}
+
+/* The last quarter of the loop is a pause with the light out of sight. */
+@keyframes cross {
+  from { background-position: calc(-1 * var(--reach)) 0; }
+  74%, to { background-position: calc(100% + var(--reach)) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) { .light { display: none; } }
+@media (forced-colors: active) { .light { display: none; } }

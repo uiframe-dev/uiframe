@@ -1,0 +1,8 @@
+/* UIFrame. MIT licence. */
+.icon { display: block; flex: none; overflow: visible; }
+.icon[data-name="heart"] { transition: color var(--uf-fast) var(--uf-ease); }
+.icon[data-name="heart"][data-active] { color: var(--uf-red); }
+/* Inside a mask light shows and dark hides. These two never reach the screen as colours. */
+.show { fill: canvas; stroke: none; color-scheme: light; }
+.hide { fill: canvastext; stroke: none; color-scheme: light; }
+.cut { stroke: canvastext; color-scheme: light; }

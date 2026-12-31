@@ -1,0 +1,8 @@
+.list { width: min(440px, 100%); box-sizing: border-box; margin: 0; padding: 4px 16px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); font-size: var(--uf-text-sm); list-style: none; }
+.list li { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.list li + li { border-top: 1px solid var(--uf-line-soft); }
+.list li > span:nth-child(2) { display: grid; min-width: 0; flex: 1; }
+.list b { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.list small { overflow: hidden; color: var(--uf-ink-2); font-size: var(--uf-text-xs); text-overflow: ellipsis; white-space: nowrap; }
+/* On a phone the button needs the room, so the decorative avatar steps aside and the names stay whole. */
+@media (max-width: 420px) { .list { padding-inline: 12px; } .list li > :first-child { display: none; } }

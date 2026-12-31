@@ -1,0 +1,38 @@
+/* UIFrame. MIT licence. */
+.reveal {
+  position: relative;
+  max-width: 24ch;
+  margin: 0;
+  color: var(--uf-ink);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.plain { user-select: none; -webkit-user-select: none; }
+.line { display: block; }
+
+/* The slot fades out just under the descenders, so a rising word surfaces softly instead of meeting a hard edge.
+   Padding and the equal negative margin give blur and overhangs room without moving the layout. */
+.slot {
+  --room: .18em;
+  display: inline-block;
+  max-width: calc(100% + 2 * var(--room));
+  margin: calc(-1 * var(--room)) calc(-1 * var(--room)) -.3em;
+  padding: var(--room) var(--room) .3em;
+  vertical-align: top;
+  mask-image: linear-gradient(to top, transparent, var(--uf-ink) .2em);
+}
+.word {
+  display: inline-block;
+  max-width: 100%;
+  animation: surface calc(var(--uf-considered) * 2.2) var(--uf-ease-enter) var(--start, 0s) backwards;
+}
+
+@keyframes surface { from { opacity: 0; filter: blur(5px); translate: 0 .42em; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .slot { mask-image: none; }
+  .word { animation: none; }
+}

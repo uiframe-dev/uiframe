@@ -1,0 +1,4 @@
+.demo { display: grid; width: min(100%, 480px); gap: 16px; color: var(--uf-ink); font-size: var(--uf-text-sm); }
+.card { min-width: 0; padding: 28px 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.title { margin: 0 0 16px; color: var(--uf-ink-2); text-align: center; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }

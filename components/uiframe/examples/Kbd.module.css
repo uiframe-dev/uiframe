@@ -1,0 +1,6 @@
+.card { width: 100%; max-width: 420px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); }
+.hero { display: grid; justify-items: center; gap: 12px; padding: 28px 20px 20px; border-bottom: 1px solid var(--uf-line-soft); }
+.hero p { margin: 0; color: var(--uf-ink-2); font-size: var(--uf-text-xs); }
+.list { margin: 0; padding: 8px 20px; list-style: none; }
+.list li { display: flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 12px; }
+.note { margin: 0; padding: 14px 20px 18px; border-top: 1px solid var(--uf-line-soft); color: var(--uf-ink-2); line-height: 1.8; }

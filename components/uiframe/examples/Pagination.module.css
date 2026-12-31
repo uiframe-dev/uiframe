@@ -1,0 +1,15 @@
+.stack { display: grid; gap: 20px; width: 100%; max-width: 560px; }
+.card { overflow: hidden; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.rows { margin: 0; padding: 0; list-style: none; font-size: var(--uf-text-sm); }
+.rows li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--uf-line-soft); }
+.rows span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rows span + span { color: var(--uf-ink-2); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  .rows li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+  .rows span { overflow: visible; overflow-wrap: anywhere; white-space: normal; }
+  .rows span:nth-child(2) { grid-area: 2 / 1 / auto / -1; font-size: var(--uf-text-xs); }
+}
+.foot { padding: 10px 8px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.pair > div { min-width: 0; }
+.caption { margin: 0 0 6px; color: var(--uf-ink-2); font-size: var(--uf-text-xs); }

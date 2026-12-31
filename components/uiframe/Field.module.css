@@ -1,0 +1,172 @@
+/* UIFrame. MIT licence. */
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.label {
+  margin-bottom: 6px;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.field[data-disabled] .label { color: var(--uf-ink-3); }
+.marked { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.marked > :first-child { min-width: 0; }
+.marker { flex: none; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; }
+
+.foot { display: flex; align-items: flex-start; gap: 12px; min-width: 0; font-size: var(--uf-text-xs); }
+.foot[data-reserved] { min-height: calc(var(--uf-text-xs) * var(--uf-leading) + 6px); }
+.slot { flex: 1; min-width: 0; }
+.flow { position: relative; display: flow-root; }
+/* The gap lives inside the clipped slot, so a closed message takes no space at all. */
+.message {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding-top: 6px;
+  color: var(--uf-ink-3);
+  font-size: var(--uf-text-xs);
+}
+.message[data-invalid] { color: var(--uf-red); }
+.message[data-tone="success"] { color: var(--uf-green); }
+.message svg { flex: none; margin-top: calc((1.45em - 14px) / 2); }
+.message span { min-width: 0; overflow-wrap: anywhere; }
+.roll { position: relative; display: inline-block; max-width: 100%; vertical-align: bottom; }
+.word { display: block; }
+.leaving { position: absolute; top: 0; left: 0; width: max-content; pointer-events: none; }
+
+.count {
+  position: relative;
+  flex: none;
+  padding-top: 6px;
+  color: var(--uf-ink-3);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.count[data-state="near"] { color: var(--uf-ink); }
+.count[data-state="over"] { color: var(--uf-red); }
+.digits { white-space: nowrap; }
+
+.control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--uf-h-md);
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font: inherit;
+  font-size: var(--uf-text-field);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  outline: none;
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease),
+    color var(--uf-fast) var(--uf-ease);
+}
+.control::placeholder { color: var(--uf-ink-3); opacity: 1; }
+.control:is(:read-only:not(select), [data-readonly]) { background: var(--uf-muted); color: var(--uf-ink-2); opacity: 1; }
+.control:disabled { cursor: not-allowed; }
+.control:disabled:not([data-readonly]) { background: var(--uf-muted); opacity: .55; }
+.control:focus { border-color: var(--uf-accent); }
+.control[aria-invalid="true"] { border-color: var(--uf-red); }
+/* An invalid field keeps its red edge; a second hairline shows where the caret is. */
+.control[aria-invalid="true"]:focus { box-shadow: inset 0 0 0 1px var(--uf-red); }
+.area { height: auto; min-height: 96px; padding-block: 9px; resize: vertical; }
+
+.select { position: relative; display: block; min-width: 0; }
+.select select { padding-right: 36px; appearance: none; text-overflow: ellipsis; cursor: pointer; }
+.select select:disabled { cursor: not-allowed; }
+.select select[data-empty] { color: var(--uf-ink-3); }
+.select option { background: var(--uf-raised); color: var(--uf-ink); }
+.select svg {
+  position: absolute;
+  top: calc(50% - 8px);
+  right: 12px;
+  color: var(--uf-ink-3);
+  pointer-events: none;
+}
+
+.segments {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--uf-h-md);
+  padding: 3px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-muted);
+}
+.segments::-webkit-scrollbar { display: none; }
+.segments[aria-invalid="true"] { border-color: var(--uf-red); }
+.snug { width: max-content; max-width: 100%; }
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  flex: 1 1 0;
+  min-width: max-content;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-size: var(--uf-text-sm);
+  font-weight: 500;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.accessory { display: inline-flex; flex: none; align-items: center; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; font-variant-numeric: tabular-nums; }
+.segment[aria-checked="true"] .accessory { color: inherit; }
+.segment[aria-checked="true"] { color: var(--uf-accent); }
+.segment[aria-disabled="true"] { cursor: not-allowed; }
+.segments[aria-disabled="true"] .segment { color: var(--uf-ink-3); }
+.segment:focus-visible { outline: 2px solid var(--uf-accent); outline-offset: -2px; }
+.highlight {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--uf-line);
+  background: var(--uf-surface);
+}
+/* A locked choice stays marked, but no longer looks like something to press. */
+.segments[aria-disabled="true"] .highlight { border-color: transparent; background: color-mix(in oklab, var(--uf-ink) 9%, var(--uf-surface)); }
+
+@media (hover: hover) and (pointer: fine) {
+  .control:hover:not(:focus, :disabled, :read-only:not(select), [aria-invalid="true"]) {
+    border-color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong));
+  }
+  .segment:hover:not([aria-checked="true"], [aria-disabled="true"]) { color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .control:not(.area) { height: 44px; }
+  .area { resize: none; }
+  .segment { flex-basis: 44px; min-height: 44px; }
+  .snug .segment { padding-inline: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .control, .segment { transition: none; }
+}

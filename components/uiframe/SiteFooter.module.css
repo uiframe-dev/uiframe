@@ -1,0 +1,104 @@
+/* UIFrame. MIT licence. */
+.root {
+  container: footer / inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--uf-line);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.root ul { margin: 0; padding: 0; list-style: none; }
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 40px;
+  padding: 48px clamp(20px, 4cqi, 40px) 40px;
+}
+.intro { display: grid; align-content: start; justify-items: start; gap: 12px; min-width: 0; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--uf-r-small);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-lg);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.mark { display: inline-flex; flex: none; }
+.mark svg { display: block; width: 22px; height: 22px; }
+.tagline { max-width: 34ch; margin: 0; color: var(--uf-ink-2); text-wrap: pretty; }
+.newsletter { width: 100%; max-width: 380px; margin-top: 16px; }
+.signup { position: relative; display: block; }
+.signup > input { padding-right: 96px; text-overflow: ellipsis; }
+.signup > input::placeholder { text-overflow: ellipsis; }
+.signup[data-done] > input { padding-right: 132px; }
+.signup > button { position: absolute; top: 50%; right: 4px; translate: 0 -50%; border-radius: 10px; }
+
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); align-content: start; gap: 32px 20px; min-width: 0; }
+.columns h2 { margin: 0 0 10px; font-size: var(--uf-text-sm); font-weight: 500; line-height: var(--uf-leading); }
+.columns ul { display: grid; justify-items: start; gap: 6px; }
+
+.link, .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  border-radius: var(--uf-r-small);
+  color: var(--uf-ink-2);
+  text-decoration: none;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.link:active { color: var(--uf-ink); }
+.out { flex: none; color: var(--uf-ink-3); transition: translate var(--uf-fast) var(--uf-ease); }
+.link:focus-visible, .brand:focus-visible, .status:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 28px clamp(20px, 4cqi, 40px); }
+.base { margin-inline: clamp(20px, 4cqi, 40px); padding: 20px 0 24px; border-top: 1px solid var(--uf-line); }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.row { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.copyright { color: var(--uf-ink-3); }
+
+/* The name closes the page, set as wide as the footer and cut by the bottom edge. */
+.wordmark {
+  display: flex;
+  justify-content: center;
+  height: .72em;
+  margin-top: 16px;
+  overflow: hidden;
+  color: var(--uf-line);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.055em;
+  white-space: pre;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@container footer (max-width: 680px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 36px 32px; }
+  .newsletter { max-width: none; }
+}
+@container footer (max-width: 480px) {
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bar { flex-direction: column; align-items: flex-start; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { color: var(--uf-ink); }
+  .link:hover .out { translate: 1px -1px; }
+}
+@media (pointer: coarse) {
+  .link, .brand, .status { min-width: var(--uf-tap); min-height: var(--uf-tap); }
+  .columns ul { gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .out { transition: none; }
+}

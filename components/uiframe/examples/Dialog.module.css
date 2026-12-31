@@ -1,0 +1,14 @@
+.stage { display: grid; gap: 16px; justify-items: center; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.status { margin: 0; color: var(--uf-ink-2); font-size: var(--uf-text-sm); text-align: center; }
+.rules { display: grid; margin: 0; padding: 0; list-style: none; }
+.rules li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--uf-line-soft); }
+.rules li:first-child { border-top: 0; padding-top: 0; }
+.note { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.form { display: grid; gap: 16px; }
+.repeat { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--uf-ink-2); font-size: var(--uf-text-sm); }
+.facts { display: grid; margin: 0; }
+.facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--uf-line-soft); }
+.facts > div:first-child { border-top: 0; padding-top: 0; }
+.facts dt { color: var(--uf-ink-2); }
+.facts dd { margin: 0; text-align: right; }

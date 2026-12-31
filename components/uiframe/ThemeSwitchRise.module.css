@@ -1,0 +1,3 @@
+/* UIFrame. MIT licence. */
+/* The icons trade places vertically, like the page. */
+.rise { --theme-away: translateY(7px); }

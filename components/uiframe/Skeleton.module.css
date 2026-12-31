@@ -1,0 +1,21 @@
+/* UIFrame. MIT licence. */
+.block {
+  display: block;
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--uf-bone);
+  animation: breathe 1.8s ease-in-out calc(var(--order, 0) * 90ms) infinite;
+}
+.text { display: grid; gap: 10px; width: 100%; }
+.preset { display: flex; align-items: flex-start; gap: 16px; width: 100%; min-width: 0; }
+.lines { display: grid; flex: 1; gap: 12px; min-width: 0; padding-top: 4px; }
+
+.frame { position: relative; width: 100%; min-width: 0; }
+.flow { position: relative; display: flow-root; }
+.layer { display: flow-root; min-width: 0; }
+
+@keyframes breathe { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .block { animation: none; } }

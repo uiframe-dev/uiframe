@@ -1,0 +1,77 @@
+/* UIFrame. MIT licence. */
+.layer { position: fixed; inset: 0; z-index: var(--uf-z-panel); overflow: hidden; }
+.scrim { position: absolute; inset: 0; background: var(--uf-scrim); }
+
+.sheet {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--spare) * -1);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  height: calc(var(--reach) * 100% + var(--spare));
+  margin-inline: auto;
+  padding-bottom: calc(var(--spare) + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-bottom: 0;
+  border-radius: var(--uf-r-surface) var(--uf-r-surface) 0 0;
+  background: var(--uf-raised);
+  color: var(--uf-ink);
+  box-shadow: var(--uf-shadow-3);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  overflow-wrap: anywhere;
+  will-change: transform;
+}
+.sheet:focus { outline: none; }
+
+.head {
+  position: relative;
+  flex: none;
+  padding: 0 60px 16px 20px;
+  border-bottom: 1px solid transparent;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color var(--uf-fast) var(--uf-ease);
+}
+.sheet[data-dragging] .head { cursor: grabbing; }
+.sheet[data-scrolled] .head { border-color: var(--uf-line); }
+
+.grip {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 24px;
+  margin: 0 -40px 4px 0;
+  margin-left: calc(50% - 8px);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uf-r-small);
+  background: none;
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.grip:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.bar { width: 36px; height: 4px; border-radius: 2px; background: var(--uf-line-strong); transition: background-color var(--uf-fast) var(--uf-ease); }
+.sheet[data-dragging] .bar { background: var(--uf-ink-3); }
+
+.title { margin: 0; font-size: var(--uf-text-lg); font-weight: 500; line-height: var(--uf-leading); letter-spacing: -.01em; }
+.text { margin: 2px 0 0; color: var(--uf-ink-2); text-wrap: pretty; }
+.body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 4px 20px 24px; touch-action: pan-y; }
+.sheet:not([data-full]) .body { overflow: hidden; touch-action: none; }
+.close { position: absolute; top: 22px; right: 14px; }
+
+@media (hover: hover) and (pointer: fine) { .grip:hover .bar { background: var(--uf-ink-3); } }
+@media (pointer: coarse) {
+  /* Above the title, whose text is positioned and would otherwise cover the lower half of the target. */
+  .grip { z-index: 1; }
+  .grip::after { content: ""; position: absolute; inset: 0 0 -20px; }
+  .close { top: 16px; right: 8px; }
+}

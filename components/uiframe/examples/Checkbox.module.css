@@ -1,0 +1,6 @@
+.card { width: 100%; max-width: 420px; margin-inline: auto; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.head, .foot { padding: 14px 20px; }
+.head { display: flex; border-bottom: 1px solid var(--uf-line); }
+.foot { display: grid; gap: 14px; border-top: 1px solid var(--uf-line); }
+.list { display: grid; gap: 14px; padding: 16px 20px; }
+@media (pointer: coarse) { .list, .foot { gap: 0; } }

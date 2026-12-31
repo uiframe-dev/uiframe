@@ -1,0 +1,15 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; display: inline-grid; gap: 6px; max-width: 100%; color: var(--uf-ink); font-variant-numeric: tabular-nums; }
+.sm { --size: 20px; }
+.md { --size: 32px; }
+.lg { --size: 44px; }
+.label { color: var(--uf-ink-3); font-size: var(--uf-text-xs); line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); }
+.value { position: relative; display: block; font-size: var(--size); font-weight: 500; line-height: 1.15; letter-spacing: -.02em; }
+.wheels { display: inline-flex; white-space: pre; }
+/* Clipped sideways while a column opens or closes, and never up or down, so a comma keeps its tail. */
+.part { display: inline-block; overflow-x: clip; }
+.affix { white-space: pre; }
+/* The window reaches a little past the line and feathers out, so a turning digit fades at the edge instead of being cut. */
+.wheel { --feather: .14em; position: relative; display: inline-block; overflow: hidden; margin-block: calc(var(--feather) * -1); padding-block: var(--feather); vertical-align: top; mask-image: linear-gradient(to bottom, transparent, black calc(var(--feather) * 1.6), black calc(100% - var(--feather) * 1.6), transparent); }
+.sizer { visibility: hidden; }
+.face { position: absolute; inset: var(--feather) 0; text-align: center; }

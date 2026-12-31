@@ -1,0 +1,13 @@
+.stage { width: 100%; }
+.frame { height: 280px; overflow: hidden; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); font-size: var(--uf-text-sm); }
+.list { display: grid; gap: 2px; margin: 0; padding: 8px; list-style: none; }
+.list button { display: grid; width: 100%; min-height: 52px; align-content: center; padding: 6px 12px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.list button:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.list [aria-current] { background: var(--uf-accent-soft); color: var(--uf-accent); }
+.list span, .list small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list small, .case small { color: var(--uf-ink-2); font-size: var(--uf-text-xs); }
+.case { padding: 16px 20px; overflow-wrap: anywhere; }
+.case h3 { margin: 0; font-size: var(--uf-text-md); font-weight: 500; }
+.case p { margin: 12px 0 0; color: var(--uf-ink-2); }
+.hint { margin: 12px 0 0; color: var(--uf-ink-2); font-size: var(--uf-text-xs); text-align: center; }
+@media (hover: hover) and (pointer: fine) { .list button:hover:not([aria-current]) { background: var(--uf-hover); } }

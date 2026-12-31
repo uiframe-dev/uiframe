@@ -1,0 +1,59 @@
+/* UIFrame. MIT licence. */
+.root {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.label { color: var(--uf-ink-2); text-align: center; overflow-wrap: anywhere; }
+.readout { display: inline-flex; align-items: baseline; gap: 4px; margin-bottom: 10px; font-size: 28px; font-weight: 500; letter-spacing: -.02em; }
+.unit { color: var(--uf-ink-3); font-size: var(--uf-text-md); font-weight: 400; letter-spacing: 0; }
+
+/* The tape is the whole control: drag it, flick it, press a tick or scroll it sideways. */
+.view {
+  position: relative;
+  width: 100%;
+  height: 68px;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--uf-fast) var(--uf-ease);
+}
+.view:focus { outline: none; }
+.view:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.root[data-dragging] .view { border-color: var(--uf-line-strong); cursor: grabbing; }
+/* Ticks thin out toward the edges, which keeps the eye on the needle and says the tape goes on. */
+.fade { position: absolute; inset: 0; mask-image: linear-gradient(to right, transparent, var(--uf-ink) 24%, var(--uf-ink) 76%, transparent); }
+.tape { position: absolute; top: 0; bottom: 0; left: calc(50% - .5px); width: var(--length); will-change: transform; }
+/* Drawn as one repeating line, so a tape of a thousand ticks is still one element. */
+.ticks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: repeating-linear-gradient(to right, color-mix(in oklab, var(--uf-ink) 26%, transparent) 0 1px, transparent 1px var(--spacing));
+}
+.major { position: absolute; top: 0; width: 1px; height: 24px; background: color-mix(in oklab, var(--uf-ink) 55%, transparent); }
+.major > span { position: absolute; top: 34px; left: 50%; translate: -50% 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.needle { position: absolute; top: 0; left: calc(50% - 1px); width: 2px; height: 32px; border-radius: 0 0 2px 2px; background: var(--uf-accent); pointer-events: none; }
+
+.root[data-disabled], .root[data-disabled] .label { color: var(--uf-ink-3); }
+.root[data-disabled] .view { background: var(--uf-muted); cursor: not-allowed; }
+.root[data-disabled] .needle { background: var(--uf-ink-3); }
+
+@media (hover: hover) and (pointer: fine) {
+  .root:not([data-disabled]) .view:hover { border-color: var(--uf-line-strong); }
+}
+@media (pointer: coarse) { .view { height: 76px; } }
+@media (prefers-reduced-motion: reduce) { .view { transition: none; } }

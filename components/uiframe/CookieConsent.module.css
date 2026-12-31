@@ -1,0 +1,99 @@
+/* UIFrame. MIT licence. */
+/* The layer has no height, so the page around the surface stays clickable. */
+.layer {
+  position: fixed;
+  /* Above the page and its chrome, under any dialog. */
+  z-index: calc(var(--uf-z-scrim) - 1);
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 16px;
+  height: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.contained { position: absolute; z-index: 1; bottom: 16px; }
+.surface {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: 0 0 0 1px var(--uf-line), var(--uf-shadow-3);
+}
+.face { position: absolute; bottom: 0; left: 0; }
+.message, .about { margin: 0; color: var(--uf-ink-2); text-wrap: pretty; }
+.policy { color: var(--uf-ink); text-decoration: underline; text-decoration-color: var(--uf-line-strong); text-underline-offset: 3px; white-space: nowrap; }
+.policy:focus-visible { border-radius: 2px; outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+
+.bar { display: flex; align-items: center; gap: 20px; padding: 12px 12px 12px 18px; }
+.bar .message { flex: 1; min-width: 0; }
+.actions { display: flex; flex: none; gap: 6px; }
+.bar[data-stacked] { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; }
+/* Refusing and accepting share one row at the same width, on every screen. */
+.bar[data-stacked] .actions { display: grid; grid-template-columns: 1fr 1fr; }
+.bar[data-stacked] .actions > :first-child { grid-column: 1 / -1; order: 1; }
+
+.panel { display: flex; max-height: min(640px, calc(100dvh - 48px)); flex-direction: column; box-sizing: border-box; padding: 16px 0; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px 0 18px; }
+.title { margin: 0; border-radius: 4px; font-size: var(--uf-text-md); font-weight: 500; }
+.title:focus { outline: none; }
+.title:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.close {
+  appearance: none;
+  display: grid;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  margin: -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+  transition: background-color var(--uf-fast), color var(--uf-fast), scale var(--uf-standard) var(--uf-ease);
+}
+.close:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.close:active { scale: var(--uf-press); }
+.about { padding: 4px 18px 0; }
+.list { flex: 1; min-height: 0; margin: 12px 0 0; padding: 0 18px; overflow-y: auto; overscroll-behavior: contain; list-style: none; scrollbar-width: thin; }
+.row { padding: 12px 0; border-top: 1px solid var(--uf-line-soft); }
+.fixed { display: grid; gap: 2px; }
+.name { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-weight: 500; }
+.always { flex: none; color: var(--uf-ink-2); font-size: var(--uf-text-xs); font-weight: 400; }
+.hint { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px 0; border-top: 1px solid var(--uf-line-soft); }
+.foot > * { flex: 1 1 auto; }
+.save { min-width: 40%; }
+
+.chip {
+  appearance: none;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+  transition: background-color var(--uf-fast), color var(--uf-fast);
+}
+.chip:focus-visible { outline: var(--uf-focus); outline-offset: -3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .close:hover, .chip:hover { background: var(--uf-hover); color: var(--uf-ink); }
+  .policy:hover { text-decoration-color: currentColor; }
+}
+@media (pointer: coarse) {
+  .close { width: var(--uf-tap); height: var(--uf-tap); margin: -10px -6px -10px 0; }
+  .actions, .foot { row-gap: 12px; }
+  .actions > *, .foot > * { min-height: var(--uf-tap); }
+  .row { padding-block: 4px; }
+  .fixed { padding-block: 10px; }
+}

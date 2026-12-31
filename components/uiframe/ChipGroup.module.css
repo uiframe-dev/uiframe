@@ -1,0 +1,56 @@
+/* UIFrame. MIT licence. */
+.root { min-width: 0; font-size: var(--uf-text-sm); line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); }
+.rows { position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  height: var(--uf-h-sm);
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--uf-line-strong);
+  background: var(--uf-surface);
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease), border-color var(--uf-fast) var(--uf-ease);
+}
+.chip[aria-pressed="true"] {
+  padding-left: 9px;
+  border-color: color-mix(in oklab, var(--uf-accent) 45%, var(--uf-surface));
+  background: var(--uf-accent-soft);
+  color: var(--uf-accent);
+}
+.chip:active:not(:disabled) { background: var(--uf-muted); }
+.chip:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.chip:disabled { border-color: var(--uf-line); background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
+.more { border-color: var(--uf-line); background: var(--uf-muted); font-variant-numeric: tabular-nums; }
+
+.tick, .icon { display: grid; flex: none; place-items: center; }
+.tick { animation: settle var(--uf-standard) var(--uf-ease-enter); }
+.label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.count { flex: none; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] .count { color: inherit; }
+
+@keyframes settle { from { opacity: 0; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover:not(:disabled) { color: var(--uf-ink); border-color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong)); }
+  .chip[aria-pressed="true"]:hover:not(:disabled) {
+    border-color: var(--uf-accent);
+    background: color-mix(in oklab, var(--uf-accent) calc(var(--uf-wash) + 5%), var(--uf-surface));
+    color: var(--uf-accent);
+  }
+}
+@media (pointer: coarse) { .chip { min-width: var(--uf-tap); height: var(--uf-tap); padding-inline: 14px; } }
+@media (prefers-reduced-motion: reduce) { .chip { transition: none; } .tick { animation: none; } }

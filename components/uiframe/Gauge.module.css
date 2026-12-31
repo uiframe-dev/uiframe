@@ -1,0 +1,17 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; min-width: 0; margin: 0; color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); text-align: center; }
+.ring { position: relative; width: 100%; container-type: inline-size; }
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+.track, .arc { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke var(--uf-considered) var(--uf-ease); }
+.track { stroke: color-mix(in oklab, var(--tone) 13%, var(--uf-surface)); }
+.arc { stroke: var(--tone); }
+.arc[data-empty] { opacity: 0; }
+/* A notch where each band starts, so the thresholds are visible before they are crossed. */
+.notch { stroke: var(--uf-surface); stroke-width: 1.4; }
+.readout { position: absolute; top: 0; left: 0; display: grid; width: 100%; aspect-ratio: 1; align-content: center; justify-items: center; gap: 4px; pointer-events: none; }
+.number { font-size: clamp(20px, 20cqi, 40px); font-weight: 500; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.unit { margin-left: 1px; color: var(--uf-ink-2); font-size: .52em; letter-spacing: 0; }
+.band { max-width: 68cqi; overflow: hidden; color: color-mix(in oklab, var(--tone) 82%, var(--uf-ink)); font-size: var(--uf-text-xs); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; transition: color var(--uf-considered) var(--uf-ease); }
+.caption { display: grid; gap: 2px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.label { font-weight: 500; }
+.detail { color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }

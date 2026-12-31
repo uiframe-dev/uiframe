@@ -1,0 +1,2 @@
+.demo { display: grid; width: min(100%, 600px); gap: 16px; margin-inline: auto; }
+.choice { width: min(100%, 280px); margin-inline: auto; }

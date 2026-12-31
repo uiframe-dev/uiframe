@@ -1,0 +1,7 @@
+.stack { display: grid; justify-items: center; gap: 20px; width: 100%; max-width: 600px; min-width: 0; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; width: 100%; }
+.plan { display: grid; justify-items: start; gap: 4px; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.plan h3 { margin: 0; font-size: var(--uf-text-md); font-weight: 500; }
+.plan p { margin: 0 0 12px; color: var(--uf-ink-2); font-size: var(--uf-text-sm); }
+.plan button { width: 100%; margin-top: 16px; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 100%; }

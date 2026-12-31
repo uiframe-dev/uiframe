@@ -1,0 +1,112 @@
+/* UIFrame. MIT licence. */
+.root {
+  --line: 22px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  letter-spacing: var(--uf-tracking);
+  transition: border-color var(--uf-fast) var(--uf-ease);
+}
+.root:has(.area:focus) { border-color: var(--uf-accent); }
+.root[data-invalid] { border-color: var(--uf-red); }
+.root[data-disabled] { background: var(--uf-muted); opacity: .55; }
+
+/* The text grows to its full height and this box scrolls, so the tints can never drift from the words. */
+.scroll { box-sizing: border-box; display: flex; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; cursor: text; }
+.sheet { position: relative; flex: 1; min-width: 0; height: max-content; min-height: 100%; }
+.paint, .area {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px 10px;
+  border: 0;
+  font: inherit;
+  font-size: var(--uf-text-field);
+  line-height: var(--line);
+  letter-spacing: var(--uf-tracking);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.paint { position: relative; pointer-events: none; }
+.area {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--uf-accent);
+  outline: none;
+}
+.area::placeholder { color: var(--uf-ink-3); opacity: 1; }
+.area::selection { background: color-mix(in oklab, var(--uf-accent) 24%, transparent); color: transparent; }
+.area:disabled { cursor: not-allowed; }
+/* Padding is taken back by the margin, so every character stays where the textarea puts it. */
+.token {
+  margin: 0 -3px;
+  padding: 1px 3px;
+  border-radius: 6px;
+  background: var(--uf-accent-soft);
+  color: var(--uf-accent);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.token[data-kind="channel"] { background: var(--uf-hover); color: var(--uf-ink); }
+.footer { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 6px 6px; }
+
+.panel {
+  z-index: var(--uf-z-pop);
+  box-sizing: border-box;
+  width: min(280px, calc(100vw - 16px));
+  padding: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 4px 10px 4px 8px;
+  border-radius: calc(var(--uf-r-panel) - 6px);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.option[data-active] { background: var(--uf-accent-soft); }
+.hash { display: grid; flex: none; place-items: center; width: 24px; color: var(--uf-ink-3); }
+.words { display: grid; flex: 1; min-width: 0; }
+.name, .meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name { font-weight: 500; }
+.option[data-active] :is(.name, .hash) { color: var(--uf-accent); }
+.meta, .count { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.count { flex: none; font-variant-numeric: tabular-nums; }
+.none { margin: 0; padding: 10px; color: var(--uf-ink-2); overflow-wrap: anywhere; }
+
+@media (hover: hover) and (pointer: fine) {
+  .root:hover:not(:has(.area:focus), [data-invalid], [data-disabled]) { border-color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong)); }
+}
+@media (pointer: coarse) {
+  .option { min-height: 48px; }
+}
+@media (max-width: 640px) {
+  .root { --line: 24px; }
+}

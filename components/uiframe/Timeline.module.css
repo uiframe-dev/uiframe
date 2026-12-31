@@ -1,0 +1,115 @@
+/* UIFrame. MIT licence. */
+.root {
+  --paper: var(--uf-surface);
+  --mark: 28px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--paper);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+/* Pinned day labels need a background, so --paper should match the surface a flush feed sits on. */
+.flush { border: 0; border-radius: 0; background: none; }
+.scroll { box-sizing: border-box; padding: 0 16px 8px; overflow-anchor: none; }
+.scroll[tabindex] { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.flush .scroll { padding: 0; }
+.scroll:focus-visible { outline: var(--uf-focus); outline-offset: -2px; border-radius: var(--uf-r-panel); }
+
+.heading {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 10px 6px 0;
+  background: var(--paper);
+  font-size: var(--uf-text-sm);
+  font-weight: 500;
+}
+.heading > span { color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; font-variant-numeric: tabular-nums; }
+.list { margin: 0; padding: 0; list-style: none; }
+.item { position: relative; padding-left: calc(var(--mark) + 4px); overflow: clip; overflow-clip-margin: 4px; }
+/* The line joins this marker to the next one in the same day. */
+.item:not(:last-child)::before { content: ""; position: absolute; top: calc(var(--mark) + 12px); bottom: -4px; left: calc(var(--mark) / 2 - .5px); width: 1px; background: var(--uf-line-strong); }
+.marker {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  display: grid;
+  box-sizing: border-box;
+  width: var(--mark);
+  height: var(--mark);
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid var(--uf-line);
+  border-radius: 50%;
+  background: var(--uf-muted);
+  color: var(--uf-ink-2);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.marker img { width: 100%; height: 100%; object-fit: cover; }
+.marker svg { width: 14px; height: 14px; }
+.marker i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.marker[data-tone="success"] { --tone: var(--uf-green); }
+.marker[data-tone="warning"] { --tone: var(--uf-amber); }
+.marker[data-tone="danger"] { --tone: var(--uf-red); }
+.marker:is([data-tone="success"], [data-tone="warning"], [data-tone="danger"]) {
+  border-color: color-mix(in oklab, var(--tone) var(--uf-edge), var(--uf-surface));
+  background: color-mix(in oklab, var(--tone) var(--uf-tint), var(--uf-surface));
+  color: var(--tone);
+}
+
+.row {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease);
+}
+button.row { cursor: pointer; }
+button.row:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.text { display: grid; flex: 1; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.title { color: var(--uf-ink-2); }
+.title b { color: var(--uf-ink); font-weight: 500; }
+.meta { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.time { flex: none; min-width: 32px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); line-height: 19px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.arrow { display: grid; flex: none; width: 14px; height: 19px; place-items: center; color: var(--uf-ink-3); }
+.arrow svg { transition: rotate var(--uf-standard) var(--uf-ease); }
+.row[aria-expanded="true"] .arrow { color: var(--uf-accent); }
+.row[aria-expanded="true"] .arrow svg { rotate: 180deg; }
+.detail { overflow: hidden; }
+.body { padding: 0 10px 14px; color: var(--uf-ink-2); overflow-wrap: anywhere; }
+.empty { margin: 0; padding: 32px 0 24px; color: var(--uf-ink-3); text-align: center; }
+
+@media (hover: hover) and (pointer: fine) { button.row:hover { background: var(--uf-hover); } }
+@media (pointer: coarse) { button.row { min-height: var(--uf-tap); } }
+@media (max-width: 420px) {
+  .scroll { padding-inline: 12px; }
+  .row { padding-inline: 6px; }
+  .body { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .row, .arrow svg { transition: none; } }

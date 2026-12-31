@@ -1,0 +1,5 @@
+.caps { font-size: .82em; letter-spacing: .14em; }
+.mono { font-family: var(--uf-mono); font-size: .9em; font-weight: 400; letter-spacing: -.04em; }
+.light { font-weight: 400; letter-spacing: .01em; }
+.pair { display: inline-flex; align-items: center; gap: 10px; }
+.pair svg { width: 22px; height: 22px; }

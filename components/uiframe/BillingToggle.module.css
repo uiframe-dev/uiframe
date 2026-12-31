@@ -1,0 +1,113 @@
+/* UIFrame. MIT licence. */
+.track {
+  --option: 30px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  height: fit-content;
+  gap: 2px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 3px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-muted);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.track::-webkit-scrollbar { display: none; }
+.track[data-size="lg"] { --option: 40px; border-radius: 16px; font-size: var(--uf-text-md); }
+
+.option {
+  position: relative;
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--option);
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.option:has(.badge) { padding-right: 5px; }
+.track[data-size="lg"] .option { padding-inline: 18px; border-radius: 12px; }
+.track[data-size="lg"] .option:has(.badge) { padding-right: 8px; }
+.option[aria-checked="true"] { color: var(--uf-ink); cursor: default; }
+.option:disabled { color: var(--uf-ink-3); cursor: not-allowed; }
+.option:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.thumb { position: absolute; z-index: -1; inset: 0; border: 1px solid var(--uf-line); background: var(--uf-surface); }
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  height: 22px;
+  padding: 0 8px;
+  overflow: clip;
+  border-radius: 7px;
+  background: color-mix(in oklab, var(--uf-ink) 6%, transparent);
+  color: var(--uf-ink-2);
+  font-size: var(--uf-text-xs);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--uf-standard) var(--uf-ease), color var(--uf-standard) var(--uf-ease);
+}
+.badge[data-active] {
+  background: color-mix(in oklab, var(--uf-green) calc(var(--uf-tint) + 4%), var(--uf-surface));
+  color: color-mix(in oklab, var(--uf-green) 84%, var(--uf-ink));
+}
+.option:disabled .badge { background: var(--uf-hover); color: var(--uf-ink-3); }
+/* A locked control keeps its choice readable, but the thumb sinks into the track so it does not look pressable. */
+.track[aria-disabled="true"] .thumb { border-color: var(--uf-line-strong); background: color-mix(in oklab, var(--uf-surface) 45%, var(--uf-muted)); }
+.reserve, .note { grid-area: 1 / 1; }
+.reserve { visibility: hidden; }
+
+.price {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+  color: var(--uf-ink);
+  font-variant-numeric: tabular-nums;
+}
+.amount { display: inline-flex; font-size: 36px; font-weight: 500; line-height: 1.15; letter-spacing: -.03em; }
+/* The clip box is one digit tall; the wheel behind it holds all ten. */
+.digit { display: inline-block; height: 1.15em; overflow: hidden; }
+.wheel { display: block; transition: translate var(--uf-considered) var(--uf-ease); }
+.wheel > span { display: block; height: 1.15em; }
+.aside {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  min-width: 0;
+  color: var(--uf-ink-2);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+}
+.was { color: var(--uf-ink-3); text-decoration-thickness: 1px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover:not(:disabled, [aria-checked="true"]) { color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .track, .track[data-size="lg"] { --option: var(--uf-tap); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel { transition: none; }
+}

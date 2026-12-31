@@ -1,0 +1,70 @@
+/* UIFrame. MIT licence. */
+/* The root is the size container, so slides, side padding and controls share one measure. */
+.root {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  container-type: inline-size;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.track {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  /* Side padding lets the first and last slide sit in the centre. */
+  padding: 4px calc((100cqi - var(--slide)) / 2);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Neighbours fade out at the edges instead of being cut. The centred slide never reaches the fade. */
+  mask-image: linear-gradient(to right, transparent, black min(24px, 4cqi), black calc(100% - min(24px, 4cqi)), transparent);
+  cursor: grab;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.track::-webkit-scrollbar { display: none; }
+.track[data-dragging] { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
+.track:focus-visible { outline: none; }
+.track:focus-visible .slide[data-active] .content { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.slide { flex: 0 0 var(--slide); min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+.slide:not([data-active]) { cursor: pointer; }
+/* Neighbours shrink toward the active slide, so the gap stays the same and more of them shows. */
+.content { height: 100%; border-radius: var(--uf-r-panel); opacity: .5; scale: .96; transform-origin: 100% 50%; transition: opacity var(--uf-considered) var(--uf-ease), scale var(--uf-considered) var(--uf-ease); }
+.slide[data-active] .content { opacity: 1; scale: 1; }
+.slide[data-active] ~ .slide .content { transform-origin: 0 50%; }
+
+.controls { display: flex; min-width: 0; align-items: center; gap: 8px; padding-inline: calc((100cqi - var(--slide)) / 2); }
+.dots { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; }
+.dot { display: grid; height: 32px; place-items: center; padding: 0 4px; border: 0; border-radius: var(--uf-r-small); background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dot i { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--uf-ink-3) 55%, var(--uf-surface)); transition: width var(--uf-considered) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease); }
+.dot[aria-current] i { width: 20px; background: var(--uf-accent); }
+/* While the slides rotate, the active mark fills over the time the slide stays. */
+.dots[data-running] .dot[aria-current] i { position: relative; overflow: hidden; background: color-mix(in oklab, var(--uf-accent) 28%, var(--uf-surface)); }
+.dots[data-running] .dot[aria-current] i::after { content: ""; position: absolute; inset: 0; background: var(--uf-accent); transform-origin: 0 50%; animation: fill var(--turn) linear both; }
+@keyframes fill { from { scale: 0 1; } }
+.dot:focus-visible { outline: var(--uf-focus); outline-offset: -4px; }
+.arrows { display: flex; flex: none; gap: 8px; margin-left: auto; }
+.arrow[aria-disabled] { color: var(--uf-ink-3); cursor: not-allowed; opacity: .55; }
+
+@media (hover: hover) and (pointer: fine) {
+  .dot:hover:not([aria-current]) i { background: var(--uf-ink-3); }
+  .slide:not([data-active]):hover .content { opacity: .72; }
+}
+@media (pointer: coarse) {
+  .controls { flex-wrap: wrap; justify-content: center; padding-inline: 0; }
+  .dots { order: 1; flex-basis: 100%; justify-content: center; }
+  .dot { min-width: var(--uf-tap); height: var(--uf-tap); }
+  .arrows { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content { scale: 1; transition: none; }
+  .dot i { transition: none; }
+}

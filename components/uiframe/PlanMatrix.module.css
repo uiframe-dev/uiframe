@@ -1,0 +1,149 @@
+/* UIFrame. MIT licence. */
+.root {
+  --face: var(--plan-matrix-face, var(--uf-surface));
+  --gutter: 20px;
+  --grid: minmax(136px, 1.3fr) repeat(var(--plans), minmax(0, 1fr));
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  /* Clips the corners without becoming a scroll container, which would stop the plan names from sticking to the page. */
+  overflow: clip;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--face);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.flush { border: 0; border-radius: 0; background: none; }
+
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 52px; padding: 0 var(--gutter); }
+.tools .picker { display: none; flex: 1 0 100%; padding-top: 12px; }
+.count { color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+
+.view { position: relative; border-top: 1px solid var(--uf-line); }
+.columns { position: absolute; inset: 0; display: grid; grid-template-columns: var(--grid); pointer-events: none; }
+.columns span:first-child { grid-column-start: 2; }
+.columns span, .plan { transition: background-color var(--uf-fast) var(--uf-ease); }
+.columns [data-tinted], .plan[data-tinted] { background: var(--uf-accent-soft); }
+
+.table { position: relative; display: block; width: 100%; }
+.table :is(thead, tbody) { display: block; }
+.group > tr { display: block; }
+.table :is(th, td) { box-sizing: border-box; min-width: 0; padding: 0; font-weight: 400; text-align: left; }
+.plans, .row { display: grid; grid-template-columns: var(--grid); }
+
+.table .head { position: sticky; z-index: 1; top: var(--top); border-bottom: 1px solid var(--uf-line); background: var(--face); }
+/* Name, price and button share row tracks, so a badge that wraps in one plan keeps the others level. */
+.plans { grid-template-rows: auto 1fr auto; }
+.table .corner { grid-row: 1 / -1; align-self: end; padding: 0 12px 16px var(--gutter); color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.table .plan { position: relative; display: grid; grid-row: 1 / -1; grid-template: subgrid / minmax(0, 1fr); padding: 16px 10px; }
+.plan[data-tinted]::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--uf-accent); }
+.about { display: grid; grid-row: 1 / -1; grid-template: subgrid / minmax(0, 1fr); justify-items: center; min-width: 0; text-align: center; }
+.name { display: flex; flex-wrap: wrap; align-self: start; align-items: center; justify-content: center; gap: 2px 8px; min-width: 0; max-width: 100%; font-size: var(--uf-text-md); font-weight: 500; overflow-wrap: anywhere; hyphens: auto; }
+.price { min-width: 0; color: var(--uf-ink-2); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.action { display: flex; justify-content: center; min-width: 0; max-width: 100%; }
+.action:not(:empty) { padding-top: 12px; }
+
+.group + .group, .rows + .group { border-top: 1px solid var(--uf-line); }
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 8px var(--gutter) 8px calc(var(--gutter) - 4px);
+  /* Brought back by the keyboard, a heading lands below the plan names, not behind them. */
+  scroll-margin-top: calc(var(--top) + 128px);
+  border: 0;
+  background: none;
+  color: var(--uf-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.toggle:focus-visible { outline: var(--uf-focus); outline-offset: -3px; border-radius: var(--uf-r-small); }
+.toggle svg { flex: none; color: var(--uf-ink-3); }
+.tally { flex: none; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+.rows, .row, .same { overflow: hidden; }
+/* Mixed from the ink, so the rule shows on the tinted column as well. */
+.row { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--uf-ink) 5%, transparent); }
+.table .feature { display: grid; align-content: center; gap: 1px; min-height: 42px; padding: 10px 12px 10px calc(var(--gutter) + 20px); color: var(--uf-ink-2); overflow-wrap: anywhere; transition: color var(--uf-fast) var(--uf-ease); }
+.hint { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.table .value { display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.stack { position: relative; display: grid; align-items: center; justify-items: center; min-width: 0; }
+.face, .sizer { grid-area: 1 / 1; min-width: 0; }
+.face { display: grid; }
+.sizer { visibility: hidden; }
+.mark { display: block; color: var(--uf-ink-3); transition: color var(--uf-fast) var(--uf-ease); }
+.mark[data-on] { color: var(--uf-ink); }
+[data-tinted] .mark[data-on] { color: var(--uf-accent); }
+.table .same { display: block; }
+.table .same td { display: block; padding: 2px var(--gutter) 14px calc(var(--gutter) + 20px); color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+
+/* Five columns this close leave no room for the wider padding, and the names would break inside a word. */
+@container (min-width: 560px) and (max-width: 699.98px) {
+  .plans:has([data-col="4"]) .plan, .row:has([data-col="4"]) .value { padding-inline: 4px; }
+  .plans:has([data-col="4"]) .name { font-size: var(--uf-text-sm); }
+}
+
+/* One plan at a time: its header is a single line with the button at the end, and values line up under that button. */
+@container (max-width: 559.98px) {
+  .tools { padding-inline: 16px; }
+  .tools .picker { display: grid; }
+  .columns { display: none; }
+  .plans, .row { grid-template-columns: minmax(0, 1fr) fit-content(45%); }
+  .plans { grid-template-rows: none; }
+  .table .corner { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .table .plan { grid-column: 1 / -1; grid-row: auto; grid-template: auto / minmax(0, 1fr); padding: 12px 16px; background: none; }
+  .table .plan[data-spare] { display: none; }
+  .about {
+    grid-area: 1 / 1;
+    grid-template: auto auto / minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    justify-items: start;
+    column-gap: 12px;
+    min-height: 44px;
+    text-align: left;
+  }
+  .name { justify-content: flex-start; }
+  .price { grid-row: 2; }
+  .action:not(:empty) { grid-area: 1 / 2 / 3; padding: 0; }
+  .toggle { padding-inline: 12px 16px; }
+  .table .feature { padding-left: 36px; }
+  .table .value { justify-content: flex-end; padding-right: 16px; text-align: right; }
+  .table .value[data-spare] { display: none; }
+  .stack { justify-items: end; }
+  /* The drawing has room around it; its stroke ends where the text does. */
+  .mark { margin-right: -3px; }
+  .table .same td { padding-left: 36px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover svg, .toggle:hover .tally { color: var(--uf-ink); }
+  .row:hover .feature { color: var(--uf-ink); }
+  /* The column under the pointer lights up from its name to its last row, without a render. */
+  .root:has(.table [data-col="0"]:hover) [data-col="0"]:is(.columns *, .plan),
+  .root:has(.table [data-col="1"]:hover) [data-col="1"]:is(.columns *, .plan),
+  .root:has(.table [data-col="2"]:hover) [data-col="2"]:is(.columns *, .plan),
+  .root:has(.table [data-col="3"]:hover) [data-col="3"]:is(.columns *, .plan),
+  .root:has(.table [data-col="4"]:hover) [data-col="4"]:is(.columns *, .plan) { background: var(--uf-hover); }
+  .root:has(.table [data-col="0"]:hover) [data-col="0"][data-tinted]:is(.columns *, .plan),
+  .root:has(.table [data-col="1"]:hover) [data-col="1"][data-tinted]:is(.columns *, .plan),
+  .root:has(.table [data-col="2"]:hover) [data-col="2"][data-tinted]:is(.columns *, .plan),
+  .root:has(.table [data-col="3"]:hover) [data-col="3"][data-tinted]:is(.columns *, .plan),
+  .root:has(.table [data-col="4"]:hover) [data-col="4"][data-tinted]:is(.columns *, .plan) {
+    background: color-mix(in oklab, var(--uf-accent) calc(var(--uf-wash) * 1.6), var(--uf-surface));
+  }
+}
+@media (pointer: coarse) { .toggle { min-height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .columns span, .plan, .feature, .mark { transition: none; } }

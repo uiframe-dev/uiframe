@@ -1,0 +1,27 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; }
+.stage { cursor: default; }
+.inner { position: absolute; inset: 0; }
+.head { position: absolute; top: 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.svg { position: absolute; top: 28px; left: 0; }
+/* One neutral ink for every line; the story item and the item being read take the accent. */
+.item { --ink: color-mix(in oklab, var(--uf-ink) 48%, var(--uf-surface)); transition: opacity var(--uf-standard) var(--uf-ease); }
+.item[data-accent] { --ink: var(--uf-accent); }
+.item[data-dim] { opacity: .3; }
+.line { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; transition: stroke var(--uf-fast) var(--uf-ease); }
+.item[data-accent] .line { stroke-width: 2.5; }
+.dot { fill: var(--ink); stroke: var(--uf-surface); stroke-width: 2; transition: fill var(--uf-fast) var(--uf-ease); }
+.leader { fill: none; stroke: var(--uf-line-strong); stroke-width: 1; }
+
+.labels { position: absolute; inset: 28px 0 0; pointer-events: none; transition: opacity var(--uf-standard) var(--uf-ease); }
+.labels[data-dim] { opacity: .45; }
+.start, .end { position: absolute; display: flex; min-width: 0; height: 20px; align-items: center; gap: 8px; line-height: 20px; white-space: nowrap; translate: 0 -50%; }
+.stage[data-narrow] .labels { font-size: var(--uf-text-xs); }
+.start { left: 0; justify-content: flex-end; }
+.name { min-width: 0; overflow: hidden; color: var(--uf-ink-2); text-overflow: ellipsis; }
+.value { flex: none; font-variant-numeric: tabular-nums; }
+.labels[data-accent] .name { color: var(--uf-ink); }
+.labels[data-accent] .value { color: var(--uf-accent); font-weight: 500; }
+.rank { display: inline-flex; align-items: center; gap: 3px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.rank svg { fill: currentColor; }
+.empty { position: relative; min-height: 160px; }

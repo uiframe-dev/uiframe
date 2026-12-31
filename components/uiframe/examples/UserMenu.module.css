@@ -1,0 +1,4 @@
+.app { width: 100%; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); font-size: var(--uf-text-sm); }
+.bar { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--uf-line-soft); }
+.brand { font-size: var(--uf-text-md); font-weight: 500; }
+.note { display: grid; min-height: 200px; margin: 0; padding: 20px; place-items: center; color: var(--uf-ink-2); text-align: center; }

@@ -1,0 +1,143 @@
+/* UIFrame. MIT licence. */
+.layer {
+  position: fixed;
+  z-index: var(--uf-z-panel);
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(16vh, 140px) 16px 16px;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.scrim { position: absolute; inset: 0; background: var(--uf-scrim); }
+.panel {
+  box-sizing: border-box;
+  position: relative;
+  width: min(100%, 580px);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+  transform-origin: top center;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 54px;
+  padding: 0 10px 0 18px;
+  border-bottom: 1px solid var(--uf-line);
+  transition: border-color var(--uf-fast) var(--uf-ease);
+}
+.search:focus-within { border-bottom-color: var(--uf-line-strong); }
+.search > svg { flex: none; color: var(--uf-ink-3); }
+/* The caret is the focus sign here: the field is the whole top of the layer and always holds focus on open. */
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--uf-ink);
+  font: inherit;
+  font-size: var(--uf-text-field);
+  letter-spacing: inherit;
+  caret-color: var(--uf-accent);
+}
+.input::placeholder { color: var(--uf-ink-3); opacity: 1; }
+
+.frame { overflow: hidden; }
+.list {
+  box-sizing: border-box;
+  position: relative;
+  /* Ends mid-row when the list is longer, so it reads as scrollable. */
+  max-height: min(356px, 52vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  scroll-padding: 8px;
+  scrollbar-width: thin;
+}
+.group + .group { margin-top: 8px; }
+.heading { padding: 6px 10px 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 500; }
+.option {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--uf-h-md);
+  padding: 6px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.highlight { position: absolute; z-index: -1; inset: 0; background: var(--uf-accent-soft); }
+.icon { display: grid; flex: none; place-items: center; width: 16px; height: 16px; color: var(--uf-ink-2); }
+.copy { display: flex; flex: 1; align-items: baseline; gap: 8px; min-width: 0; }
+.label { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.description {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--uf-ink-3);
+  font-size: var(--uf-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hit { background: none; color: var(--uf-accent); font-weight: 500; }
+.option[aria-selected="true"] :is(.icon, .label) { color: var(--uf-accent); }
+.option[aria-disabled="true"] { cursor: not-allowed; }
+.option[aria-disabled="true"] :is(.icon, .label) { color: var(--uf-ink-3); }
+
+.keys { display: flex; flex: none; gap: 3px; }
+.panel kbd {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--uf-line);
+  border-radius: 6px;
+  background: var(--uf-surface);
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-size: var(--uf-text-xs);
+  line-height: 1;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-top: 1px solid var(--uf-line);
+  color: var(--uf-ink-3);
+  font-size: var(--uf-text-xs);
+}
+.footer span { display: inline-flex; align-items: center; gap: 4px; }
+.footer .count { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 480px) {
+  .layer { padding: 12px 12px 0; }
+  .search { padding: 0 6px 0 14px; }
+  .copy { flex-direction: column; gap: 0; }
+  .description { flex: none; max-width: 100%; }
+  .keys, .footer { display: none; }
+}
+@media (pointer: coarse) {
+  .option { min-height: var(--uf-tap); }
+  .footer { display: none; }
+}

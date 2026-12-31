@@ -1,0 +1,5 @@
+.card { width: 100%; max-width: 440px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); }
+.mine { display: grid; gap: 16px; padding: 20px; border-bottom: 1px solid var(--uf-line-soft); }
+.mine p { display: flex; margin: 0; align-items: center; gap: 10px; }
+.list { margin: 0; padding: 8px 20px; list-style: none; }
+.list li { display: flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 12px; }

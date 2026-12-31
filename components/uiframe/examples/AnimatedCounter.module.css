@@ -1,0 +1,4 @@
+.demo { display: grid; width: min(100%, 480px); box-sizing: border-box; gap: 24px; margin-inline: auto; padding: 24px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.row { display: flex; flex-wrap: wrap; gap: 16px 40px; padding-top: 20px; border-top: 1px solid var(--uf-line); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .row { column-gap: 20px; } }

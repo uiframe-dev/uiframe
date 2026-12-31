@@ -1,0 +1,134 @@
+/* UIFrame. MIT licence. */
+.root {
+  --cell: 44px;
+  --tall: 48px;
+  --between: 8px;
+  --round: 12px;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.label { font-weight: 500; overflow-wrap: anywhere; }
+
+.cells { display: flex; gap: var(--between); min-width: 0; }
+/* Each cell may shrink, so eight characters still fit a phone. */
+.cell { position: relative; flex: 0 1 var(--cell); min-width: 0; height: var(--tall); }
+.cell[data-split] { margin-left: 12px; }
+.cell input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--round);
+  background: var(--uf-surface);
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+  /* 16px or more, so iOS does not zoom the page on focus. */
+  font: inherit;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+  cursor: text;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.cell input::selection { background: transparent; }
+.cell input:-webkit-autofill { box-shadow: inset 0 0 0 100px var(--uf-surface); }
+.cell[data-filled] input { border-color: color-mix(in oklab, var(--uf-ink-3) 55%, var(--uf-line-strong)); }
+.cell input:focus { border-color: var(--uf-accent); }
+.cell input:read-only { cursor: progress; }
+.root[data-state="error"] .cell input { border-color: var(--uf-red); }
+.root[data-state="success"] .cell input { border-color: var(--uf-green); }
+.cells[data-disabled] input { border-color: var(--uf-line); background: var(--uf-muted); cursor: not-allowed; }
+
+.char, .caret, .ring { position: absolute; pointer-events: none; }
+.char {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.cells[data-disabled] .char { color: var(--uf-ink-3); }
+.cells[aria-busy] .char { color: var(--uf-ink-2); }
+.caret {
+  inset: 50% auto auto 50%;
+  width: 1.5px;
+  height: 20px;
+  margin: -10px 0 0 -.75px;
+  border-radius: 1px;
+  background: var(--uf-accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+.ring { inset: 0; border-radius: var(--round); border: 2px solid var(--uf-accent); }
+.root[data-state="error"] .ring { border-color: var(--uf-red); }
+.root[data-state="success"] .ring { border-color: var(--uf-green); }
+@keyframes blink { 50% { opacity: 0; } }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-width: 0; }
+.message { position: relative; flex: 1 1 200px; min-width: 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.message[data-tone="error"] { color: var(--uf-red); }
+.message[data-tone="success"] { color: color-mix(in oklab, var(--uf-green) 84%, var(--uf-ink)); }
+.copy { display: flex; gap: 6px; }
+.copy > span { min-width: 0; overflow-wrap: anywhere; }
+.copy svg { flex: none; margin-top: calc((1.45em - 14px) / 2); }
+.actions { flex: none; }
+
+@container (max-width: 320px) {
+  .cells { --between: 6px; }
+  .cell[data-split] { margin-left: 6px; }
+}
+.turn { display: none; }
+/* On a phone the cells of a long code join up, because gaps would push each one under a full touch target.
+   Five or six share one row; when even that is too tight, and for longer codes, the row breaks in two. */
+@media (pointer: coarse) {
+  @container (max-width: 324px) {
+    .cells[data-long] { --between: 0px; }
+    .cells[data-long] .cell { --round: 0px; flex: 1 1 44px; min-width: 44px; max-width: 56px; }
+    .cells[data-long] .cell + .cell { margin-left: -1px; }
+    .cells[data-long] .cell[data-split] { margin-left: 8px; }
+    .cells[data-long] .cell[data-first] { --round: 12px 0 0 12px; }
+    .cells[data-long] .cell[data-last] { --round: 0 12px 12px 0; }
+    .cells[data-long] .cell:focus-within { z-index: 1; }
+    .cells[data-long="rows"] { flex-wrap: wrap; row-gap: 8px; }
+    .cells[data-long="rows"] .turn { display: block; flex-basis: 100%; height: 0; margin-top: -8px; }
+    .cells[data-long="rows"] .cell[data-turn] { margin-left: 0; --round: 12px 0 0 12px; }
+    .cells[data-long="rows"] .cell[data-edge="fold"] { --round: 0 12px 12px 0; }
+  }
+  /* No room for the gap between groups: one unbroken strip. */
+  @container (max-width: 268px) {
+    .cells[data-long="row"] .cell[data-split] { margin-left: -1px; }
+    .cells[data-long="row"] .cell:is([data-first], [data-last]) { --round: 0px; }
+    .cells[data-long="row"] .cell[data-edge="start"] { --round: 12px 0 0 12px; }
+    .cells[data-long="row"] .cell[data-edge="end"] { --round: 0 12px 12px 0; }
+  }
+  @container (max-width: 258px) {
+    .cells[data-long="row"] { flex-wrap: wrap; row-gap: 8px; }
+    .cells[data-long="row"] .turn { display: block; flex-basis: 100%; height: 0; margin-top: -8px; }
+    .cells[data-long="row"] .cell[data-turn] { margin-left: 0; --round: 12px 0 0 12px; }
+    .cells[data-long="row"] .cell[data-edge="fold"] { --round: 0 12px 12px 0; }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .root:not([data-state]) .cell input:hover:not(:focus, :disabled) {
+    border-color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong));
+  }
+}
+@media (pointer: coarse) {
+  .root { --tall: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+}

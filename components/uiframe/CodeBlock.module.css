@@ -1,0 +1,96 @@
+/* UIFrame. MIT licence. */
+.block {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.flush { border: 0; border-radius: 0; background: none; }
+
+.header { container-type: inline-size; display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 6px 0 16px; border-bottom: 1px solid var(--uf-line-soft); }
+.file { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.file svg { flex: none; color: var(--uf-ink-3); }
+.name { min-width: 0; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.language { flex: none; color: var(--uf-ink-3); font-family: var(--uf-mono); font-size: var(--uf-text-xs); letter-spacing: 0; }
+.tools { display: flex; flex: none; align-items: center; gap: 2px; }
+.wrap[aria-pressed="true"] { color: var(--uf-accent); }
+
+.view { overflow: hidden; }
+.code {
+  margin: 0;
+  padding: 14px 0;
+  overflow-x: auto;
+  outline: none;
+  font-family: var(--uf-mono);
+  font-size: 12.5px;
+  font-variant-ligatures: none;
+  line-height: 20px;
+  letter-spacing: 0;
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+.code:focus-visible { outline: var(--uf-focus); outline-offset: -2px; border-radius: 4px; }
+/* Lines are as wide as the longest one, so a mark spans the full width even after scrolling sideways. */
+.code code { display: block; width: max-content; min-width: 100%; font: inherit; }
+.line { position: relative; display: block; box-sizing: border-box; min-height: 20px; padding: 0 18px; }
+.code[data-wrap] code { width: 100%; }
+.code[data-wrap] .line { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Numbers are drawn, not text, so selecting code never picks them up. */
+.code[data-numbers] .line { padding-left: calc(var(--digits) * 1ch + 36px); }
+.code[data-numbers] .line::before {
+  content: attr(data-line);
+  position: absolute;
+  left: 18px;
+  width: calc(var(--digits) * 1ch);
+  color: var(--uf-ink-3);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.line[data-marked] { background: var(--uf-accent-soft); box-shadow: inset 2px 0 0 var(--uf-accent); }
+.code[data-numbers] .line[data-marked]::before { color: var(--uf-accent); }
+
+/* Syntax roles are status and accent colours pulled toward the text colour, so they stay readable in both themes. */
+.comment { color: var(--uf-ink-3); }
+.keyword, .tag { color: var(--uf-accent); }
+.string { color: color-mix(in oklab, var(--uf-green) 84%, var(--uf-ink)); }
+.number { color: color-mix(in oklab, var(--uf-amber) 82%, var(--uf-ink)); }
+.type { color: color-mix(in oklab, var(--uf-accent) 48%, var(--uf-green)); }
+.call { color: color-mix(in oklab, var(--uf-accent) 46%, var(--uf-ink)); }
+.property { color: color-mix(in oklab, var(--uf-red) 58%, var(--uf-ink)); }
+
+.more {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 16px;
+  border: 0;
+  border-top: 1px solid var(--uf-line-soft);
+  background: none;
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease);
+}
+.more:focus-visible { outline: var(--uf-focus); outline-offset: -3px; border-radius: 0 0 var(--uf-r-panel) var(--uf-r-panel); }
+.more svg { color: var(--uf-ink-3); transition: rotate var(--uf-standard) var(--uf-ease); }
+.more[aria-expanded="true"] svg { rotate: 180deg; }
+
+/* The file name already ends in the language, so on a narrow block the name gets the room. */
+@container (max-width: 420px) { .name + .language { display: none; } }
+@media (hover: hover) and (pointer: fine) { .more:hover { background: var(--uf-hover); color: var(--uf-ink); } }
+@media (pointer: coarse) { .more { min-height: var(--uf-tap); } }
+@media (prefers-reduced-motion: reduce) { .more, .more svg { transition: none; } }

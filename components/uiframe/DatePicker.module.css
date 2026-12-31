@@ -1,0 +1,38 @@
+/* UIFrame. MIT licence. */
+.root { min-width: 0; }
+
+.layer {
+  /* Portalled above drawers too, so a picker inside a side panel is never hidden by it. */
+  z-index: var(--uf-z-pop);
+  box-sizing: border-box;
+  width: min(320px, 100vw - 16px);
+  padding: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px -14px -14px;
+  padding: 8px 10px 8px 24px;
+  border-top: 1px solid var(--uf-line);
+  color: var(--uf-ink-3);
+  font-size: var(--uf-text-xs);
+}
+.footer span { min-width: 0; }
+.layer:focus-visible { outline: none; }
+
+@media (pointer: coarse) {
+  .layer { width: min(344px, 100vw - 16px); padding: 12px; }
+  .footer { margin: 8px -12px -12px; }
+}

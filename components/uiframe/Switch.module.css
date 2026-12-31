@@ -1,0 +1,66 @@
+/* UIFrame. MIT licence. */
+.root {
+  display: inline-flex;
+  vertical-align: top;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.end { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 20px; }
+.root[data-disabled] { color: var(--uf-ink-3); cursor: not-allowed; }
+
+.box { position: relative; flex: none; width: 42px; height: 24px; }
+.input { position: absolute; z-index: 1; inset: -4px 0; width: 100%; height: 32px; margin: 0; opacity: 0; cursor: inherit; }
+
+.track {
+  display: block;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 3px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--uf-ink-3) 52%, var(--uf-surface));
+  transition: background-color var(--uf-standard) var(--uf-ease);
+}
+/* The thumb travels inside a fixed track, so nothing around the switch moves. Held down, it stretches toward the other side. */
+.thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--uf-on-fill);
+  box-shadow: var(--uf-shadow-1);
+  transition: translate var(--uf-considered) var(--uf-ease), width var(--uf-considered) var(--uf-ease);
+}
+.input:checked + .track { background: var(--uf-fill); }
+.input:checked + .track .thumb { translate: 18px; }
+.root:active:not([data-disabled]) .thumb { width: 22px; }
+.root:active:not([data-disabled]) .input:checked + .track .thumb { translate: 14px; }
+.input:focus-visible + .track { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.input:disabled + .track { opacity: .45; }
+
+.copy { display: grid; gap: 2px; min-width: 0; padding-top: calc((24px - 1.45em) / 2); overflow-wrap: anywhere; }
+.label { font-weight: 500; }
+.description { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+
+@media (hover: hover) and (pointer: fine) {
+  .root:hover .input:not(:disabled, :checked) + .track { background: color-mix(in oklab, var(--uf-ink-3) 66%, var(--uf-surface)); }
+  .root:hover .input:checked:not(:disabled) + .track {
+    background: color-mix(in oklab, var(--uf-fill) calc(100% - var(--uf-step-amount)), var(--uf-step));
+  }
+}
+@media (pointer: coarse) {
+  .input { inset: -10px -1px; width: 44px; height: 44px; }
+  .root:has(.copy) { padding-block: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track, .thumb { transition: none; }
+  .root:active:not([data-disabled]) .thumb { width: 18px; }
+  .root:active:not([data-disabled]) .input:checked + .track .thumb { translate: 18px; }
+}

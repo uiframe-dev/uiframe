@@ -1,0 +1,104 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; min-width: 0; font-size: var(--uf-text-sm); letter-spacing: var(--uf-tracking); }
+.control {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: var(--uf-h-md);
+  min-width: 0;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.control:has(.recorder:focus-visible) { border-color: var(--uf-accent); }
+.control[data-state="recording"] { border-color: var(--uf-accent); background: color-mix(in oklab, var(--uf-accent) 4%, var(--uf-surface)); }
+.control[data-state="clash"], .control[data-state="clash"]:has(.recorder:focus-visible) { border-color: color-mix(in oklab, var(--uf-amber) 70%, var(--uf-line-strong)); }
+.control[data-disabled] { background: var(--uf-muted); opacity: .55; }
+.recorder {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px 0 11px;
+  overflow: hidden;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--uf-ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.recorder:disabled { cursor: not-allowed; }
+.keys { display: inline-flex; align-items: center; gap: 4px; }
+.key { display: inline-flex; }
+.quiet { overflow: hidden; color: var(--uf-ink-3); text-overflow: ellipsis; white-space: nowrap; }
+.dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--uf-accent); animation: breathe 1.4s ease-in-out infinite; }
+.esc { flex: none; padding-right: 12px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.tools { display: flex; flex: none; align-items: center; gap: 2px; padding-right: 4px; }
+.tool {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--uf-r-control) - 4px);
+  background: transparent;
+  color: var(--uf-ink-3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.tool:focus-visible { outline: var(--uf-focus); outline-offset: -1px; }
+.tool:active:not(:disabled) { scale: var(--uf-press); }
+
+.slot { overflow: hidden; }
+.note { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding-top: 6px; color: var(--uf-ink-2); font-size: var(--uf-text-xs); line-height: var(--uf-leading); }
+.note > span:first-of-type { min-width: 0; overflow-wrap: anywhere; }
+.note b { color: var(--uf-ink); font-weight: 500; }
+.warn { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--uf-amber); }
+.answers { display: flex; gap: 12px; margin-left: auto; }
+.answers button { min-height: 24px; padding: 0 2px; border: 0; border-radius: 4px; background: none; color: var(--uf-accent); font: inherit; font-weight: 500; letter-spacing: inherit; cursor: pointer; }
+.answers button + button { color: var(--uf-ink-2); }
+.answers button:focus-visible { outline: var(--uf-focus); outline-offset: 1px; }
+
+.list { container-type: inline-size; min-width: 0; color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); }
+.groups { display: grid; align-items: start; gap: 0 32px; }
+.group { min-width: 0; overflow: hidden; }
+/* Every group owns its cell, so a search that folds one away never moves another across the sheet. */
+@container (min-width: 520px) {
+  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .group { grid-area: var(--row) / var(--column); }
+}
+.head { margin: 0; padding: 16px 0 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; letter-spacing: inherit; }
+.rows { margin: 0; padding: 0; list-style: none; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; color: var(--uf-ink-2); transition: opacity var(--uf-standard) var(--uf-ease); }
+.row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.row > .keys { position: relative; flex: none; }
+.fold { overflow: hidden; }
+.fold + .fold { border-top: 1px solid var(--uf-line-soft); }
+.row[data-dim] { opacity: .38; }
+.none { margin: 0; padding: 20px 0 8px; color: var(--uf-ink-2); overflow-wrap: anywhere; }
+
+@keyframes breathe { 50% { opacity: .35; } }
+@media (hover: hover) and (pointer: fine) {
+  .control:hover:not([data-state], [data-disabled], :has(.recorder:focus-visible)) { border-color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong)); }
+  .tool:hover:not(:disabled) { background: var(--uf-hover); color: var(--uf-ink); }
+  .answers button:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (pointer: coarse) {
+  .control { height: calc(var(--uf-tap) + 2px); }
+  .tools { padding-right: 0; }
+  .tool { width: var(--uf-tap); height: var(--uf-tap); }
+  .answers button { min-width: var(--uf-tap); min-height: var(--uf-tap); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+}

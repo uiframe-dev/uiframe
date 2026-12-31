@@ -1,0 +1,2 @@
+.demo { display: grid; width: min(100%, 480px); gap: 16px; }
+.card { min-width: 0; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }

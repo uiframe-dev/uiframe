@@ -1,0 +1,33 @@
+/* UIFrame. MIT licence. */
+.root { min-width: 0; font-size: var(--uf-text-sm); line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); }
+.list { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin: 0; padding: 0; list-style: none; }
+.item { display: inline-flex; max-width: 100%; align-items: center; gap: 4px; min-width: 0; }
+.chevron { flex: none; color: var(--uf-ink-3); opacity: .7; }
+.crumb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--uf-r-small);
+  background: none;
+  color: var(--uf-ink-2);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.crumb svg { flex: none; }
+.word { min-width: 0; }
+button.crumb { cursor: pointer; }
+.crumb:focus-visible { outline: var(--uf-focus); outline-offset: 0; }
+.current { color: var(--uf-ink); font-weight: 500; }
+.fold { min-width: 26px; justify-content: center; }
+
+@media (hover: hover) and (pointer: fine) { a.crumb:hover, button.crumb:hover { color: var(--uf-accent); } }
+@media (pointer: coarse) { :is(a, button).crumb { min-width: var(--uf-tap); min-height: var(--uf-tap); justify-content: center; } }

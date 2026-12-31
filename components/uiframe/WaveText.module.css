@@ -1,0 +1,13 @@
+/* UIFrame. MIT licence. */
+.wave { --tint: var(--uf-accent); position: relative; margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+/* Dragging sideways plays the letters, dragging up or down still scrolls the page. */
+.wave[data-hover] { touch-action: pan-y pinch-zoom; }
+.plain { user-select: none; -webkit-user-select: none; }
+.word, .home, .letter { display: inline-block; }
+.word { max-width: 100%; }
+/* The home box stays put and catches the pointer, so a letter that jumps away does not drop its own hover. */
+.letter {
+  color: color-mix(in oklab, var(--tint) var(--far, 0%), currentColor);
+  transform-origin: 50% 88%;
+  pointer-events: none;
+}

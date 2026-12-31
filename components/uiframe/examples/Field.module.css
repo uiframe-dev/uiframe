@@ -1,0 +1,3 @@
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: 420px; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.foot > span { color: var(--uf-ink-2); font-size: var(--uf-text-xs); }

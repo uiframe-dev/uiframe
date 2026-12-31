@@ -1,0 +1,104 @@
+/* UIFrame. MIT licence. */
+.frame { min-width: 0; }
+.bar { position: relative; display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
+
+.pill, .add {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  height: var(--uf-h-sm);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 1px solid var(--uf-line);
+  border-radius: 999px;
+  background: var(--uf-surface);
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-size: var(--uf-text-sm);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--uf-tracking);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), border-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease);
+}
+.pill { gap: 6px; padding: 0 11px 0 9px; }
+/* The viewer's own reaction: accent text, a tinted fill and a full-strength edge. */
+.pill[aria-pressed="true"] { border-color: var(--uf-accent); background: var(--uf-accent-soft); color: var(--uf-accent); }
+.pill:active:not(:disabled) { background: var(--uf-muted); }
+.pill[aria-pressed="true"]:active:not(:disabled) { background: color-mix(in oklab, var(--uf-accent) calc(var(--uf-wash) * 2), var(--uf-surface)); }
+.addSlot { display: inline-flex; flex: none; }
+.add { width: 40px; padding: 0; color: var(--uf-ink-3); }
+.add[aria-expanded="true"] { border-color: var(--uf-line-strong); background: var(--uf-muted); color: var(--uf-ink); }
+.pill:disabled, .add:disabled { background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
+.pill:focus-visible, .add:focus-visible, .option:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+
+.symbol { position: relative; display: grid; place-items: center; font-size: 15px; line-height: 1; }
+.symbol svg { display: block; width: 1.1em; height: 1.1em; }
+[aria-pressed="true"] > .symbol svg { fill: color-mix(in oklab, currentColor 22%, transparent); }
+
+/* Add turns into close while the picker is open. */
+.swap { display: grid; place-items: center; }
+.swap svg { grid-area: 1 / 1; transition: opacity var(--uf-fast) var(--uf-ease), rotate var(--uf-standard) var(--uf-ease), scale var(--uf-standard) var(--uf-ease); }
+.swap:not([data-open]) svg:last-child, .swap[data-open] svg:first-child { opacity: 0; scale: .6; }
+.swap:not([data-open]) svg:last-child { rotate: -45deg; }
+.swap[data-open] svg:first-child { rotate: 45deg; }
+.count { position: relative; display: inline-grid; min-width: 1ch; font-variant-numeric: tabular-nums; }
+
+.picker {
+  z-index: var(--uf-z-pop);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(346px, calc(100vw - 16px));
+  padding: 5px;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-2);
+}
+.options { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+.option {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uf-r-control);
+  background: transparent;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.option .symbol { font-size: 20px; }
+/* A chosen option has a ring, so it never reads as the highlight passing by. */
+.option[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--uf-accent); color: var(--uf-accent); }
+.highlight { position: absolute; inset: 0; border-radius: inherit; background: var(--uf-hover); }
+.caption { min-height: 18px; margin: 3px 0 2px; color: var(--uf-ink-2); font-size: var(--uf-text-xs); line-height: 18px; letter-spacing: var(--uf-tracking); text-align: center; }
+.name { display: block; animation: name var(--uf-fast) var(--uf-ease-enter); }
+@keyframes name { from { opacity: 0; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover:not(:disabled), .add:hover:not(:disabled) { border-color: var(--uf-line-strong); background: var(--uf-muted); color: var(--uf-ink); }
+  .pill[aria-pressed="true"]:hover:not(:disabled) { border-color: var(--uf-accent); background: color-mix(in oklab, var(--uf-accent) calc(var(--uf-wash) * 1.6), var(--uf-surface)); color: var(--uf-accent); }
+}
+@media (pointer: coarse) {
+  .pill, .add { height: var(--uf-tap); min-width: var(--uf-tap); }
+  .option { width: var(--uf-tap); height: var(--uf-tap); }
+}
+@media (pointer: coarse) and (max-width: 420px) {
+  .options { display: grid; grid-template-columns: repeat(var(--columns), var(--uf-tap)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill, .add, .swap svg { transition: none; }
+  .name { animation: none; }
+}

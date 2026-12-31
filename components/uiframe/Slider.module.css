@@ -1,0 +1,136 @@
+/* UIFrame. MIT licence. */
+/* The rail is inset by half a thumb, so a thumb at either limit stays inside the component. */
+.root {
+  --thumb: 20px;
+  --rail: 6px;
+  /* The ring that grows around a thumb under the pointer. */
+  --halo: color-mix(in oklab, var(--uf-accent) 18%, transparent);
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-width: 0; }
+.label { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.readout { display: inline-flex; flex: none; gap: 5px; color: var(--uf-ink-2); }
+.dash { color: var(--uf-ink-3); }
+
+.body { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; }
+.leading, .trailing { display: flex; align-items: center; height: var(--uf-h-md); color: var(--uf-ink-3); }
+.leading { grid-area: 1 / 1; margin-right: 10px; }
+.trailing { grid-area: 1 / 3; margin-left: 10px; }
+/* The whole row takes the press. Vertical pans still scroll the page. */
+.control { grid-area: 1 / 2; min-width: 0; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.above { margin: 0 calc(var(--thumb) / 2); }
+.row { position: relative; height: var(--uf-h-md); padding: 0 calc(var(--thumb) / 2); }
+.rail {
+  position: relative;
+  container-type: inline-size;
+  top: calc(50% - var(--rail) / 2);
+  height: var(--rail);
+}
+.rail::before { content: ""; position: absolute; inset: 0 calc(var(--rail) / -2); border-radius: 99px; background: color-mix(in oklab, var(--uf-ink) 10%, var(--uf-surface)); }
+.fill {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--from) * 100% - var(--rail) / 2);
+  width: calc((var(--to) - var(--from)) * 100% + var(--rail));
+  border-radius: 99px;
+  background: var(--uf-fill);
+  transition: left var(--uf-standard) var(--uf-ease), width var(--uf-standard) var(--uf-ease);
+}
+.tick {
+  position: absolute;
+  top: calc(50% - 1.5px);
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--uf-ink) 38%, transparent);
+}
+.tick[data-on] { background: color-mix(in oklab, var(--uf-on-fill) 70%, transparent); }
+
+.thumb {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(var(--to) * 100%);
+  width: var(--thumb);
+  height: var(--thumb);
+  margin: calc(var(--thumb) / -2) 0 0 calc(var(--thumb) / -2);
+  border: 2px solid var(--uf-fill);
+  border-radius: 50%;
+  background: var(--uf-on-fill);
+  cursor: grab;
+  box-shadow: 0 0 0 0 var(--halo);
+  transition: left var(--uf-standard) var(--uf-ease), box-shadow var(--uf-standard) var(--uf-ease);
+}
+.thumb[data-thumb="0"] { left: calc(var(--from) * 100%); }
+/* A fingertip needs more than the drawn dot. */
+.thumb::after { content: ""; position: absolute; inset: -11px; border-radius: 50%; }
+.thumb:focus { outline: none; }
+.thumb:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.thumb[data-held] { z-index: 2; }
+.thumb[data-held] { box-shadow: 0 0 0 7px var(--halo); }
+.root[data-dragging] .fill { transition: none; }
+.root[data-dragging] .thumb { transition: box-shadow var(--uf-standard) var(--uf-ease); }
+.root[data-dragging] :is(.control, .thumb) { cursor: grabbing; }
+
+/* Centred on its thumb until it would leave the component, then it holds at the edge. */
+.bubble {
+  --at: calc(var(--to) * 100cqi);
+  --half: calc(var(--thumb) / 2);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 3px 9px;
+  translate: clamp(-1 * (var(--at) + var(--half)), -50%, 100cqi + var(--half) - var(--at) - 100%) 0;
+  border-radius: 99px;
+  background: var(--uf-fill);
+  color: var(--uf-on-fill);
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  scale: .85;
+  transform-origin: 50% 100%;
+  transition: opacity var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.thumb[data-thumb="0"] .bubble { --at: calc(var(--from) * 100cqi); }
+.bubble[data-on] { opacity: 1; scale: 1; }
+
+.marks { position: relative; grid-area: 2 / 2; height: 20px; margin: -4px calc(var(--thumb) / 2) 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.mark { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; cursor: pointer; transition: color var(--uf-fast) var(--uf-ease); }
+.mark[data-edge="start"] { translate: max(-50%, var(--thumb) / -2) 0; }
+.mark[data-edge="end"] { translate: min(-50%, var(--thumb) / 2 - 100%) 0; }
+.mark[data-on] { color: var(--uf-ink-2); }
+
+.root[data-disabled] { color: var(--uf-ink-3); }
+.root[data-disabled] :is(.control, .thumb, .mark) { cursor: not-allowed; }
+.root[data-disabled] .readout { color: var(--uf-ink-3); }
+.root[data-disabled] .fill { background: color-mix(in oklab, var(--uf-ink-3) 55%, var(--uf-surface)); }
+.root[data-disabled] .thumb { border-color: color-mix(in oklab, var(--uf-ink-3) 55%, var(--uf-surface)); background: var(--uf-muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .root:not([data-disabled]) .thumb:hover:not([data-held]) { box-shadow: 0 0 0 5px var(--halo); }
+  .root:not([data-disabled]) .mark:hover { color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .row, .leading, .trailing { height: var(--uf-tap); }
+  .bubble { bottom: calc(100% + 18px); }
+  .marks { height: var(--uf-tap); }
+  .mark { display: grid; justify-items: center; min-width: var(--uf-tap); height: var(--uf-tap); }
+  .mark[data-edge="start"] { justify-items: start; translate: calc(var(--thumb) / -2) 0; }
+  .mark[data-edge="end"] { justify-items: end; translate: calc(var(--thumb) / 2 - 100%) 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill, .thumb, .root[data-dragging] .thumb, .bubble, .mark { transition: none; }
+  .bubble { scale: 1; }
+}

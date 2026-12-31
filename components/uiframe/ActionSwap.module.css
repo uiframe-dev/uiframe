@@ -1,0 +1,18 @@
+/* UIFrame. MIT licence. */
+.button.button {
+  max-width: 100%;
+  transition:
+    padding var(--uf-considered) var(--uf-ease), background-color var(--uf-standard) var(--uf-ease),
+    border-color var(--uf-standard) var(--uf-ease), color var(--uf-standard) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.button:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.button[aria-busy] { cursor: progress; }
+/* Without a working label the button closes around the spinner. */
+.button.button[data-folded] { padding-inline: calc((var(--size) - 18px) / 2); }
+.button[data-folded] > span > span > span > span { gap: 0; }
+.button[data-tone="quiet"] { --face: var(--uf-muted); --text: var(--uf-ink-2); }
+.button[data-tone="danger"] { --text: var(--uf-red); }
+.icon { display: grid; }
+.button[data-tone="success"] .icon { color: var(--uf-green); }
+.button[data-tone="warning"] .icon { color: var(--uf-amber); }
+@media (pointer: coarse) { .button { min-width: var(--uf-tap); } }

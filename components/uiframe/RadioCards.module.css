@@ -1,0 +1,117 @@
+/* UIFrame. MIT licence. */
+.root {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.legend { margin: 0 0 8px; padding: 0; font-weight: 500; overflow-wrap: anywhere; }
+.hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.cards { position: relative; display: grid; gap: 8px; }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column)), 1fr)); gap: 12px; }
+
+.card {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: 4px 12px;
+  min-width: 0;
+  min-height: var(--uf-tap);
+  padding: 15px 16px;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease),
+    box-shadow var(--uf-fast) var(--uf-ease);
+}
+/* The body row takes the spare height, so figures share one baseline even when one description wraps further. */
+.grid .card { grid-template: "body mark" 1fr "meta meta" auto / minmax(0, 1fr) auto; }
+.list .card { grid-template: "mark body meta" auto / auto minmax(0, 1fr) auto; align-items: center; padding-block: 13px; }
+
+/* A second hairline inside the edge gives the chosen card weight without moving anything. */
+.card:has(.input:checked) { border-color: var(--uf-accent); background: var(--uf-accent-soft); box-shadow: inset 0 0 0 .5px var(--uf-accent); }
+/* Once measured, a single ring carries the choice and glides from card to card. It lies over the card and tints it. */
+.ring {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--uf-accent);
+  border-radius: var(--uf-r-panel);
+  background: color-mix(in oklab, var(--uf-accent) var(--uf-wash), transparent);
+  box-shadow: inset 0 0 0 .5px var(--uf-accent);
+  pointer-events: none;
+  transition: translate var(--uf-considered) var(--uf-ease), width var(--uf-considered) var(--uf-ease), height var(--uf-considered) var(--uf-ease);
+}
+.ring[data-still] { transition: none; }
+.ring[data-off] { border-color: var(--uf-line-strong); background: none; box-shadow: none; }
+.cards[data-ring] .card:has(.input:checked) { border-color: transparent; background: var(--uf-surface); box-shadow: none; }
+.cards[data-ring] .card[data-disabled]:has(.input:checked) { background: var(--uf-muted); }
+.root[aria-invalid="true"] .card:not(:has(.input:checked)) { border-color: color-mix(in oklab, var(--uf-red) 55%, var(--uf-line)); }
+.card:has(.input:focus-visible) { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.card[data-disabled] { background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
+.card[data-disabled]:has(.input:checked) { border-color: var(--uf-line-strong); box-shadow: none; }
+
+.input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.mark {
+  box-sizing: border-box;
+  display: grid;
+  grid-area: mark;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid color-mix(in oklab, var(--uf-ink-3) 45%, var(--uf-line-strong));
+  border-radius: 50%;
+  background: var(--uf-surface);
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease),
+    scale var(--uf-standard) var(--uf-ease);
+}
+.mark::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--uf-on-fill);
+  opacity: 0;
+  scale: .4;
+  transition: opacity var(--uf-fast) var(--uf-ease), scale var(--uf-considered) var(--uf-ease);
+}
+.input:checked + .mark { border-color: var(--uf-fill); background: var(--uf-fill); }
+.input:checked + .mark::after { opacity: 1; scale: 1; }
+.card:active:not([data-disabled]) .mark { scale: .94; }
+.input:disabled + .mark { border-color: var(--uf-line-strong); background: var(--uf-muted); }
+.input:disabled + .mark::after { background: var(--uf-ink-3); }
+
+.body { display: grid; grid-area: body; align-content: start; gap: 3px; min-width: 0; }
+.title { display: flex; align-items: flex-start; gap: 8px; min-width: 0; font-weight: 500; }
+.icon { display: grid; flex: none; place-items: center; height: 1.45em; color: var(--uf-ink-2); }
+.card:has(.input:checked) .icon { color: var(--uf-accent); }
+.card[data-disabled] .icon { color: inherit; }
+.label { min-width: 0; overflow-wrap: anywhere; }
+.detail { color: var(--uf-ink-2); font-size: var(--uf-text-xs); text-wrap: pretty; overflow-wrap: anywhere; }
+.card[data-disabled] .detail { color: inherit; }
+.meta { grid-area: meta; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.grid .meta { margin-top: 10px; font-size: var(--uf-text-lg); letter-spacing: -.01em; }
+.list .meta { text-align: end; }
+
+.message { display: flex; gap: 6px; margin: 0; padding-top: 8px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.message[data-invalid] { color: var(--uf-red); }
+.message svg { flex: none; margin-top: calc((1.45em - 14px) / 2); }
+.message span { min-width: 0; overflow-wrap: anywhere; }
+
+@media (hover: hover) and (pointer: fine) {
+  .root:not([aria-invalid="true"]) .card:hover:not([data-disabled], :has(.input:checked)) { border-color: var(--uf-line-strong); background: color-mix(in oklab, var(--uf-muted) 50%, var(--uf-surface)); }
+}
+@media (pointer: coarse) { .list .card { padding-block: 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .card, .ring, .mark, .mark::after { transition: none; }
+  .card:active:not([data-disabled]) .mark { scale: 1; }
+}

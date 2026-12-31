@@ -1,0 +1,116 @@
+/* UIFrame. MIT licence. */
+.root { container-type: inline-size; width: 100%; min-width: 0; overflow: hidden; }
+.bar {
+  --face: var(--uf-muted);
+  --text: var(--uf-ink);
+  --quiet: var(--uf-ink-2);
+  --ring: var(--uf-accent);
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  min-height: 44px;
+  align-items: center;
+  padding: 5px 8px 5px 16px;
+  border-bottom: 1px solid var(--uf-line);
+  background: var(--face);
+  color: var(--text);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.bar[data-tone="accent"] {
+  --face: var(--uf-fill);
+  --text: var(--uf-on-fill);
+  --quiet: var(--uf-on-fill);
+  --ring: var(--uf-on-fill);
+  border-bottom-color: transparent;
+}
+/* On a wide bar the controls float at the end, so the message is centred on the page and not on what is left of it. */
+.view { position: relative; flex: 1; min-width: 0; min-height: 32px; overflow: hidden; }
+.face {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 12px;
+  padding: 4px 132px 4px 124px;
+  text-align: center;
+}
+.controls { position: absolute; top: 50%; right: 8px; display: flex; gap: 2px; translate: 0 -50%; }
+.message { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.timer { display: inline-flex; gap: 6px; color: var(--quiet); white-space: nowrap; }
+.time { display: inline-flex; color: var(--text); font-weight: 500; transition: opacity var(--uf-standard); }
+.timer[data-pending] .time { opacity: 0; }
+
+.action {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.action svg { transition: translate var(--uf-fast) var(--uf-ease); }
+.icon {
+  appearance: none;
+  position: relative;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--quiet);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.icon > * { grid-area: 1 / 1; }
+.icon:active { scale: var(--uf-press); }
+.action:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.icon:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.ring { width: 22px; height: 22px; rotate: -90deg; fill: none; stroke: var(--ring); stroke-width: 1.6; stroke-linecap: round; }
+.ring circle:first-child { stroke: currentColor; opacity: .25; }
+
+@container (max-width: 760px) {
+  .bar { gap: 8px; align-items: flex-start; }
+  .face { justify-content: flex-start; padding-inline: 0; text-align: left; }
+  .controls { position: static; flex: none; translate: none; }
+}
+/* A phone gives the words the whole first row and puts the arrows under them. */
+@container (max-width: 480px) {
+  .bar[data-several] { flex-wrap: wrap; row-gap: 0; }
+  .bar[data-several] .view { flex-basis: 100%; }
+  .bar[data-several] .controls { width: 100%; margin-left: -10px; }
+  .bar[data-several] .dismiss { position: absolute; top: 5px; right: 8px; }
+  .bar[data-several]:has(.dismiss) .face { padding-right: 40px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .icon:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+}
+@media (pointer: coarse) {
+  .icon { width: var(--uf-tap); height: var(--uf-tap); }
+  .face { min-height: var(--uf-tap); }
+  .action::after { content: ""; position: absolute; inset: -12px -6px; }
+  @container (min-width: 760.02px) { .face { padding-inline: 190px; } }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .action:hover svg { translate: 2px; } }

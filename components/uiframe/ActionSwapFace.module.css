@@ -1,0 +1,21 @@
+/* UIFrame. MIT licence. */
+.frame { position: relative; display: inline-grid; align-items: center; justify-items: center; clip-path: inset(-6px -3px); }
+.frame[data-align="start"] { justify-items: start; }
+.phase, .sizer { grid-area: 1 / 1; display: inline-flex; width: max-content; align-items: center; gap: 8px; white-space: nowrap; }
+.sizer { visibility: hidden; pointer-events: none; }
+/* Outgoing content leaves the flow where it stood, so the frame can already glide to the new width. */
+.leaving { position: absolute; inset: 0; width: auto; justify-content: center; }
+.frame[data-align="start"] .leaving { justify-content: start; }
+.icon { display: inline-grid; flex: none; width: 16px; height: 16px; place-items: center; }
+.icon svg { display: block; width: 16px; height: 16px; }
+
+.draw path { stroke-dasharray: 1; animation: draw var(--uf-considered) var(--uf-ease) 60ms backwards; }
+.spinner { display: block; width: 14px; height: 14px; border: 1.5px solid color-mix(in oklab, currentColor 28%, transparent); border-block-start-color: currentColor; border-radius: 50%; animation: turn .75s linear infinite; }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes turn { to { rotate: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .draw path { animation: none; }
+  .spinner { animation-duration: 2.4s; }
+}

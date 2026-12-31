@@ -1,0 +1,7 @@
+.demo { position: relative; box-sizing: border-box; width: 100%; min-height: 580px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--uf-line); }
+.state { min-width: 0; margin: 0; color: var(--uf-ink-2); font-size: var(--uf-text-sm); }
+.page { max-width: 480px; margin-inline: auto; padding: 32px 20px; }
+.page h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+.page p { margin: 12px 0 0; color: var(--uf-ink-2); }
+@media (max-width: 480px), (pointer: coarse) { .demo { min-height: 680px; } }

@@ -1,0 +1,107 @@
+/* UIFrame. MIT licence. */
+.root {
+  container: faq / inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.root * { box-sizing: border-box; }
+.stack { display: grid; gap: 28px; max-width: 720px; margin: 0 auto; padding: clamp(32px, 6cqi, 72px) clamp(16px, 4cqi, 32px); }
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 24px clamp(28px, 5cqi, 64px);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(32px, 6cqi, 72px) clamp(16px, 4cqi, 32px);
+}
+.rail { display: grid; gap: 24px; min-width: 0; }
+
+.head { display: grid; gap: 10px; }
+.stack .head { justify-items: center; text-align: center; }
+.head h2 { margin: 0; font-size: clamp(28px, 20px + 1.6cqi, 36px); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+.head p { max-width: 48ch; margin: 0; color: var(--uf-ink-2); font-size: var(--uf-text-md); line-height: 1.5; text-wrap: pretty; }
+
+.ask { display: flex; align-items: flex-start; gap: 12px; }
+.ask > :last-child { min-width: 0; }
+.sign { display: inline-flex; flex: none; margin-top: calc((1lh - 18px) / 2); color: var(--uf-ink-3); transition: color var(--uf-fast) var(--uf-ease); }
+[aria-expanded="true"] .sign { color: var(--uf-accent); }
+
+/* The answer starts under the question, not under its mark (18px mark, 12px gap). */
+.inset { padding-left: 30px; }
+.excerpt { display: block; margin-top: 2px; color: var(--uf-ink-2); font-size: var(--uf-text-sm); font-weight: 400; line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); overflow-wrap: anywhere; }
+
+.found { border-radius: 3px; background: color-mix(in oklab, var(--uf-accent) 18%, transparent); color: inherit; }
+
+.topics { display: grid; gap: 2px; }
+.topic {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--uf-h-md);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.topic[aria-pressed="true"] { color: var(--uf-accent); }
+.topic:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.on { position: absolute; z-index: -1; inset: 0; background: var(--uf-accent-soft); }
+.count { color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; font-variant-numeric: tabular-nums; }
+.topic[aria-pressed="true"] .count { color: inherit; }
+.swap { grid-area: 1 / 2 / span 2; min-width: 0; animation: appear var(--uf-considered) var(--uf-ease-enter); }
+
+.search { display: grid; gap: 8px; }
+.search p { margin: 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.empty { display: grid; justify-items: center; gap: 12px; padding: 32px 0; border-block: 1px solid var(--uf-line); color: var(--uf-ink-2); text-align: center; overflow-wrap: anywhere; }
+.empty p { margin: 0; }
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 11px 11px 11px 20px;
+  border: 1px solid var(--uf-line);
+  border-radius: 24px;
+  background: var(--uf-surface);
+}
+.contact p { display: grid; flex: 1 1 160px; min-width: 0; margin: 0; }
+.contact strong { font-weight: 500; }
+.contact p > span { color: var(--uf-ink-2); }
+
+@keyframes appear { from { opacity: 0; } }
+
+@container faq (max-width: 640px) {
+  .columns { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .swap { grid-area: auto; }
+  .topics { display: flex; flex-wrap: wrap; }
+  .topic { justify-content: flex-start; gap: 8px; }
+}
+@container faq (max-width: 420px) {
+  .contact { padding: 16px; }
+  .contact > :last-child { flex: 1 1 100%; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .topic:hover:not([aria-pressed="true"]) { color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .topic { min-height: var(--uf-tap); }
+}

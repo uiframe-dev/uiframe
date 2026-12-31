@@ -1,0 +1,112 @@
+/* UIFrame. MIT licence. */
+.root { --marker: 28px; --reach: var(--uf-tap); min-width: 0; color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); }
+.horizontal { width: 100%; container: stepper / inline-size; }
+.list { margin: 0; padding: 0; list-style: none; }
+.horizontal .list { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
+.step { position: relative; min-width: 0; }
+
+.head {
+  appearance: none;
+  position: relative;
+  display: grid;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uf-r-small);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.head[data-link] { cursor: pointer; touch-action: manipulation; }
+/* The ring sits on the marker, because a box around the whole step would cross the rail. */
+.head:focus-visible { outline: none; }
+.head:focus-visible .marker { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.head:focus-visible .label { color: var(--uf-ink); }
+.horizontal .head { width: fit-content; justify-items: start; gap: 10px; padding-inline-end: 16px; }
+.vertical .head { width: 100%; grid-template-columns: var(--marker) minmax(0, 1fr); column-gap: 12px; }
+.vertical .step:not(:last-child) { padding-bottom: 22px; }
+
+.marker {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  width: var(--marker);
+  height: var(--marker);
+  place-items: center;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: 50%;
+  background: var(--uf-surface);
+  color: var(--uf-ink-3);
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition:
+    background-color var(--uf-standard) var(--uf-ease), border-color var(--uf-standard) var(--uf-ease),
+    box-shadow var(--uf-considered) var(--uf-ease), color var(--uf-standard) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.glyph { grid-area: 1 / 1; display: grid; place-items: center; }
+.step[data-status="current"] .marker {
+  border-color: var(--uf-fill);
+  background: var(--uf-fill);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--uf-accent) 14%, transparent);
+  color: var(--uf-on-fill);
+}
+.step[data-status="complete"] .marker { border-color: transparent; background: var(--uf-accent-soft); color: var(--uf-accent); }
+.step[data-status="error"] .marker {
+  border-color: var(--uf-red);
+  background: color-mix(in oklab, var(--uf-red) var(--uf-tint), var(--uf-surface));
+  color: var(--uf-red);
+}
+.head[data-link]:active .marker { scale: var(--uf-press); }
+
+/* The rail stays put. Only its fill travels, starting at the step that was just finished. */
+.rail { position: absolute; overflow: hidden; border-radius: 2px; background: color-mix(in oklab, var(--uf-ink) 10%, var(--uf-surface)); pointer-events: none; }
+.horizontal .rail { top: calc(var(--marker) / 2 - 1px); height: 2px; inset-inline: calc(var(--marker) + 8px) 8px; }
+.vertical .rail { top: calc(var(--marker) + 6px); bottom: 6px; width: 2px; inset-inline-start: calc(var(--marker) / 2 - 1px); }
+.fill { position: absolute; inset: 0; background: var(--uf-accent); transition: scale var(--uf-considered) var(--uf-ease); }
+.horizontal .fill { scale: 0 1; transform-origin: left; }
+.horizontal .fill:dir(rtl) { transform-origin: right; }
+.vertical .fill { scale: 1 0; transform-origin: top; }
+.fill[data-filled] { scale: 1 1; }
+
+.text { display: block; min-width: 0; }
+.vertical .text { padding-top: 4px; }
+.label { display: block; color: var(--uf-ink-3); font-weight: 500; line-height: 20px; overflow-wrap: anywhere; transition: color var(--uf-standard) var(--uf-ease); }
+.step[data-status="complete"] .label { color: var(--uf-ink-2); }
+.step[data-status="current"] .label, .step[data-status="error"] .label, .caption .label { color: var(--uf-ink); }
+.fold { display: block; overflow: hidden; }
+.note, .error { display: block; padding-top: 1px; font-size: var(--uf-text-xs); overflow-wrap: anywhere; }
+.note { color: var(--uf-ink-3); }
+.error { color: var(--uf-red); }
+
+.caption { display: none; margin-top: 14px; }
+.position { display: block; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+
+.compact .text { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.compact .caption { display: block; }
+.compact.vertical .head { width: var(--marker); }
+/* --reach is how wide a touch area may be: the markers stand closer than 44px once there are many steps.
+   Labels no longer fit side by side: keep the markers and name the current step underneath. */
+@container stepper (max-width: 480px) {
+  .horizontal .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .horizontal .caption { display: block; }
+  .horizontal .head { --reach: min(var(--uf-tap), (100cqi - var(--marker)) / max(1, var(--count) - 1)); padding-inline-end: 0; }
+  .horizontal .list { grid-template-columns: repeat(calc(var(--count) - 1), minmax(0, 1fr)) var(--marker); }
+}
+.compact.horizontal .head { --reach: min(var(--uf-tap), (100cqi - var(--marker)) / max(1, var(--count) - 1)); padding-inline-end: 0; }
+.compact.horizontal .list { grid-template-columns: repeat(calc(var(--count) - 1), minmax(0, 1fr)) var(--marker); }
+
+@media (hover: hover) and (pointer: fine) {
+  .head[data-link]:hover .label { color: var(--uf-ink); }
+  .step[data-status="complete"] .head[data-link]:hover .marker { background: color-mix(in oklab, var(--uf-accent) 18%, var(--uf-surface)); }
+}
+@media (pointer: coarse) {
+  /* A finger's room around the marker of every step button. The marker itself stays as it is. */
+  button.head::before { content: ""; position: absolute; top: -8px; bottom: -4px; inset-inline: calc((var(--reach) - var(--marker)) / -2) 0; min-width: var(--reach); min-height: var(--uf-tap); }
+}

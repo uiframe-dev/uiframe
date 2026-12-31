@@ -1,0 +1,27 @@
+/* UIFrame. MIT licence. */
+/* Only listens for keys; the slider keeps its place in the layout. */
+.keys { display: contents; }
+.root { row-gap: 10px; }
+.chart { position: relative; height: 72px; margin-bottom: -10px; }
+.bars { display: block; width: 100%; height: 100%; fill: color-mix(in oklab, var(--uf-ink) 12%, var(--uf-surface)); }
+/* The lit copy lies on top and is cut exactly where the thumbs are, so a bar can be partly in the range. */
+.lit { position: absolute; inset: 0; transition: clip-path var(--uf-standard) var(--uf-ease); }
+.lit[data-held] { transition: none; }
+.lit .bars { fill: var(--uf-fill); }
+[data-disabled] .lit .bars { fill: color-mix(in oklab, var(--uf-ink-3) 45%, var(--uf-surface)); }
+/* While a thumb is held, a hairline shows where it cuts the data. */
+.guide {
+  position: absolute;
+  top: 0;
+  bottom: -8px;
+  width: 1px;
+  background: var(--uf-accent);
+  opacity: 0;
+  transition: opacity var(--uf-fast) var(--uf-ease);
+}
+.guide[data-on] { opacity: 1; }
+/* The readout and the guide carry the value; a bubble would cover the bars it is about. */
+.root [role="slider"] > span { display: none; }
+.root:focus-within .guide { will-change: opacity; }
+@media (pointer: coarse) { .chart { height: 80px; } }
+@media (prefers-reduced-motion: reduce) { .lit, .guide { transition: none; } }

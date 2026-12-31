@@ -1,0 +1,167 @@
+/* UIFrame. MIT licence. */
+/* The root is the size container: a day is one seventh of a month, so the whole grid scales with the column it sits in. */
+.root {
+  --count: 1;
+  --rows: 6;
+  --between: 24px;
+  --cell: calc((100cqi - (var(--count) - 1) * var(--between)) / var(--count) / 7);
+  --row: var(--cell);
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  max-width: 316px;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.root[data-months="2"] { max-width: 584px; }
+
+.header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; margin-bottom: 8px; }
+.titles { display: flex; flex: 1; gap: var(--between); min-width: 0; padding-left: 10px; }
+/* Old and new names share one cell while they cross. */
+.title { display: grid; flex: 1; min-width: 0; font-size: var(--uf-text-md); font-weight: 500; }
+.title > span { grid-area: 1 / 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.controls { display: flex; flex: none; align-items: center; gap: 2px; }
+.today { padding-inline: 10px; }
+.step[aria-disabled="true"] { color: var(--uf-ink-3); cursor: not-allowed; opacity: .45; }
+
+/* The clip box reaches 4px past the grid, so the focus ring of an edge day is never cut. */
+.viewport {
+  display: grid;
+  height: calc(28px + var(--rows) * var(--row) + 8px);
+  margin: -4px;
+  padding: 4px;
+  overflow: hidden;
+  transition: height var(--uf-considered) var(--uf-ease);
+}
+.slide { grid-area: 1 / 1; min-width: 0; height: max-content; }
+.pane { display: flex; gap: var(--between); }
+.grid { flex: 1 1 0; min-width: 0; }
+.week { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.weekday { overflow: hidden; height: 28px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); line-height: 24px; text-align: center; }
+.blank { height: var(--row); }
+
+.day {
+  --face: transparent;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  height: var(--row);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--uf-ink);
+  font: inherit;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.day:focus-visible { outline: none; }
+/* Behind a week: one bar that stretches to the day under the pointer. Then the round hover face, the gliding disc and the number. */
+.bar {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--to) * 100% / 7 + 2px);
+  left: calc(var(--from) * 100% / 7 + 2px);
+  height: calc(min(var(--row), var(--cell)) - 4px);
+  translate: 0 -50%;
+  border-radius: 99px;
+  background: var(--uf-accent-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: left var(--uf-standard) var(--uf-ease), right var(--uf-standard) var(--uf-ease), opacity var(--uf-fast) var(--uf-ease);
+}
+.bar[data-on] { opacity: 1; }
+.day::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(var(--row), var(--cell));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--face);
+  background-clip: padding-box;
+}
+.day:focus-visible::after { outline: var(--uf-focus); outline-offset: 0; }
+.disc {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - min(var(--row), var(--cell)) / 2 + 2px);
+  left: calc(50% - min(var(--row), var(--cell)) / 2 + 2px);
+  width: calc(min(var(--row), var(--cell)) - 4px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--uf-fill);
+}
+.day:focus-visible .disc { box-shadow: 0 0 0 2px var(--uf-raised); }
+.number { position: relative; z-index: 2; transition: scale var(--uf-standard) var(--uf-ease); }
+.day:active:not([aria-disabled="true"]) .number { scale: .92; }
+
+.day[data-band="middle"] { color: color-mix(in oklab, var(--uf-accent) 60%, var(--uf-ink)); }
+
+/* Today carries a dot under its number, in the colour of the number. */
+.day[data-today] { color: var(--uf-accent); font-weight: 500; }
+.day[data-today] .number::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.day[data-outside] { color: var(--uf-ink-3); }
+.day[data-disc] { color: var(--uf-on-fill); font-weight: 500; }
+/* Open, but on the far side of a blocked day: picking it starts a new range. */
+.day[data-far] { color: var(--uf-ink-3); }
+.day[aria-disabled="true"] { color: color-mix(in oklab, var(--uf-ink-3) 60%, transparent); cursor: not-allowed; }
+
+/* Two months: each name sits over its own month, and the arrows close the row. */
+.root[data-months="2"] .controls { position: absolute; right: 0; }
+.root[data-months="2"] .title:last-child { padding-right: 70px; }
+
+/* Narrow columns: the month name takes its own row. */
+@container (max-width: 250px) {
+  .header { flex-wrap: wrap; }
+  .titles { flex-basis: 100%; }
+}
+/* With the Today button the row runs out of room sooner: the name keeps its full text on a row of its own,
+   Today sits under it and the arrows stay at the far edge. */
+@container (max-width: 262px) {
+  .header:has(.today) { flex-wrap: wrap; }
+  .header:has(.today) .titles { flex-basis: 100%; }
+  .header:has(.today) .controls { flex: 1; }
+  .header:has(.today) .today { margin-right: auto; }
+}
+/* Touch targets make the same row wider, so it breaks earlier. */
+@media (pointer: coarse) {
+  @container (max-width: 300px) {
+    .header:has(.today) { flex-wrap: wrap; }
+    .header:has(.today) .titles { flex-basis: 100%; }
+    .header:has(.today) .controls { flex: 1; }
+    .header:has(.today) .today { margin-right: auto; }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .day:hover:not([aria-disabled="true"], [data-disc]) { --face: var(--uf-hover); }
+}
+@media (pointer: coarse) {
+  .root { --row: max(var(--uf-tap), var(--cell)); }
+  .step, .today { min-height: var(--uf-tap); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewport, .day, .bar, .number { transition: none; }
+}

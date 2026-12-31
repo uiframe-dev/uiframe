@@ -1,0 +1,50 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; display: inline-flex; min-width: 0; max-width: 100%; color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); }
+.root:focus-visible { outline: 0; }
+.root:focus-visible .surface { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+/* Only the width moves. Every state keeps its natural size against the leading edge, so text never squeezes. */
+.surface { --tall: calc(var(--uf-h-md) - 2px); --round: calc(var(--uf-r-control) - 1px); position: relative; box-sizing: content-box; height: var(--tall); min-width: 0; max-width: calc(100% - 2px); overflow: clip; border: 1px solid var(--uf-line); border-radius: var(--uf-r-control); background: var(--uf-surface); }
+.surface[data-disabled] { background: var(--uf-muted); }
+.face { display: flex; box-sizing: border-box; width: max-content; max-width: 100%; height: 100%; align-items: center; white-space: nowrap; }
+.face[inert] { position: absolute; inset: 0 auto auto 0; max-width: none; pointer-events: none; }
+
+.face .rest { min-height: 100%; border: 0; border-radius: var(--round); color: var(--uf-ink); }
+.face .rest:active { scale: 1; }
+.face .rest:disabled { color: var(--uf-ink-3); }
+.face .rest:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.icon { display: inline-grid; place-items: center; color: var(--uf-ink-2); }
+.icon svg { display: block; width: 16px; height: 16px; }
+
+.prompt { min-width: 0; flex: 0 1 auto; max-width: 280px; overflow: hidden; padding-inline: 14px 8px; font-weight: 500; text-overflow: ellipsis; }
+.face .answer { min-height: calc(var(--tall) - 6px); margin-inline-end: 3px; padding-inline: 11px; border: 0; border-radius: calc(var(--round) - 3px); }
+.face .answer:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.face .confirm { background: color-mix(in oklab, var(--uf-red) calc(var(--uf-tint) + 2%), var(--uf-surface)); color: var(--uf-red); }
+.root[data-tone="neutral"] .face .confirm { background: var(--uf-accent-soft); color: var(--uf-accent); }
+.face .back { color: var(--uf-ink); background: var(--uf-muted); }
+.hold { display: inline-flex; }
+.hold .answer { background: color-mix(in oklab, var(--uf-red) calc(var(--uf-tint) + 2%), var(--uf-surface)); overflow: clip; touch-action: none; }
+.root[data-tone="neutral"] .hold .answer { background: var(--uf-accent-soft); color: var(--uf-accent); }
+
+.status { display: inline-flex; min-width: 0; align-items: center; gap: 8px; padding-inline: 13px; font-weight: 500; }
+.status:not(:last-child) { padding-inline-end: 9px; }
+.quiet { color: var(--uf-ink-2); }
+.good, .bad { display: inline-grid; place-items: center; }
+.good { color: var(--uf-green); }
+.bad { color: var(--uf-red); }
+.seconds { display: inline-block; min-width: 1ch; font-variant-numeric: tabular-nums; animation: tick var(--uf-standard) var(--uf-ease-enter); }
+@keyframes tick { from { opacity: 0; translate: 0 .35em; } }
+.ring { width: 16px; height: 16px; flex: none; rotate: -90deg; }
+.ring circle { stroke: var(--uf-line-strong); stroke-width: 1.7; }
+.ring circle + circle { stroke: var(--uf-red); stroke-dasharray: 1; stroke-linecap: round; animation: drain 3s linear forwards; }
+.root[data-tone="neutral"] .ring circle + circle { stroke: var(--uf-accent); }
+@keyframes drain { to { stroke-dashoffset: 1; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .face .confirm:hover { background: color-mix(in oklab, var(--uf-red) calc(var(--uf-tint) + 8%), var(--uf-surface)); color: var(--uf-red); }
+  .root[data-tone="neutral"] .face .confirm:hover { background: color-mix(in oklab, var(--uf-accent) calc(var(--uf-wash) + 7%), var(--uf-surface)); color: var(--uf-accent); }
+}
+@media (pointer: coarse) {
+  .surface { --tall: calc(var(--uf-tap) + 6px); }
+}
+/* Progress stays visible under reduced motion: the ring is information, not decoration. */
+@media (prefers-reduced-motion: reduce) { .surface { transition: none; } .seconds { animation: none; } }

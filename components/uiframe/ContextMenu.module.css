@@ -1,0 +1,5 @@
+/* UIFrame. MIT licence. */
+.target { min-width: 0; border-radius: var(--uf-r-control); -webkit-touch-callout: none; }
+.target:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.point { position: fixed; visibility: hidden; pointer-events: none; }
+@media (pointer: coarse) { .target { user-select: none; -webkit-user-select: none; } }

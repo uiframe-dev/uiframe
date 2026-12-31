@@ -1,0 +1,6 @@
+.thread { display: grid; width: 100%; max-width: 440px; box-sizing: border-box; gap: 24px; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); }
+.post { display: flex; align-items: flex-start; gap: 12px; }
+.body { min-width: 0; flex: 1; }
+.by { margin: 0; font-weight: 500; }
+.by span { margin-left: 6px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; font-variant-numeric: tabular-nums; }
+.text { margin: 2px 0 10px; color: var(--uf-ink-2); }

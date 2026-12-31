@@ -1,0 +1,22 @@
+/* UIFrame. MIT licence. */
+.root { --tone: var(--uf-fill); width: 100%; min-width: 0; color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); }
+.root[data-complete] { --tone: var(--uf-green); }
+.root[data-failed] { --tone: var(--uf-red); }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.label { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.value { display: inline-flex; flex: none; align-items: baseline; gap: 5px; color: var(--uf-ink-2); font-variant-numeric: tabular-nums; }
+/* Out of the baseline, so the label beside it does not move when the check arrives. */
+.check { display: grid; align-self: center; color: var(--uf-green); }
+.track { position: relative; height: 6px; overflow: hidden; border-radius: 99px; background: color-mix(in oklab, var(--uf-ink) 9%, var(--uf-surface)); }
+.fill { position: absolute; inset: 0; border-radius: inherit; background: var(--tone); transition: background-color var(--uf-standard) var(--uf-ease); }
+.sweep { position: absolute; inset: 0 auto 0 0; width: 36%; border-radius: inherit; background: var(--tone); animation: sweep 1.4s cubic-bezier(.5, 0, .5, 1) infinite; }
+.hint { display: flex; gap: 6px; margin-top: 8px; color: var(--uf-ink-2); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hint > span { min-width: 0; }
+.hint svg { flex: none; margin-top: 2px; }
+.root[data-failed] .hint { color: var(--uf-red); }
+@keyframes sweep { from { translate: -100% 0; } to { translate: 280% 0; } }
+@keyframes breathe { from { opacity: .35; } to { opacity: .8; } }
+/* Without movement an unknown amount reads as a full, slowly breathing bar. */
+@media (prefers-reduced-motion: reduce) {
+  .sweep { width: 100%; animation: breathe 1.6s ease-in-out infinite alternate; }
+}

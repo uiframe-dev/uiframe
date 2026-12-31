@@ -1,0 +1,74 @@
+/* UIFrame. MIT licence. */
+/* The list sits above side panels too, because a form inside a drawer opens it. */
+.panel {
+  --pad: 6px;
+  z-index: var(--uf-z-pop);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: min(160px, calc(100vw - 16px));
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-2);
+  color: var(--uf-ink);
+  font-family: var(--uf-font);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.list {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: 2px;
+  max-height: min(300px, 44dvh);
+  padding: var(--pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.bare { display: none; }
+.group { display: grid; gap: 2px; }
+.group + .group { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--uf-line-soft); }
+.heading { padding: 6px 10px 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 500; }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: calc(var(--uf-r-panel) - var(--pad) - 1px);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.option[data-active] { background: var(--uf-muted); }
+.option[aria-selected="true"] { background: var(--uf-accent-soft); color: var(--uf-accent); }
+.option[aria-selected="true"][data-active] {
+  background: color-mix(in oklab, var(--uf-accent) calc(var(--uf-wash) + 6%), var(--uf-surface));
+}
+.option[aria-disabled="true"] { color: var(--uf-ink-3); cursor: not-allowed; opacity: .62; }
+
+.icon { display: grid; flex: none; place-items: center; min-width: 16px; color: var(--uf-ink-2); }
+.option[aria-selected="true"] .icon { color: inherit; }
+.text { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.description { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.mark { background: none; color: inherit; font-weight: 500; }
+.tick {
+  display: grid;
+  flex: none;
+  opacity: 0;
+  scale: .7;
+  transition: opacity var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.tick[data-on] { opacity: 1; scale: 1; }
+.empty { padding: 16px; color: var(--uf-ink-2); text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+
+@media (pointer: coarse) { .option { min-height: var(--uf-tap); } }
+@media (prefers-reduced-motion: reduce) { .tick { scale: 1; transition: none; } }

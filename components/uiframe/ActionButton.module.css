@@ -1,0 +1,11 @@
+/* UIFrame. MIT licence. */
+.button.button { max-width: 100%; }
+.button:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.button[aria-busy] { cursor: progress; }
+.mark { display: inline-grid; width: 16px; height: 16px; margin-inline-end: -2px; place-items: center; transition: translate var(--uf-standard) var(--uf-ease); }
+.mark svg { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover:not(:disabled) .mark[data-phase="rest"] { translate: 2px; }
+}
+@media (pointer: coarse) { .button { min-width: var(--uf-tap); } }
+@media (prefers-reduced-motion: reduce) { .button .mark.mark { transition: none; translate: none; } }

@@ -1,0 +1,76 @@
+/* UIFrame. MIT licence. */
+.tray {
+  --size: 36px;
+  --pad: 4px;
+  --side: 12px;
+  --glow: color-mix(in oklab, var(--uf-ink) 7%, transparent);
+  --glow-press: color-mix(in oklab, var(--uf-ink) 12%, transparent);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pad);
+  padding: var(--pad);
+  border: 1px solid color-mix(in oklab, var(--uf-ink) 4%, transparent);
+  border-radius: var(--uf-r-control);
+  background: color-mix(in oklab, var(--uf-ink) 5%, transparent);
+  color: var(--uf-ink-2);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.sm { --size: 30px; --pad: 3px; --side: 10px; font-size: var(--uf-text-xs); }
+.floating { border-color: var(--uf-line); background: var(--uf-raised); box-shadow: var(--uf-shadow-2); }
+.vertical { flex-direction: column; align-items: stretch; }
+
+.highlight { position: absolute; z-index: 1; inset: 0 auto auto 0; border-radius: calc(var(--uf-r-control) - var(--pad) - 1px); background: var(--glow); pointer-events: none; transition: background-color var(--uf-fast) var(--uf-ease); }
+.highlight[data-pressed] { background: var(--glow-press); }
+
+.button {
+  display: inline-flex;
+  flex: none;
+  box-sizing: border-box;
+  min-width: var(--size);
+  height: var(--size);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 var(--side);
+  border: 0;
+  border-radius: calc(var(--uf-r-control) - var(--pad) - 1px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.button:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.button[data-lit] { color: var(--uf-ink); }
+.button[aria-pressed="true"] { background: color-mix(in oklab, var(--uf-accent) calc(var(--uf-wash) + 4%), transparent); color: var(--uf-accent); }
+.button[aria-disabled] { color: var(--uf-ink-3); cursor: not-allowed; }
+.button[aria-disabled] .content { opacity: .55; }
+.alone { width: var(--size); padding: 0; }
+.vertical .button:not(.alone) { justify-content: flex-start; }
+.vertical .alone { align-self: center; }
+
+.content { position: relative; z-index: 2; display: inline-flex; transition: scale var(--uf-standard) var(--uf-ease); }
+.button:active:not([aria-disabled]) .content { scale: var(--uf-press); }
+.content > span > span { gap: 7px; }
+.content > .lone > span { gap: 0; }
+
+.rule { flex: none; width: 1px; height: calc(var(--size) / 2); margin-inline: 2px; background: color-mix(in oklab, var(--uf-ink) 12%, transparent); }
+.vertical .rule { align-self: center; width: calc(var(--size) / 2); height: 1px; margin: 2px 0; }
+
+/* Seven touch targets plus separators have to fit a phone, so the gaps give way first. */
+@media (pointer: coarse) {
+  .tray { --size: var(--uf-tap); gap: 0; }
+  .rule { margin-inline: 1px; }
+}

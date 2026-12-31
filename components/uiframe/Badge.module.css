@@ -1,0 +1,64 @@
+/* UIFrame. MIT licence. */
+.badge {
+  --tone: var(--uf-ink-2);
+  --glyph: 14px;
+  --mark: 6px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  max-width: 100%;
+  padding-inline: 9px;
+  border: 1px solid color-mix(in oklab, var(--tone) var(--uf-edge), var(--uf-surface));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--tone) 10%, var(--uf-surface));
+  color: color-mix(in oklab, var(--tone) 78%, var(--uf-ink));
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--uf-tracking);
+  line-height: 1.45;
+  vertical-align: middle;
+  transition: background-color var(--uf-standard), border-color var(--uf-standard), color var(--uf-standard);
+}
+.blue { --tone: var(--uf-accent); }
+.green { --tone: var(--uf-green); }
+.amber { --tone: var(--uf-amber); }
+.red { --tone: var(--uf-red); }
+/* Categorical colours are blends of the status roles, so they follow the theme like everything else. */
+.teal { --tone: color-mix(in oklab, var(--uf-green) 65%, var(--uf-accent)); }
+.sky { --tone: color-mix(in oklab, var(--uf-accent) 68%, var(--uf-green)); }
+.violet { --tone: color-mix(in oklab, var(--uf-accent) 70%, var(--uf-red)); }
+.orchid { --tone: color-mix(in oklab, var(--uf-accent) 50%, var(--uf-red)); }
+.rose { --tone: color-mix(in oklab, var(--uf-red) 78%, var(--uf-accent)); }
+
+.sm { --glyph: 12px; --mark: 5px; height: 20px; padding-inline: 7px; gap: 4px; font-size: 11px; }
+.lg { --glyph: 16px; --mark: 7px; height: 28px; padding-inline: 11px; font-size: var(--uf-text-sm); }
+.square { border-radius: var(--uf-r-small); }
+.sm.square { border-radius: 6px; }
+.borderless { border-color: transparent; background-clip: border-box; }
+/* An icon has air of its own, so the edge beside it moves in to look even. */
+.marked { padding-inline-start: 7px; }
+.sm.marked { padding-inline-start: 5px; }
+.lg.marked { padding-inline-start: 9px; }
+
+.text { position: relative; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line { display: block; overflow: hidden; text-overflow: ellipsis; }
+.text[data-gliding], .text[data-gliding] .line { text-overflow: clip; }
+.leaving { position: absolute; top: 0; left: 0; width: max-content; pointer-events: none; }
+.dot { flex: none; width: var(--mark); height: var(--mark); border-radius: 50%; background: var(--tone); }
+.icon { display: grid; flex: none; place-items: center; color: color-mix(in oklab, var(--tone) 88%, var(--uf-ink)); }
+.icon svg { display: block; width: var(--glyph); height: var(--glyph); }
+.glyph { display: block; grid-area: 1 / 1; }
+
+.removable { padding-inline-end: 2px; gap: 4px; }
+.remove { position: relative; display: grid; width: 18px; height: 18px; flex: none; place-items: center; padding: 0; border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease); }
+.sm .remove { width: 14px; height: 14px; }
+.lg .remove { width: 22px; height: 22px; }
+.square .remove { border-radius: 5px; }
+.remove:focus-visible { outline: var(--uf-focus); outline-offset: -1px; }
+.remove:active { scale: var(--uf-press); background: color-mix(in oklab, currentColor 16%, transparent); }
+@media (hover: hover) and (pointer: fine) { .remove:hover { background: color-mix(in oklab, currentColor 14%, transparent); } }
+/* The badge keeps its size; the area a finger can hit grows past it. */
+@media (pointer: coarse) { .remove::after { position: absolute; top: 50%; left: 50%; width: var(--uf-tap); height: var(--uf-tap); translate: -50% -50%; content: ""; } }

@@ -1,0 +1,22 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; gap: 12px; }
+.ridge { transition: opacity var(--uf-standard) var(--uf-ease); }
+.ridge[data-dim] { opacity: .4; }
+/* Its lifted copy stands in for it. The base fades as the copy rises, and is back at once when the copy goes. */
+.ridge[data-on] :is(.fill, .line) { opacity: 0; transition: opacity var(--uf-considered) var(--uf-ease); }
+/* Opaque fills: each ridge hides the valley of the row behind it. */
+.fill { fill: var(--fill); transition: fill var(--uf-considered) var(--uf-ease); }
+.line { fill: none; stroke: var(--tone); stroke-width: 1.5; stroke-linejoin: round; transition: stroke var(--uf-considered) var(--uf-ease); }
+.lens { translate: 0 -6px; animation: lift var(--uf-considered) var(--uf-ease); }
+.lensFill { fill: color-mix(in oklab, var(--tone) 16%, var(--uf-surface)); }
+.middle { fill: color-mix(in oklab, var(--tone) 46%, var(--uf-surface)); }
+.median { stroke: var(--uf-ink); stroke-width: 1.5; stroke-linecap: round; }
+.lensLine { fill: none; stroke: var(--tone); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.name { position: absolute; left: 0; overflow: hidden; color: var(--uf-ink-2); font-size: var(--uf-text-xs); line-height: 18px; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; transition: color var(--uf-fast) var(--uf-ease); }
+.name[data-on] { color: var(--uf-accent); font-weight: 500; }
+.scale { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.scale > :first-child { color: var(--uf-ink-2); }
+.steps { display: inline-flex; gap: 2px; }
+.step { width: 18px; height: 10px; border-radius: 3px; background: var(--tone); }
+@keyframes lift { from { opacity: 0; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .lens { translate: none; animation: none; } .ridge[data-on] :is(.fill, .line) { transition: none; } }

@@ -1,0 +1,82 @@
+/* UIFrame. MIT licence. */
+/* A flat row on the surface. What is on sinks into an accent tint, unlike Segmented's raised pill on a sunken track. */
+.group {
+  --cell: 30px;
+  --gap: 2px;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.sm { --cell: 24px; border-radius: 12px; font-size: var(--uf-text-xs); }
+.group[aria-disabled="true"] { background: var(--uf-muted); }
+
+.item {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--cell);
+  height: var(--cell);
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.sm .item { padding: 0 8px; border-radius: 8px; }
+.icons .item { width: calc(var(--cell) + 4px); padding: 0; }
+.item[data-on] { color: var(--uf-accent); }
+.item:disabled { color: var(--uf-ink-3); cursor: not-allowed; }
+.item:disabled:not([data-on]) .content { opacity: .62; }
+.item:focus-visible { z-index: 1; outline: var(--uf-focus); outline-offset: 0; }
+
+.fill { position: absolute; z-index: -1; inset: 0; background: var(--uf-accent-soft); pointer-events: none; }
+.item:disabled .fill { background: color-mix(in oklab, var(--uf-ink) 12%, var(--uf-surface)); }
+.fill[data-many] {
+  border-radius: 10px;
+  opacity: 0;
+  scale: .88;
+  transition: opacity var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease), right var(--uf-standard) var(--uf-ease),
+    border-radius var(--uf-standard) var(--uf-ease);
+}
+.sm .fill[data-many] { border-radius: 8px; }
+.item[data-on] .fill[data-many] { opacity: 1; scale: 1; }
+.group .fill[data-after] { right: calc(var(--gap) * -1); border-start-end-radius: 0; border-end-end-radius: 0; }
+.group .fill[data-before] { border-start-start-radius: 0; border-end-start-radius: 0; }
+
+.content { display: inline-flex; align-items: center; gap: 6px; transition: scale var(--uf-standard) var(--uf-ease); }
+.item:active:not(:disabled) .content { scale: var(--uf-press); }
+.icon { display: grid; place-items: center; }
+
+@media (hover: hover) and (pointer: fine) {
+  .item:hover:not(:disabled, [data-on]) { background: var(--uf-muted); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .group { --cell: var(--uf-tap); }
+  .icons .item { width: var(--uf-tap); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item, .content, .fill[data-many] { transition: none; }
+  .fill[data-many] { scale: 1; }
+}

@@ -1,0 +1,107 @@
+/* UIFrame. MIT licence. */
+.group {
+  --edge: var(--uf-line-strong);
+  --inset: 4px;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: var(--uf-h-md);
+  border: 1px solid var(--edge);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  cursor: text;
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.group:has(.input:read-only:not(:disabled)) { background: var(--uf-muted); }
+.group:has(.input:focus, .trigger[aria-expanded="true"]) { --edge: var(--uf-accent); }
+.group:has(.input[aria-invalid="true"]) { --edge: var(--uf-red); }
+/* An invalid field keeps its red edge; a second hairline, drawn over the segments, shows where the caret is. */
+.group:has(.input[aria-invalid="true"]:focus)::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--uf-red); border-radius: calc(var(--uf-r-control) - 1px); pointer-events: none; }
+.group:has(.input:disabled) { background: var(--uf-muted); opacity: .55; cursor: not-allowed; }
+
+.input {
+  appearance: none;
+  flex: 1 1 0;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: calc(var(--uf-r-control) - 1px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--uf-text-field);
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+  /* The edge of the whole field shows the focus. */
+  outline: none;
+}
+.input::placeholder { color: var(--uf-ink-3); opacity: 1; }
+.input::-webkit-search-cancel-button, .input::-webkit-search-decoration { appearance: none; }
+.input:read-only:not(:disabled) { color: var(--uf-ink-2); }
+.input:disabled { cursor: not-allowed; }
+.inline + .input { padding-left: 8px; }
+.input:has(+ .inline) { padding-right: 8px; }
+.input:has(+ .slot) { padding-right: 4px; }
+
+.addon { display: inline-flex; flex: none; align-items: center; gap: 6px; white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.addon svg { flex: none; }
+.inline { justify-content: center; min-width: 10px; color: var(--uf-ink-3); transition: color var(--uf-fast) var(--uf-ease); }
+.inline:first-child { padding-left: 12px; }
+.inline:last-child { padding-right: 12px; }
+.group:has(.input:focus) .inline > svg { color: var(--uf-accent); }
+/* Segments sit against the edge and carry its inner corner themselves, so nothing in the field has to be clipped. */
+.segment { box-sizing: border-box; align-self: stretch; padding: 0 12px; border: 0 solid var(--uf-line); background: var(--uf-muted); color: var(--uf-ink-2); }
+.segment:first-child { border-right-width: 1px; border-radius: calc(var(--uf-r-control) - 1px) 0 0 calc(var(--uf-r-control) - 1px); }
+.segment:last-child { border-left-width: 1px; border-radius: 0 calc(var(--uf-r-control) - 1px) calc(var(--uf-r-control) - 1px) 0; }
+
+.slot { display: inline-flex; flex: none; align-items: center; }
+.slot:first-child { margin-left: var(--inset); }
+.slot:last-child { margin-right: var(--inset); }
+.button.button { --size: 28px; min-height: var(--size); padding-inline: 10px; border-radius: calc(var(--uf-r-control) - 1px - var(--inset)); }
+.button.square { padding: 0; }
+
+.swap { position: relative; display: inline-grid; align-items: center; justify-items: end; min-width: 28px; }
+.swap > * { grid-area: 1 / 1; }
+.rest { display: flex; padding-right: 4px; transition: opacity var(--uf-fast) var(--uf-ease); }
+.rest[data-away] { opacity: 0; }
+.clear { display: flex; }
+
+.trigger { position: relative; margin: 0; padding-right: 9px; font: inherit; letter-spacing: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease); }
+.trigger:disabled { cursor: not-allowed; }
+.trigger[aria-expanded="true"] { color: var(--uf-ink); }
+.trigger:focus-visible:not([aria-expanded="true"]) { outline: var(--uf-focus); outline-offset: -3px; }
+.shown { display: grid; justify-items: start; overflow: hidden; font-variant-numeric: tabular-nums; }
+.shown > * { grid-area: 1 / 1; }
+.sizer { visibility: hidden; }
+.chevron { color: var(--uf-ink-3); transition: rotate var(--uf-standard) var(--uf-ease); }
+.trigger[aria-expanded="true"] .chevron { rotate: 180deg; }
+.code { min-width: 34px; font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover:not(:has(.input:is(:focus, :disabled, :read-only, [aria-invalid="true"]), .trigger[aria-expanded="true"])) {
+    --edge: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong));
+  }
+  .trigger:hover:not(:disabled) { background: color-mix(in oklab, var(--uf-muted) calc(100% - var(--uf-step-amount) / 2), var(--uf-step)); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .group { height: var(--uf-tap); }
+  .button.button { --size: 36px; min-width: var(--uf-tap); border-radius: calc(var(--uf-r-control) - 4px); }
+  .group { --inset: 3px; }
+  /* The shell's edge counts as part of the picker's target. */
+  .trigger { min-width: var(--uf-tap); }
+  .trigger::after { content: ""; position: absolute; inset: -1px 0; }
+  .swap { min-width: var(--uf-tap); }
+  .rest { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .group, .inline, .rest, .trigger, .chevron { transition: none; } }

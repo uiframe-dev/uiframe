@@ -1,0 +1,22 @@
+/* UIFrame. MIT licence. */
+.frame { z-index: var(--uf-z-pop); }
+.bubble {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 16px));
+  padding: 7px 11px;
+  border-radius: calc(var(--uf-r-control) - 4px);
+  background: var(--uf-ink);
+  color: var(--uf-bg);
+  font-size: var(--uf-text-xs);
+  line-height: 1.4;
+  letter-spacing: var(--uf-tracking);
+  overflow-wrap: anywhere;
+}
+.words { position: relative; display: inline-block; max-width: 100%; vertical-align: top; }
+.line { display: block; }
+.key {
+  margin-left: 8px;
+  color: color-mix(in oklab, var(--uf-bg) 66%, var(--uf-ink));
+  font: inherit;
+}

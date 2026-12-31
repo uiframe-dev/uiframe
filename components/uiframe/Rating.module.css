@@ -1,0 +1,50 @@
+/* UIFrame. MIT licence. */
+.root {
+  --star: 24px;
+  --cell: 32px;
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.sm { --star: 16px; --cell: 22px; }
+.lg { --star: 30px; --cell: 42px; }
+.label { font-weight: 500; overflow-wrap: anywhere; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; max-width: 100%; }
+/* Cells are wider than their stars; the margin lines the first star up with the label. */
+.stars { display: inline-flex; flex-wrap: wrap; margin-inline: calc((var(--star) - var(--cell)) / 2); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.star { position: relative; display: grid; flex: none; place-items: center; width: var(--cell); height: var(--cell); border-radius: var(--uf-r-small); }
+.star svg { display: block; width: var(--star); height: var(--star); }
+.empty { grid-area: 1 / 1; color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong)); }
+.full { grid-area: 1 / 1; color: var(--uf-accent); transition: clip-path var(--uf-fast) var(--uf-ease); }
+.full svg, .full svg * { fill: currentColor; }
+.stars[data-preview] .full { color: color-mix(in oklab, var(--uf-accent) 72%, var(--uf-surface)); }
+
+.input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.input[data-half] { z-index: 1; width: 50%; }
+.input:disabled { cursor: not-allowed; }
+.star:has(.input:focus-visible) { outline: var(--uf-focus); outline-offset: -1px; }
+.star:active:has(.input:not(:disabled)) { scale: var(--uf-press); }
+
+.value { display: inline-grid; color: var(--uf-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.value > * { grid-area: 1 / 1; }
+.value[data-empty] { color: var(--uf-ink-3); }
+.ghost { visibility: hidden; }
+/* A new wording rises into the cell, so a change of score reads as a change. */
+.word { animation: rise var(--uf-standard) var(--uf-ease-enter); }
+@keyframes rise { from { opacity: 0; translate: 0 3px; } }
+.hint { color: var(--uf-ink-3); font-size: var(--uf-text-xs); overflow-wrap: anywhere; }
+.root[data-disabled] :is(.full, .label, .value) { color: var(--uf-ink-3); }
+
+@media (pointer: coarse) { .stars[data-live] { --cell: var(--uf-tap); } }
+@media (prefers-reduced-motion: reduce) {
+  .full { transition: none; }
+  .word { animation: none; }
+}

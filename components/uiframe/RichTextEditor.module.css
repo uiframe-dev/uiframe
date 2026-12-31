@@ -1,0 +1,213 @@
+/* UIFrame. MIT licence. */
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  transition: border-color var(--uf-fast) var(--uf-ease);
+}
+.root:has(.text:focus) { border-color: var(--uf-accent); }
+.root[data-invalid] { border-color: var(--uf-red); }
+.root[data-disabled] { background: var(--uf-muted); }
+
+.bar { display: flex; flex-wrap: wrap; gap: 2px 0; padding: 6px; border-bottom: 1px solid var(--uf-line); }
+.group { display: flex; gap: 2px; }
+.group + .group::before { content: ""; align-self: center; width: 1px; height: 18px; margin: 0 6px; background: var(--uf-line); }
+.tool {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--uf-h-sm);
+  height: var(--uf-h-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uf-r-control);
+  background: transparent;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease),
+    scale var(--uf-standard) var(--uf-ease);
+}
+.tool:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.tool:active:not([aria-disabled], [aria-haspopup]) { scale: var(--uf-press); transition-duration: var(--uf-instant); }
+.tool[aria-pressed="true"] { background: var(--uf-accent-soft); color: var(--uf-accent); }
+.tool[aria-disabled] { color: color-mix(in oklab, var(--uf-ink) 34%, var(--uf-surface)); cursor: not-allowed; }
+
+/* The writing area. Plain semantic HTML styled here, so typed and pasted content look the same. */
+.text {
+  position: relative;
+  box-sizing: border-box;
+  min-height: var(--min);
+  max-height: var(--max);
+  padding: 14px 16px 16px;
+  overflow-y: auto;
+  border-radius: inherit;
+  outline: none;
+  font-size: max(var(--uf-text-field), var(--uf-text-md));
+  line-height: 1.6;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  caret-color: var(--uf-accent);
+}
+.text[aria-disabled] { color: var(--uf-ink-3); cursor: not-allowed; }
+.text[data-empty]::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  right: 16px;
+  left: 16px;
+  color: var(--uf-ink-3);
+  pointer-events: none;
+}
+.text::highlight(uf-editor-held) { background-color: color-mix(in oklab, var(--uf-accent) 22%, transparent); }
+.text ::selection { background: color-mix(in oklab, var(--uf-accent) 22%, transparent); }
+.text > * { margin: 0; }
+.text > * + * { margin-top: .6em; }
+.text :is(h1, h2, h3) { font-weight: 500; line-height: 1.3; letter-spacing: -.02em; }
+.text h1 { font-size: 24px; }
+.text h2 { font-size: 19px; }
+.text h3 { font-size: 16px; }
+.text > * + :is(h1, h2, h3) { margin-top: 1em; }
+.text > :is(h1, h2, h3) + * { margin-top: .4em; }
+.text :is(strong, b) { font-weight: 500; }
+.text[data-weigh] :is(strong, b) { font-weight: bold; }
+.text :is(h1, h2, h3) :is(strong, b) { font-weight: inherit; }
+.text :is(s, strike) { color: var(--uf-ink-2); text-decoration-thickness: 1px; }
+.text a {
+  color: var(--uf-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--uf-accent) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.text code {
+  padding: .12em .38em;
+  border-radius: 6px;
+  background: var(--uf-muted);
+  font-family: var(--uf-mono);
+  font-size: .88em;
+}
+.text blockquote { padding-left: 14px; border-left: 2px solid var(--uf-line-strong); color: var(--uf-ink-2); }
+.text blockquote > * { margin: 0; }
+.text blockquote > * + * { margin-top: .6em; }
+/* Markers are set here because app resets usually strip them. */
+.text ul { padding-left: 1.45em; list-style: disc; }
+.text ul ul { list-style: circle; }
+.text ol { padding-left: 1.45em; list-style: decimal; }
+.text li { padding-left: .2em; }
+.text li + li, .text li > :is(ul, ol), .text :is(ul, ol) > :is(ul, ol) { margin-top: .2em; }
+.text li::marker { color: var(--uf-ink-3); font-variant-numeric: tabular-nums; }
+
+.text pre {
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-muted);
+  font-family: var(--uf-mono);
+  font-size: var(--uf-text-sm);
+  line-height: 1.6;
+  overflow-wrap: normal;
+  scrollbar-width: thin;
+  tab-size: 2;
+  white-space: pre;
+}
+.text hr { height: 1px; margin-block: 1.2em; border: 0; background: var(--uf-line-strong); }
+/* A quiet prompt on the empty line that holds the caret. */
+.text [data-hint]::before { content: attr(data-hint); float: left; height: 0; color: var(--uf-ink-3); font-weight: 400; pointer-events: none; }
+
+/* The bar that follows a selection. Its width and height move between the tools and the link field. */
+.float {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: 16px;
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-2);
+}
+.face { width: max-content; }
+.row { display: flex; padding: 4px; }
+:is(.row, .link) .tool { border-radius: 12px; }
+.link { box-sizing: border-box; padding: 4px; }
+.apply { color: var(--uf-accent); }
+
+.menu {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border: 1px solid var(--uf-line);
+  border-radius: 18px;
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-2);
+}
+.menuBody { padding: 5px; }
+.item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  scroll-margin: 6px;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.item[aria-selected="true"] { color: var(--uf-accent); }
+.marker { position: absolute; z-index: -1; inset: 0; background: var(--uf-accent-soft); }
+.itemName { flex: 1; min-width: 0; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.sign { flex: none; color: var(--uf-ink-3); font-family: var(--uf-mono); font-size: var(--uf-text-xs); }
+
+.fields { display: flex; align-items: center; gap: 2px; }
+.address {
+  flex: 0 1 230px;
+  box-sizing: border-box;
+  width: 230px;
+  min-width: 0;
+  height: var(--uf-h-sm);
+  margin-right: 2px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--uf-muted);
+  color: var(--uf-ink);
+  font: inherit;
+  font-size: var(--uf-text-field);
+  outline: none;
+  transition: border-color var(--uf-fast) var(--uf-ease);
+}
+.address::placeholder { color: var(--uf-ink-3); opacity: 1; }
+.address:focus { border-color: var(--uf-accent); }
+.address[aria-invalid] { border-color: var(--uf-red); }
+.wrong { margin: 0; padding: 6px 10px 4px; color: var(--uf-red); font-size: var(--uf-text-xs); }
+
+@media (hover: hover) and (pointer: fine) {
+  .tool:hover:not([aria-disabled], [aria-pressed="true"]) { background: var(--uf-hover); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .tool { width: var(--uf-tap); height: var(--uf-tap); }
+  /* Finger-sized tools wrap one by one, so a phone gets two full rows instead of a ragged third. */
+  .bar .group { display: contents; }
+  .bar .group + .group::before { display: none; }
+  .address, .item { height: var(--uf-tap); }
+}

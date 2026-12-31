@@ -1,0 +1,30 @@
+/* UIFrame. MIT licence. */
+.root:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+
+/* Both faces stay mounted in one cell, so a second press turns the swap around midway. */
+.faces { display: inline-grid; flex: none; place-items: center; width: 18px; height: 18px; color: var(--uf-accent); }
+.face {
+  display: grid;
+  grid-area: 1 / 1;
+  transition: opacity var(--uf-fast) var(--uf-ease), transform var(--uf-considered) var(--uf-ease);
+}
+.night { opacity: 0; transform: var(--theme-away, rotate(-40deg) scale(.7)); }
+
+/* Not a colour change: data-theme is the state this control shows, so it is read straight from the page. */
+:root[data-theme="dark"] .day { opacity: 0; transform: var(--theme-away, rotate(-40deg) scale(.7)); }
+:root[data-theme="dark"] .night { opacity: 1; transform: none; }
+
+/* On <html> while the page changes over: the browser's own crossfade is off, the incoming picture is uncovered by
+   ThemeSwitch.tsx, and no element fades its own colours underneath. The star is deliberate: CSS Modules would rename
+   `root` inside the parentheses, and the rule would match nothing. */
+.shift::view-transition { pointer-events: none; }
+.shift::view-transition-old(*),
+.shift::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+.shift *:not(.face) { transition: none; }
+
+@media (pointer: coarse) {
+  .root { min-height: var(--uf-tap); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face { transition: none; }
+}

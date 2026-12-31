@@ -1,0 +1,4 @@
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; width: 100%; min-height: 330px; align-content: start; }
+.demo > :first-child { max-width: 360px; }
+.card { width: 100%; max-width: 480px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.card:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }

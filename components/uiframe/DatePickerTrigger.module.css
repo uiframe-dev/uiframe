@@ -1,0 +1,46 @@
+/* UIFrame. MIT licence. */
+/* Same face as the text fields. It anchors a layer, so pressing it never scales it. */
+.trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: var(--uf-h-md);
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font: inherit;
+  font-size: var(--uf-text-field);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.trigger:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.trigger[aria-expanded="true"] { border-color: var(--uf-accent); outline: none; }
+.trigger[aria-invalid="true"] { border-color: var(--uf-red); }
+.trigger:disabled { background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
+.icon { display: flex; flex: none; color: var(--uf-ink-3); }
+.text { display: flex; flex: 1; gap: .28em; min-width: 0; overflow: hidden; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.word { position: relative; display: inline-block; flex: none; }
+.word > span { display: inline-block; }
+.word:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.trigger[data-empty] .text { color: var(--uf-ink-3); }
+.chevron { flex: none; color: var(--uf-ink-3); transition: rotate var(--uf-standard) var(--uf-ease); }
+.trigger[aria-expanded="true"] .chevron { rotate: 180deg; }
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover:not(:disabled, [aria-expanded="true"], [aria-invalid="true"]) {
+    border-color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong));
+  }
+}
+@media (pointer: coarse) { .trigger { height: var(--uf-tap); } }
+@media (prefers-reduced-motion: reduce) { .trigger, .chevron { transition: none; } }

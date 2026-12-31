@@ -1,0 +1,35 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: 100%; min-width: 0; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.title { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
+.title:focus { outline: 0; }
+.lead { margin: 6px 0 0; color: var(--uf-ink-2); text-wrap: pretty; }
+.lead strong { color: var(--uf-ink); font-weight: 500; overflow-wrap: anywhere; }
+.wide:last-child { margin-top: 0; }
+.body > dl + .wide { margin-top: 24px; }
+.providers { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 8px; margin-top: 24px; }
+.providers > button { min-width: 0; padding-inline: 8px; }
+.divider { display: flex; align-items: center; gap: 12px; margin-top: 20px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.divider::before, .divider::after { flex: 1; height: 1px; background: var(--uf-line); content: ""; }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 20px; }
+
+/* The meter sits on the label row, so it never moves when the message under the field changes. */
+.password { position: relative; min-width: 0; }
+.meter { --level: var(--uf-line-strong); position: absolute; top: 8px; right: 0; display: flex; gap: 3px; pointer-events: none; }
+.meter i { width: 18px; height: 3px; border-radius: 2px; background: var(--uf-line-strong); transition: background-color var(--uf-standard) var(--uf-ease); }
+.meter[data-level="1"] { --level: var(--uf-red); }
+.meter[data-level="2"] { --level: var(--uf-amber); }
+.meter:is([data-level="3"], [data-level="4"]) { --level: var(--uf-green); }
+.meter[data-level="1"] i:nth-child(-n + 1), .meter[data-level="2"] i:nth-child(-n + 2),
+.meter[data-level="3"] i:nth-child(-n + 3), .meter[data-level="4"] i { background: var(--level); }
+
+.fault > * { margin-bottom: 16px; }
+.refused > * { margin-top: 16px; }
+.body .wide { width: 100%; }
+.legal { margin: 16px 0 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); text-wrap: pretty; }
+.legal a { color: var(--uf-ink-2); text-underline-offset: 3px; }
+.legal a:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); border-radius: 4px; }
+.switch { display: flex; align-items: center; justify-content: center; gap: 2px; margin: 12px 0 -12px; color: var(--uf-ink-2); }
+
+@container (max-width: 380px) { .providers { grid-auto-flow: row; } }
+@media (pointer: coarse) { .body .wide, .providers > button { min-height: var(--uf-tap); } }

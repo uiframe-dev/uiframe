@@ -1,0 +1,10 @@
+.board { position: relative; overflow: clip; display: grid; width: 100%; min-height: 360px; box-sizing: border-box; padding: 24px 24px 84px 72px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.notes { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px; transition: scale var(--uf-considered) var(--uf-ease); }
+.sticky { width: 112px; min-height: 76px; box-sizing: border-box; padding: 12px; border: 1px solid color-mix(in oklab, var(--uf-amber) var(--uf-edge), var(--uf-surface)); border-radius: 10px; background: color-mix(in oklab, var(--uf-amber) var(--uf-tint), var(--uf-surface)); font-size: var(--uf-text-xs); line-height: var(--uf-leading); }
+.rail { position: absolute; inset: 0 auto 0 12px; display: grid; align-items: center; padding-bottom: 64px; }
+.bar { position: absolute; inset: auto 0 12px; display: grid; justify-items: center; }
+/* Both densities are rendered and the width picks one, so nothing shifts after hydration. */
+.bar[data-density="compact"] { display: none; }
+@media (max-width: 420px) { .bar[data-density="full"] { display: none; } .bar[data-density="compact"] { display: grid; } }
+@media (prefers-reduced-motion: reduce) { .notes { transition: none; } }
+@media (pointer: coarse) { .board { min-height: 440px; } }

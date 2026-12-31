@@ -1,0 +1,138 @@
+/* UIFrame. MIT licence. */
+.root {
+  --thumb: 24px;
+  --rail: 8px;
+  /* Room for the tag between the header and the track, so it never covers the label at the low end. */
+  --room: 28px;
+  display: grid;
+  gap: var(--room);
+  width: 100%;
+  min-width: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-width: 0; }
+.label { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+/* While the tag rides the thumb it carries the value, so the readout leaves instead of saying it twice. */
+.readout { flex: none; color: var(--uf-ink-2); transition: opacity var(--uf-fast) var(--uf-ease); }
+.root[data-tagged] .readout { opacity: 0; }
+
+.body { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.leading, .trailing { display: flex; color: var(--uf-ink-3); }
+.leading { grid-area: 1 / 1; margin-right: 10px; }
+.trailing { grid-area: 1 / 3; margin-left: 10px; }
+.control {
+  grid-area: 1 / 2;
+  min-width: 0;
+  height: var(--uf-h-md);
+  padding: 0 calc(var(--thumb) / 2);
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.rail { position: relative; top: calc(50% - var(--rail) / 2); height: var(--rail); }
+/* Only the band stretches. Ticks, thumb and tag ride along undistorted. */
+.band { position: absolute; inset: 0; border-radius: 99px; background: color-mix(in oklab, var(--uf-ink) 10%, var(--uf-surface)); }
+.band::before { content: ""; position: absolute; inset: 0 calc(var(--rail) / -2); border-radius: inherit; background: inherit; }
+.fill {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--rail) / -2);
+  width: calc(var(--at) * 100% + var(--rail));
+  border-radius: 99px;
+  background: var(--uf-fill);
+  transition: width var(--uf-standard) var(--uf-ease);
+}
+.tick {
+  position: absolute;
+  top: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--uf-ink) 38%, transparent);
+  pointer-events: none;
+}
+.tick[data-on] { background: color-mix(in oklab, var(--uf-on-fill) 70%, transparent); }
+.tick[data-struck] { animation: strike var(--uf-considered) var(--uf-ease); }
+@keyframes strike { 40% { scale: 1.9; } }
+
+/* A point on the rail: the thumb and the tag hang from it. */
+.carrier { position: absolute; top: 50%; left: calc(var(--at) * 100%); width: 0; height: 0; transition: left var(--uf-standard) var(--uf-ease); }
+.thumb {
+  position: absolute;
+  top: calc(var(--thumb) / -2);
+  left: calc(var(--thumb) / -2);
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 2px solid var(--uf-fill);
+  border-radius: 50%;
+  background: var(--uf-on-fill);
+  cursor: grab;
+  transition: scale var(--uf-considered) var(--uf-ease);
+}
+.thumb::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
+.thumb:focus { outline: none; }
+.thumb:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.root[data-dragging] .thumb { scale: 1.25; }
+.root[data-dragging] :is(.fill, .carrier) { transition: none; }
+.root[data-dragging] :is(.control, .thumb) { cursor: grabbing; }
+
+/* Centred on the thumb until it would leave the component, then it holds there. */
+.hanger {
+  --x: calc(var(--at) * var(--rail-width));
+  --half: calc(var(--thumb) / 2);
+  position: absolute;
+  bottom: calc(var(--thumb) / 2 + 8px);
+  left: 0;
+  translate: clamp(-1 * (var(--x) + var(--half)), -50%, var(--rail-width) + var(--half) - var(--x) - 100%) 0;
+  pointer-events: none;
+}
+.tag {
+  display: block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--uf-fill);
+  color: var(--uf-on-fill);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform-origin: 50% 160%;
+  opacity: 0;
+  scale: .8;
+  transition: opacity var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.root[data-tagged] .tag { opacity: 1; scale: 1; }
+
+.marks { position: relative; grid-area: 2 / 2; height: 20px; margin: 0 calc(var(--thumb) / 2); color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.mark { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; cursor: pointer; transition: color var(--uf-fast) var(--uf-ease); }
+.mark[data-edge="start"] { translate: max(-50%, var(--thumb) / -2) 0; }
+.mark[data-edge="end"] { translate: min(-50%, var(--thumb) / 2 - 100%) 0; }
+.mark[data-on] { color: var(--uf-ink); }
+
+.root[data-disabled], .root[data-disabled] .readout { color: var(--uf-ink-3); }
+.root[data-disabled] :is(.control, .thumb, .mark) { cursor: not-allowed; }
+.root[data-disabled] .fill { background: color-mix(in oklab, var(--uf-ink-3) 55%, var(--uf-surface)); }
+.root[data-disabled] .thumb { border-color: color-mix(in oklab, var(--uf-ink-3) 55%, var(--uf-surface)); background: var(--uf-muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .root:not([data-disabled]) .mark:hover { color: var(--uf-ink); }
+  .root:not([data-disabled], [data-dragging]) .thumb:hover { scale: 1.08; }
+}
+@media (pointer: coarse) {
+  .root { --room: 36px; }
+  .control { height: var(--uf-tap); }
+  .hanger { bottom: calc(var(--thumb) / 2 + 20px); }
+  .marks { height: var(--uf-tap); }
+  .mark { display: grid; justify-items: center; min-width: var(--uf-tap); height: var(--uf-tap); }
+  .mark[data-edge="start"] { justify-items: start; translate: calc(var(--thumb) / -2) 0; }
+  .mark[data-edge="end"] { justify-items: end; translate: calc(var(--thumb) / 2 - 100%) 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .readout, .fill, .carrier, .thumb, .tag, .mark { transition: none; }
+  .root[data-dragging] .thumb, .tag { scale: 1; }
+  .tick[data-struck] { animation: none; }
+}

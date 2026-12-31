@@ -1,0 +1,97 @@
+/* UIFrame. MIT licence. */
+.root {
+  --row: 30px;
+  --step: 16px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.root *, .root *::before { box-sizing: border-box; }
+.flush { border: 0; border-radius: 0; background: none; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px; padding: 6px; border-bottom: 1px solid var(--uf-line-soft); }
+.search { flex: 1 1 150px; min-width: 0; }
+.group { display: flex; flex: none; align-items: center; }
+.group > span { padding-inline: 8px 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tool {
+  display: grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease), scale var(--uf-fast) var(--uf-ease);
+}
+.tool:disabled { color: var(--uf-ink-3); cursor: not-allowed; opacity: .5; }
+.tool:active:not(:disabled) { scale: var(--uf-press); }
+.tool:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+
+.tree { position: relative; padding: 6px; overflow: hidden auto; overflow-anchor: none; overscroll-behavior: contain; font-family: var(--uf-mono); font-size: 12px; font-variant-ligatures: none; letter-spacing: 0; scrollbar-width: thin; }
+.line { position: relative; border-radius: 9px; outline: none; overflow: hidden; }
+.line[data-press] { cursor: pointer; }
+.line:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.inner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  height: var(--row);
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 calc(6px + var(--level) * var(--step));
+  white-space: nowrap;
+}
+.highlight { position: absolute; z-index: -1; inset: 0; background: var(--uf-accent-soft); }
+.arrow { display: grid; flex: none; width: 14px; height: 14px; place-items: center; color: var(--uf-ink-3); }
+.arrow svg { transition: rotate var(--uf-standard) var(--uf-ease); }
+.arrow[data-open] svg { rotate: 90deg; }
+.name { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+.name[data-index] { color: var(--uf-ink-3); font-variant-numeric: tabular-nums; }
+.name i { color: var(--uf-ink-3); font-style: normal; }
+.size { display: flex; flex: none; align-items: baseline; gap: 2px; color: var(--uf-ink-2); }
+.size i { margin-left: 6px; color: var(--uf-ink-3); font-family: var(--uf-font); font-style: normal; }
+.value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.value[data-kind="string"] { color: color-mix(in oklab, var(--uf-green) 84%, var(--uf-ink)); }
+.value[data-kind="number"] { color: var(--uf-accent); font-variant-numeric: tabular-nums; }
+.value[data-kind="boolean"] { color: color-mix(in oklab, var(--uf-amber) 82%, var(--uf-ink)); }
+.value:is([data-kind="null"], [data-kind="other"]) { color: var(--uf-ink-3); }
+.mark { border-radius: 3px; background: color-mix(in oklab, var(--uf-amber) 28%, transparent); color: inherit; }
+.more { color: var(--uf-accent); font-family: var(--uf-font); font-size: var(--uf-text-sm); font-weight: 500; }
+.more i { margin-left: 6px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-style: normal; font-weight: 400; }
+
+.actions { display: flex; flex: none; margin-left: auto; opacity: 0; pointer-events: none; transition: opacity var(--uf-fast) var(--uf-ease); }
+.line[aria-selected="true"] .actions { opacity: 1; pointer-events: auto; }
+.actions button { display: grid; width: 26px; height: 26px; place-items: center; padding: 0; border: 0; border-radius: var(--uf-r-small); background: none; color: var(--uf-ink-2); cursor: pointer; }
+.actions button:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+
+.foot { display: flex; min-width: 0; min-height: 42px; align-items: center; gap: 10px; padding: 0 6px 0 16px; border-top: 1px solid var(--uf-line-soft); color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.foot code { flex: 1; min-width: 0; padding-block: 6px; overflow-wrap: anywhere; color: var(--uf-ink-2); font-family: var(--uf-mono); letter-spacing: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .line:hover .actions { opacity: 1; pointer-events: auto; }
+  .line:hover:not([aria-selected="true"]) { background: var(--uf-hover); }
+  .tool:hover:not(:disabled), .actions button:hover { background: var(--uf-hover); color: var(--uf-ink); }
+}
+.actions button[data-state="done"] { color: var(--uf-green); }
+.actions button[data-state="failed"] { color: var(--uf-red); }
+@media (pointer: coarse) {
+  .root { --row: var(--uf-tap); }
+  .tool, .actions button { width: var(--uf-tap); height: var(--uf-tap); }
+  .line:not([aria-selected="true"]) .actions { display: none; }
+}
+@media (max-width: 480px) { .root { --step: 12px; } }
+@media (prefers-reduced-motion: reduce) { .tool, .actions, .arrow svg { transition: none; } }

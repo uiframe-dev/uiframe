@@ -1,0 +1,7 @@
+/* UIFrame. MIT licence. */
+.root { display: inline-flex; line-height: var(--uf-leading); white-space: pre; font-variant-numeric: tabular-nums; }
+.window { display: block; height: round(1em * var(--uf-leading), 1px); overflow: hidden; }
+.wheel { display: block; transition: transform var(--uf-considered) var(--uf-ease); }
+.wheel > span { display: block; height: round(1em * var(--uf-leading), 1px); line-height: round(1em * var(--uf-leading), 1px); }
+.symbol { display: block; line-height: round(1em * var(--uf-leading), 1px); }
+@media (prefers-reduced-motion: reduce) { .wheel { transition: none; } }

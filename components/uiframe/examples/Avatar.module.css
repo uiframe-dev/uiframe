@@ -1,0 +1,6 @@
+.card { width: 100%; max-width: 520px; box-sizing: border-box; padding: 24px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); }
+.row { display: flex; align-items: center; justify-content: center; gap: 16px; padding-bottom: 24px; }
+.people { display: grid; margin: 24px 0 0; padding: 24px 0 0; border-top: 1px solid var(--uf-line-soft); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; list-style: none; }
+.people li { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.people small { display: block; color: var(--uf-ink-2); font-size: var(--uf-text-xs); font-weight: 400; }
+@media (max-width: 640px) { .row { gap: 12px; } }

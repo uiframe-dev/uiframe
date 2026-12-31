@@ -1,0 +1,114 @@
+/* UIFrame. MIT licence. */
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.modes { width: 100%; max-width: 200px; }
+
+/* The pad keeps the ratio of its 600 by 240 space, so a signature looks the same at every width. */
+.pad {
+  position: relative;
+  aspect-ratio: 600 / 240;
+  overflow: hidden;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  transition: border-color var(--uf-fast) var(--uf-ease);
+}
+.pad[data-drawing] { border-color: var(--uf-accent); }
+.pad[data-invalid] { border-color: var(--uf-red); }
+.pad canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.pad canvas:focus { outline: none; }
+.pad:has(canvas:focus-visible) { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.pad[data-typing] canvas { cursor: default; touch-action: auto; }
+/* A clear wipes the old ink off from left to right instead of dropping it. */
+.wipe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: wipe var(--uf-considered) var(--uf-ease) forwards;
+}
+@keyframes wipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); opacity: .4; } }
+.root[data-disabled] .pad { background: var(--uf-muted); }
+.root[data-disabled] canvas { opacity: .55; cursor: not-allowed; }
+.line { position: absolute; top: 72%; right: 7%; left: 7%; border-top: 1px dashed var(--uf-line-strong); }
+.hint {
+  position: absolute;
+  bottom: calc(28% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  color: var(--uf-ink-3);
+  white-space: nowrap;
+  animation: arrive var(--uf-considered) var(--uf-ease-enter);
+}
+.signer {
+  position: absolute;
+  top: calc(72% + 6px);
+  right: 7%;
+  left: 7%;
+  overflow: hidden;
+  color: var(--uf-ink-3);
+  font-size: var(--uf-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@keyframes arrive { from { opacity: 0; } }
+
+.bar, .pens, .tools, .choice { display: flex; align-items: center; }
+.bar { flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.pens { gap: 12px; }
+.choice, .tools { gap: 2px; }
+.option {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: var(--uf-h-sm);
+  height: var(--uf-h-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease);
+}
+.option:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.option:disabled { opacity: .5; cursor: not-allowed; }
+.picked { position: absolute; z-index: -1; inset: 0; background: var(--uf-accent-soft); }
+.swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--uf-ink); }
+.swatch[data-ink="blue"] { background: var(--uf-accent); }
+/* The dot is drawn a little larger than the line, so the three widths are easy to tell apart. */
+.nib { width: var(--nib); height: var(--nib); border-radius: 50%; background: var(--uf-ink-2); }
+.option[aria-checked="true"] .nib { background: var(--uf-accent); }
+.tools .tool[aria-disabled] { color: color-mix(in oklab, var(--uf-ink) 34%, var(--uf-surface)); cursor: not-allowed; }
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover:not(:disabled, [aria-checked="true"]) { background: var(--uf-hover); }
+}
+@media (pointer: coarse) {
+  .modes { max-width: none; }
+  .option { width: var(--uf-tap); height: var(--uf-tap); }
+  .pens { gap: 4px; }
+  .choice, .tools { gap: 0; }
+}

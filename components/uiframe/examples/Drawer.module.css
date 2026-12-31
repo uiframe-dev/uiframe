@@ -1,0 +1,23 @@
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.stack { display: grid; justify-items: stretch; gap: 20px; }
+.facts { display: grid; margin: 0; }
+.facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--uf-line-soft); }
+.facts dt { color: var(--uf-ink-2); }
+.facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.nav { display: grid; gap: 2px; margin: -8px -12px; }
+.nav button { min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--uf-r-small); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.nav button:focus-visible { outline: var(--uf-focus); }
+@media (hover: hover) and (pointer: fine) { .nav button:hover { background: var(--uf-hover); } }
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: 560px; margin-inline: auto; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.frame { position: relative; overflow: hidden; height: 264px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.bar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--uf-line); color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.bar h3 { margin: 0; color: var(--uf-ink); font-size: var(--uf-text-sm); font-weight: 500; }
+.stock { margin: 0; padding: 8px; list-style: none; }
+.stock button { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 12px; border: 0; border-radius: var(--uf-r-small); background: none; color: inherit; font: inherit; font-size: var(--uf-text-sm); text-align: left; cursor: pointer; }
+.stock button:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.count { color: var(--uf-ink-3); font-variant-numeric: tabular-nums; }
+.left { margin: 0; color: var(--uf-ink-2); }
+@media (hover: hover) and (pointer: fine) { .stock button:hover { background: var(--uf-hover); } }
+/* The stage's own Restart button sits over the top right corner; on a narrow page the triggers wrap under it. */
+@media (max-width: 480px) { .demo { padding-top: 44px; } }

@@ -1,0 +1,75 @@
+/* UIFrame. MIT licence. */
+.tree {
+  --row: 36px;
+  --step: 18px;
+  --gutter: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 7px;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  color: var(--uf-ink-2);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  list-style: none;
+}
+.flush { padding: 0; border: 0; border-radius: 0; background: none; }
+
+.node { position: relative; min-width: 0; outline: none; }
+.branch { position: relative; margin: 0; padding: 0; overflow: hidden; list-style: none; }
+/* The hairline drops from the folder's arrow and shows how far its children reach. */
+.branch::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  bottom: 6px;
+  left: calc(var(--gutter) + 6.5px + var(--level) * var(--step));
+  width: 1px;
+  background: var(--uf-line);
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--row);
+  margin-block: 1px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 var(--gutter) 0 calc(var(--gutter) + var(--level) * var(--step));
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease);
+}
+.node:focus-visible > .row { outline: var(--uf-focus); outline-offset: -2px; }
+.node[aria-expanded="true"] > .row { color: var(--uf-ink); }
+.node > .row[data-chosen] { color: var(--uf-accent); }
+.highlight { position: absolute; z-index: -1; inset: 0; background: var(--uf-accent-soft); }
+
+.arrow { display: grid; flex: none; width: 14px; height: 14px; place-items: center; color: var(--uf-ink-3); }
+.arrow svg { transition: rotate var(--uf-standard) var(--uf-ease); }
+.arrow[data-open] svg { rotate: 90deg; }
+.icon { display: grid; flex: none; width: 16px; height: 16px; place-items: center; }
+.label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trailing { flex: none; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover:not([data-chosen]) { background: var(--uf-hover); color: var(--uf-ink); }
+}
+/* A finger has no tooltip, so long names wrap there instead of being cut. */
+@media (pointer: coarse) {
+  .tree { --row: var(--uf-tap); }
+  .label { padding-block: 8px; overflow-wrap: anywhere; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .row, .arrow svg { transition: none; } }

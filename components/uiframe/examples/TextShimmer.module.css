@@ -1,0 +1,21 @@
+.demo { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 28px; }
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+  padding: 12px 12px 12px 16px;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+}
+.icon { display: grid; color: var(--uf-ink-3); }
+.icon[data-done] { color: var(--uf-green); }
+.icon:not([data-done]) svg { animation: turn 1.4s linear infinite; }
+.line { font-size: var(--uf-text-md); font-weight: 500; line-height: var(--uf-leading); }
+.file { color: var(--uf-ink-3); font-size: var(--uf-text-xs); line-height: var(--uf-leading); }
+.large { font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -.025em; }
+@keyframes turn { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .icon svg { animation: none; } }

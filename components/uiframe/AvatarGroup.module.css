@@ -1,0 +1,106 @@
+/* UIFrame. MIT licence. */
+.root {
+  isolation: isolate;
+  --box: 36px;
+  --lap: 7px;
+  position: relative;
+  display: inline-flex;
+  height: var(--box);
+  align-items: center;
+  padding-left: var(--lap);
+}
+.sm { --box: 28px; --lap: 6px; }
+.lg { --box: 48px; --lap: 10px; }
+
+/* A slot is the visible part of one avatar. Opening or closing it slides everyone after it. Earlier people lie on
+   top (z-index in AvatarGroup.tsx), so a neighbour never covers a status mark. */
+.slot { position: relative; display: inline-flex; flex: none; height: var(--box); }
+.avatar, .more { margin-left: calc(var(--lap) * -1); box-shadow: 0 0 0 2px var(--uf-surface); }
+
+.more {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  flex: none;
+  width: var(--box);
+  height: var(--box);
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--uf-line);
+  border-radius: 50%;
+  background: var(--uf-muted);
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease);
+}
+.sm .more { font-size: 10px; }
+.lg .more { font-size: var(--uf-text-md); }
+.more[aria-expanded="true"] { background: var(--uf-accent-soft); color: var(--uf-accent); }
+.more:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.count { position: relative; display: inline-grid; }
+
+.tip { position: absolute; z-index: 99; bottom: calc(100% + 8px); left: 0; width: 0; pointer-events: none; }
+.bubble {
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: 190px;
+  padding: 4px 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--uf-ink);
+  color: var(--uf-bg);
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  line-height: var(--uf-leading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.panel {
+  z-index: var(--uf-z-pop);
+  display: flex;
+  box-sizing: border-box;
+  width: 240px;
+  max-width: calc(100vw - 16px);
+  flex-direction: column;
+  padding: 6px;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-2);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  outline: none;
+}
+.panel:focus-visible { border-color: var(--uf-line-strong); }
+.title { display: flex; justify-content: space-between; margin: 0; padding: 6px 8px 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.total { font-variant-numeric: tabular-nums; }
+.list { max-height: 264px; margin: 0; padding: 0; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
+.person { display: flex; min-height: 40px; align-items: center; gap: 10px; padding: 0 8px; }
+.name { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.status { color: var(--uf-ink-3); font-size: var(--uf-text-xs); text-transform: capitalize; }
+
+@media (hover: hover) and (pointer: fine) {
+  /* The person under the pointer gets a firmer ring. Nobody moves. */
+  .avatar { transition: box-shadow var(--uf-fast) var(--uf-ease); }
+  .slot:hover > .avatar { box-shadow: 0 0 0 2px color-mix(in oklab, var(--uf-ink) 32%, var(--uf-surface)); }
+  .more:hover:not([aria-expanded="true"]) { background: color-mix(in oklab, var(--uf-muted) calc(100% - var(--uf-step-amount) / 2), var(--uf-step)); color: var(--uf-ink); }
+}
+/* The chip keeps the size of the avatars; the area a finger can hit grows past it. */
+@media (pointer: coarse) {
+  .more::after { content: ""; position: absolute; inset: min(0px, (100% - var(--uf-tap)) / 2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more, .avatar { transition: none; }
+}

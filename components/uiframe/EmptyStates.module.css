@@ -1,0 +1,92 @@
+/* UIFrame. MIT licence. */
+.root {
+  container-type: inline-size;
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  padding: 32px 20px 24px;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.flush { padding: 0; border: 0; border-radius: 0; background: none; }
+
+.tabs {
+  box-sizing: border-box;
+  isolation: isolate;
+  display: grid;
+  grid-auto-columns: minmax(max-content, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+  width: 100%;
+  max-width: 440px;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-muted);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.tab[aria-selected="true"] { color: var(--uf-accent); }
+.tab:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.highlight {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--uf-line);
+  background: var(--uf-surface);
+}
+
+.panel { display: grid; justify-items: center; width: 100%; min-width: 0; }
+.art { display: block; width: min(100%, 280px); height: auto; overflow: visible; }
+.art * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+.back { fill: var(--uf-muted); stroke: var(--uf-line-strong); }
+.front { fill: var(--uf-surface); stroke: color-mix(in oklab, var(--uf-ink-3) 70%, var(--uf-surface)); }
+.bar { fill: var(--uf-line-strong); }
+.dot { fill: color-mix(in oklab, var(--uf-accent) 34%, var(--uf-surface)); }
+.field { fill: var(--uf-muted); stroke: var(--uf-line-strong); }
+.arm { stroke: var(--uf-accent); }
+.wire { fill: none; stroke: color-mix(in oklab, var(--uf-ink-3) 80%, var(--uf-surface)); stroke-dasharray: 3 5; }
+.lens { fill: var(--uf-accent-soft); stroke: var(--uf-accent); }
+.mark { fill: none; stroke: var(--uf-accent); }
+.busy { fill: none; stroke: var(--uf-accent); stroke-dasharray: 70 30; transform-box: fill-box; transform-origin: center; animation: turn .8s linear infinite; }
+.lens, .mark, .arm, .wire { transition: stroke var(--uf-considered) var(--uf-ease), fill var(--uf-considered) var(--uf-ease); }
+.art[data-resolved] :is(.lens, .mark, .arm, .wire) { stroke: var(--uf-green); }
+.art[data-resolved] .lens { fill: color-mix(in oklab, var(--uf-green) var(--uf-tint), var(--uf-surface)); }
+
+/* Room for two lines, so the action keeps its place while the copy changes. */
+.panel .copy { min-height: 132px; padding: 16px 0 4px; justify-content: flex-start; }
+.line { display: block; animation: arrive var(--uf-considered) var(--uf-ease-enter); }
+
+@keyframes arrive { from { opacity: 0; } }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+@container (max-width: 380px) { .tabs { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (hover: hover) and (pointer: fine) { .tab:hover:not([aria-selected="true"]) { color: var(--uf-ink); } }
+@media (pointer: coarse) { .tab { min-width: 44px; min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .line { animation: none; } .busy { animation-duration: 2.4s; } }

@@ -1,0 +1,8 @@
+.card { width: 100%; max-width: 560px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); }
+.top { display: flex; align-items: center; gap: 8px; padding: 10px 16px 10px 20px; border-bottom: 1px solid var(--uf-line-soft); }
+.name { flex: 1; font-size: var(--uf-text-md); font-weight: 500; }
+.figures { display: grid; margin: 0; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px; }
+.figures dt { color: var(--uf-ink-2); font-size: var(--uf-text-xs); }
+.figures dd { margin: 2px 0 0; font-size: 20px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+/* A narrow header keeps only the square switch. */
+@media (max-width: 420px) { .wide.wide { display: none; } }

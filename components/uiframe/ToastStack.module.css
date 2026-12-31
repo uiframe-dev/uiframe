@@ -1,0 +1,37 @@
+/* UIFrame. MIT licence. */
+/* The region only holds the list, so it never blocks clicks next to the toasts. */
+.region {
+  position: fixed;
+  z-index: var(--uf-z-toast);
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  width: min(360px, calc(100% - 32px));
+  pointer-events: none;
+}
+.region[data-position="bottom-right"] { right: 24px; }
+.region[data-position="bottom-left"] { left: 24px; }
+.region[data-position="bottom-center"] { right: 0; left: 0; margin-inline: auto; }
+.contained { position: absolute; z-index: 1; bottom: 16px; }
+.contained[data-position="bottom-right"] { right: 16px; }
+.contained[data-position="bottom-left"] { left: 16px; }
+
+/* The list is as tall as the toasts it shows, gaps included, so moving between two toasts does not close the stack. */
+.list { position: relative; margin: 0; padding: 0; list-style: none; pointer-events: auto; }
+.item { position: absolute; right: 0; bottom: 0; left: 0; transform-origin: 50% 0; }
+.surface {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+  touch-action: pan-y;
+}
+.surface[data-covered] { box-shadow: var(--uf-shadow-1); }
+.surface:active { cursor: grabbing; }
+.body { transition: opacity var(--uf-fast) var(--uf-ease); }
+.surface[data-covered] .body { opacity: 0; }
+
+@media (max-width: 640px) {
+  .region:not(.contained) { right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 0; margin-inline: auto; }
+}

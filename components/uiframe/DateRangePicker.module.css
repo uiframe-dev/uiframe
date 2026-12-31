@@ -1,0 +1,80 @@
+/* UIFrame. MIT licence. */
+.root { min-width: 0; }
+/* The panel grows out of the trigger and lies over it, so a wider trigger must not stick out behind the panel. */
+.root .trigger { transition: opacity var(--uf-fast) var(--uf-ease) .08s, border-color var(--uf-fast) var(--uf-ease); }
+.root .trigger[aria-expanded="true"] { opacity: 0; transition-delay: 0s; }
+
+.layer.layer .panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-height: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.layer:focus-visible { outline: none; }
+.days { display: grid; justify-items: center; min-width: 0; padding: 14px; }
+
+/* One month: shortcuts are a scrolling row on top. */
+.presets {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--uf-line);
+}
+.presets::-webkit-scrollbar { display: none; }
+.preset {
+  flex: none;
+  min-height: var(--uf-h-sm);
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--uf-ink-2);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease),
+    scale var(--uf-standard) var(--uf-ease);
+}
+.preset:active:not(:disabled) { scale: var(--uf-press); }
+.preset:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.preset[aria-pressed="true"] { background: var(--uf-accent-soft); color: var(--uf-accent); font-weight: 500; }
+.preset:disabled { color: var(--uf-ink-3); cursor: not-allowed; opacity: .6; }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 12px 10px 16px;
+  border-top: 1px solid var(--uf-line);
+}
+.footer p { display: grid; min-width: 0; margin: 0; font-variant-numeric: tabular-nums; }
+.length { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.actions { display: flex; gap: 8px; margin-left: auto; }
+
+/* Two months: shortcuts become a rail on the left. */
+.layer[data-months="2"] .panel { grid-template-columns: max-content minmax(0, 1fr); }
+.layer[data-months="2"] .presets { flex-direction: column; padding: 12px; border-right: 1px solid var(--uf-line); border-bottom: 0; }
+.layer[data-months="2"] .days { padding: 16px; }
+.layer[data-months="2"] .footer { grid-column: 1 / -1; }
+.layer[data-months="2"] .footer p { display: flex; align-items: baseline; gap: 8px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .preset:hover:not(:disabled, [aria-pressed="true"]) { background: var(--uf-hover); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .preset { min-height: var(--uf-tap); }
+  .days { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .preset, .root .trigger { transition: none; } }

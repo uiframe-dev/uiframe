@@ -1,0 +1,61 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; max-width: 100%; }
+.view {
+  --top: 0px;
+  --bottom: 0px;
+  --left: 0px;
+  --right: 0px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  border-radius: inherit;
+  scrollbar-width: none;
+}
+.view::-webkit-scrollbar { display: none; }
+.view:focus-visible { outline: var(--uf-focus); outline-offset: -2px; mask: none; }
+.vertical { overflow: hidden auto; mask-image: linear-gradient(to bottom, transparent, black var(--top), black calc(100% - var(--bottom)), transparent); }
+.horizontal { overflow: auto hidden; overscroll-behavior-x: contain; mask-image: linear-gradient(to right, transparent, black var(--left), black calc(100% - var(--right)), transparent); }
+.both {
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  mask-image:
+    linear-gradient(to bottom, transparent, black var(--top), black calc(100% - var(--bottom)), transparent),
+    linear-gradient(to right, transparent, black var(--left), black calc(100% - var(--right)), transparent);
+  mask-composite: intersect;
+}
+.content { min-width: 0; }
+.horizontal .content, .both .content { width: max-content; min-width: 100%; }
+
+/* A wide strip to aim at around a thin bar that thickens under the pointer. */
+.rail { position: absolute; z-index: 1; opacity: 0; touch-action: none; transition: opacity var(--uf-considered) var(--uf-ease); }
+/* `--scroll-area-end` keeps the bar clear of a rounded bottom corner. */
+.y { inset: 3px 1px var(--scroll-area-end, 3px) auto; width: 11px; }
+.x { inset: auto 3px 1px; height: 11px; }
+.root[data-both] .y { bottom: 13px; }
+.root[data-both] .x { right: 13px; }
+.thumb { position: absolute; top: 0; left: 0; }
+.y .thumb { width: 100%; }
+.x .thumb { height: 100%; }
+.thumb::after {
+  content: "";
+  position: absolute;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--uf-ink) 30%, transparent);
+  pointer-events: none;
+  transition: inset var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.y .thumb::after { inset: 0 2px 0 4px; }
+.x .thumb::after { inset: 4px 0 2px; }
+.root[data-scrolling] .rail, .root[data-bars="always"] .rail, .rail[data-held] { opacity: 1; transition-duration: var(--uf-fast); }
+.rail[data-held] .thumb::after { background: var(--uf-accent); }
+.y[data-held] .thumb::after { inset: 0 2px; }
+.x[data-held] .thumb::after { inset: 2px 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .root:hover > .rail { opacity: 1; transition-duration: var(--uf-fast); }
+  .rail:not([data-held]):hover .thumb::after { background: color-mix(in oklab, var(--uf-ink) 46%, transparent); }
+  .y:hover .thumb::after { inset: 0 2px; }
+  .x:hover .thumb::after { inset: 2px 0; }
+}
+/* Fingers scroll the content itself; the bars only show the position. */
+@media (pointer: coarse) { .rail { pointer-events: none; } }

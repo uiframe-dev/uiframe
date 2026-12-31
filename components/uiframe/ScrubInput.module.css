@@ -1,0 +1,139 @@
+/* UIFrame. MIT licence. */
+/* The shell is its own layer behind the row, so it can stretch at a limit without stretching the text. */
+.root {
+  --height: var(--uf-h-md);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  height: var(--height);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  letter-spacing: var(--uf-tracking);
+}
+.sm { --height: var(--uf-h-sm); font-size: var(--uf-text-xs); }
+.shell {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-muted);
+  transition: background-color var(--uf-fast) var(--uf-ease), border-color var(--uf-fast) var(--uf-ease);
+}
+.sm .shell { border-radius: calc(var(--uf-r-control) - 3px); }
+.fill {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--uf-accent) 11%, transparent);
+  transform-origin: 0 50%;
+  transition: transform var(--uf-considered) var(--uf-ease);
+}
+.fill[data-still] { transition: none; }
+
+.handle {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 34px;
+  padding: 0 6px 0 12px;
+  color: var(--uf-ink-3);
+  font-weight: 500;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.handle span { display: grid; }
+
+.body { display: flex; flex: 1; align-items: center; min-width: 0; padding-right: 5px; }
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 0 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+  outline: none;
+}
+.input::selection { background: color-mix(in oklab, var(--uf-accent) 24%, transparent); }
+.input:disabled { cursor: not-allowed; }
+.unit {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: var(--uf-r-small);
+  background: transparent;
+  color: var(--uf-ink-3);
+  font: inherit;
+  font-size: var(--uf-text-xs);
+  letter-spacing: inherit;
+}
+button.unit { position: relative; color: var(--uf-ink-2); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease); }
+button.unit:active:not(:disabled) { scale: var(--uf-press); }
+button.unit:focus-visible { outline: var(--uf-focus); outline-offset: -1px; }
+button.unit:disabled { cursor: not-allowed; }
+.swap { animation: arrive var(--uf-standard) var(--uf-ease-enter); }
+@keyframes arrive { from { opacity: 0; translate: 0 4px; } }
+
+.gear {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 6px);
+  left: 6px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--uf-ink);
+  color: var(--uf-surface);
+  font-size: var(--uf-text-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+/* Stands in for the locked mouse cursor. */
+.cursor { position: fixed; z-index: var(--uf-z-toast); top: -7px; left: -12px; overflow: visible; pointer-events: none; }
+.cursor path { fill: var(--uf-ink); stroke: var(--uf-surface); stroke-width: 1.5; stroke-linejoin: round; paint-order: stroke; }
+
+.root:is(:focus-within, [data-scrubbing]) .shell { border-color: var(--uf-accent); }
+.root:focus-within .shell { background: var(--uf-surface); }
+.root[data-scrubbing] .handle { color: var(--uf-accent); }
+.root[data-invalid] .shell { border-color: var(--uf-red); }
+.root[data-disabled] { opacity: .55; }
+.root[data-disabled] .handle { cursor: not-allowed; }
+/* The drag cursor holds even when the pointer leaves the handle. */
+:global(html[data-uf-scrubbing]) .handle { cursor: ew-resize; }
+
+@media (hover: hover) and (pointer: fine) {
+  .root:hover:not(:focus-within, [data-scrubbing], [data-invalid], [data-disabled]) .shell { border-color: var(--uf-line-strong); }
+  .handle:hover { color: var(--uf-ink); }
+  button.unit:hover:not(:disabled) { background: var(--uf-hover); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .root { --height: var(--uf-tap); }
+  .handle { min-width: var(--uf-tap); padding: 0 4px 0 10px; }
+  .input { padding-left: 0; font-size: var(--uf-text-field); }
+  button.unit { min-width: var(--uf-tap); height: var(--uf-tap); }
+  .body { padding-right: 0; }
+  span.unit { min-width: 0; padding: 0 10px 0 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swap { animation: none; }
+}

@@ -1,0 +1,53 @@
+/* UIFrame. MIT licence. */
+.layer { position: fixed; inset: 0; z-index: var(--uf-z-panel); overflow: hidden; }
+/* Inside a container it only has to clear that container's own content. */
+.contained { position: absolute; z-index: 1; border-radius: inherit; }
+.scrim { position: absolute; inset: 0; background: var(--uf-scrim); }
+
+.panel {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0 solid var(--uf-line);
+  background: var(--uf-raised);
+  color: var(--uf-ink);
+  box-shadow: var(--uf-shadow-3);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  overflow-wrap: anywhere;
+}
+.panel:focus { outline: none; }
+.layer:is([data-side="left"], [data-side="right"]) .panel { inset-block: 0; max-width: calc(100% - 24px); }
+.layer:is([data-side="top"], [data-side="bottom"]) .panel { inset-inline: 0; max-height: min(560px, 88%); }
+.layer[data-side="right"] .panel { right: 0; border-left-width: 1px; border-radius: var(--uf-r-surface) 0 0 var(--uf-r-surface); }
+.layer[data-side="left"] .panel { left: 0; border-right-width: 1px; border-radius: 0 var(--uf-r-surface) var(--uf-r-surface) 0; }
+.layer[data-side="top"] .panel { top: 0; border-bottom-width: 1px; border-radius: 0 0 var(--uf-r-surface) var(--uf-r-surface); }
+.layer[data-side="bottom"] .panel { bottom: 0; border-top-width: 1px; border-radius: var(--uf-r-surface) var(--uf-r-surface) 0 0; }
+
+.head { position: relative; flex: none; padding: 20px 60px 16px 24px; border-bottom: 1px solid var(--uf-line); }
+.handle { touch-action: none; user-select: none; -webkit-user-select: none; }
+.layer:is([data-side="top"], [data-side="bottom"]) .handle { cursor: grab; }
+.grip { position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--uf-line-strong); }
+.title { margin: 0; font-size: var(--uf-text-lg); font-weight: 500; line-height: var(--uf-leading); letter-spacing: -.01em; }
+.text { margin: 4px 0 0; color: var(--uf-ink-2); text-wrap: pretty; }
+.body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 20px 24px; }
+.foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--uf-line);
+}
+.close { position: absolute; top: 14px; right: 16px; }
+
+@media (pointer: coarse) { .close { top: 9px; right: 8px; } }
+@media (max-width: 640px) {
+  .head { padding-left: 20px; }
+  .body { padding: 16px 20px; }
+  .foot { padding-inline: 20px; }
+}

@@ -1,0 +1,136 @@
+/* UIFrame. MIT licence. */
+.root {
+  --row: 40px;
+  --check: 40px;
+  --step: 20px;
+  --lead: 10px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.root *, .root *::before { box-sizing: border-box; }
+.flush { border: 0; border-radius: 0; background: none; }
+.scroll { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.columns { display: grid; width: 100%; grid-template-columns: var(--columns); align-items: center; }
+
+.head { position: sticky; z-index: 2; top: 0; border-bottom: 1px solid var(--uf-line); background: var(--uf-surface); }
+.header { display: flex; min-width: 0; height: 36px; align-items: center; padding: 0 12px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 500; }
+.header > span, .sort span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.header.first { padding-left: calc(var(--lead) + 22px); }
+.header[data-align="end"] { justify-content: flex-end; }
+.sort {
+  display: flex;
+  min-width: 0;
+  height: 28px;
+  align-items: center;
+  gap: 4px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--uf-r-small);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.header[data-align="end"] .sort { flex-direction: row-reverse; }
+.sort svg { flex: none; opacity: 0; transition: opacity var(--uf-fast) var(--uf-ease); }
+.sort[data-active] { color: var(--uf-accent); }
+.sort[data-active] svg { opacity: 1; }
+.sort:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.sort:focus-visible svg { opacity: 1; }
+
+.body { padding-block: 4px; }
+.line { position: relative; overflow: hidden; outline: none; scroll-margin-block: 40px 8px; transition: background-color var(--uf-fast) var(--uf-ease); }
+.line[data-clickable] { cursor: pointer; }
+.line:focus-visible { outline: var(--uf-focus); outline-offset: -2px; border-radius: 10px; }
+.line[aria-selected="true"] { background: var(--uf-accent-soft); }
+.cell { display: flex; min-width: 0; min-height: var(--row); align-items: center; padding: 0 12px; color: var(--uf-ink-2); }
+.cell > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cell[data-align="end"] { justify-content: flex-end; font-variant-numeric: tabular-nums; }
+
+.tree {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: var(--row);
+  align-items: center;
+  align-self: stretch;
+  gap: 8px;
+  padding: 0 12px 0 calc(var(--lead) + var(--level) * var(--step));
+}
+.tree[data-wide] { grid-column: 1 / -1; }
+.pick + .tree[data-wide] { grid-column: 2 / -1; }
+.guide { position: absolute; top: 0; bottom: 0; left: calc(var(--lead) + 6.5px + var(--at) * var(--step)); width: 1px; background: var(--uf-line); transition: background-color var(--uf-standard) var(--uf-ease); }
+.guide[data-active] { background: color-mix(in oklab, var(--uf-accent) 45%, var(--uf-line)); }
+.arrow { display: grid; flex: none; width: 14px; height: 14px; place-items: center; color: var(--uf-ink-3); }
+.arrow svg { transition: rotate var(--uf-standard) var(--uf-ease); }
+.arrow[data-open] svg { rotate: 90deg; }
+.name { display: grid; flex: 1; min-width: 0; padding-block: 8px; }
+.main { display: flex; min-width: 0; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.main svg { flex: none; }
+/* The dot sits in the gap before a value; at the start of a line it falls outside and is cut. */
+.caption { display: flex; flex-wrap: wrap; column-gap: 16px; overflow: hidden; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.caption > span { position: relative; }
+.caption > span + span::before { content: "·"; position: absolute; left: -10px; }
+
+.pending { display: flex; min-width: 0; align-items: center; gap: 8px; color: var(--uf-ink-3); }
+.pending[data-tone="danger"] { color: var(--uf-red); }
+.pending svg { flex: none; }
+.pending u { color: var(--uf-ink); text-decoration-color: var(--uf-line-strong); text-underline-offset: 3px; }
+.spinner { width: 14px; height: 14px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: turn .7s linear infinite; }
+@keyframes turn { to { rotate: 360deg; } }
+.empty { padding: 32px 16px; color: var(--uf-ink-3); text-align: center; }
+
+.pick { display: flex; height: 36px; align-items: center; }
+.check { position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; padding-left: 6px; }
+.check input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.check svg {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--uf-surface);
+  box-shadow: inset 0 0 0 1px var(--uf-line-strong);
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: background-color var(--uf-fast) var(--uf-ease), stroke var(--uf-fast) var(--uf-ease);
+}
+.check input:is(:checked, :indeterminate) + svg { background: var(--uf-fill); box-shadow: none; stroke: var(--uf-on-fill); }
+.check input:focus-visible + svg { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+
+@media (hover: hover) and (pointer: fine) {
+  .line[data-clickable]:hover:not([aria-selected="true"]) { background: var(--uf-hover); }
+  .sort:hover:not([data-active]) { color: var(--uf-ink); }
+  .sort:hover svg { opacity: 1; }
+  .check:hover input:not(:checked, :indeterminate) + svg { box-shadow: inset 0 0 0 1px var(--uf-ink-3); }
+}
+@media (pointer: coarse) {
+  .root { --row: var(--uf-tap); --check: var(--uf-tap); }
+  .header, .sort, .pick { height: var(--uf-tap); }
+  .sort { min-width: var(--uf-tap); }
+  .sort svg { opacity: .6; }
+  .check { padding-left: 0; }
+}
+@media (max-width: 480px) {
+  .root { --step: 14px; --lead: 6px; }
+  .cell, .header { padding-inline: 8px; }
+  .tree { padding-right: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .line, .guide, .arrow svg, .sort, .sort svg, .check svg { transition: none; }
+  .spinner { animation-duration: 1.6s; }
+}

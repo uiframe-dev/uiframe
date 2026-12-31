@@ -1,0 +1,2 @@
+.demo { display: grid; box-sizing: border-box; width: min(100%, 440px); gap: 24px; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.button { justify-self: start; }

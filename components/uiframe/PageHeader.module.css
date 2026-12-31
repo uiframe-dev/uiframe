@@ -1,0 +1,101 @@
+/* UIFrame. MIT licence. */
+/* The block is a page in small: a fixed header over a body that scrolls. It sizes to its own width, not the viewport. */
+.root {
+  --gutter: 28px;
+  container-type: inline-size;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-surface);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.flush { border: 0; border-radius: 0; }
+.header { position: relative; z-index: 1; flex: none; padding: 14px var(--gutter) 0; border-bottom: 1px solid var(--uf-line); background: var(--uf-surface); }
+.header:not(.tabbed) { padding-bottom: 14px; }
+
+.bar { display: flex; align-items: center; min-width: 0; min-height: var(--uf-h-sm); }
+/* The path and the folded title share one place and trade it. */
+.lead { display: grid; flex: 1 1 0; align-items: center; min-width: 0; margin-right: 12px; }
+.lead > * { grid-area: 1 / 1; min-width: 0; }
+.crumbs ol { display: flex; align-items: center; gap: 4px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.crumbs li { display: flex; flex: none; align-items: center; gap: 4px; min-width: 0; font-size: var(--uf-text-xs); white-space: nowrap; }
+.crumbs li:last-child { flex: 0 1 auto; }
+.crumbs svg { flex: none; color: var(--uf-ink-3); }
+.crumb, .up {
+  position: relative;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--uf-r-small);
+  background: none;
+  color: var(--uf-ink-2);
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.crumbs li:first-child .crumb { margin-left: -4px; }
+.crumb:focus-visible, .up:focus-visible { outline: var(--uf-focus); outline-offset: -1px; }
+.here { overflow: hidden; padding: 4px; color: var(--uf-ink-3); text-overflow: ellipsis; }
+.compact { display: flex; align-items: center; gap: 8px; }
+.up { min-width: 0; margin-left: -4px; overflow: hidden; color: var(--uf-ink); font-size: var(--uf-text-md); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.compactBadge { flex: none; }
+
+/* Out of room, the secondary actions close to nothing and the same commands appear in the menu. */
+.fold { flex: none; max-width: 640px; overflow: clip; overflow-clip-margin: 4px; }
+.fold[data-tight] { width: 0; overflow: hidden; visibility: hidden; }
+.extra { display: flex; gap: 8px; width: max-content; padding-right: 8px; }
+.extra [aria-pressed="true"] { color: var(--uf-accent); }
+.fixed { display: flex; flex: none; align-items: center; gap: 4px; }
+
+.intro { overflow: hidden; margin-inline: -4px; padding-inline: 4px; }
+.introInner { display: grid; justify-items: start; gap: 10px; padding: 14px 0 18px; }
+.titleRow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; max-width: 100%; }
+.title { min-width: 0; margin: 0; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
+.title:focus { outline: 0; }
+.title:focus-visible { outline: var(--uf-focus); outline-offset: 2px; border-radius: 4px; }
+.description { max-width: 60ch; margin: -4px 0 0; color: var(--uf-ink-2); text-wrap: pretty; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: var(--uf-ink-2); font-size: var(--uf-text-xs); }
+.header .tabs { margin-bottom: -1px; }
+.count { margin-left: 6px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; }
+[aria-selected="true"] .count { color: inherit; }
+
+.body { flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.body:focus-visible { outline: var(--uf-focus); outline-offset: -3px; }
+.page { padding: 24px var(--gutter) 40px; animation: arrive var(--uf-considered) var(--uf-ease-enter); }
+@keyframes arrive { from { opacity: 0; } }
+
+@container (max-width: 560px) {
+  /* Until the row is measured, a narrow one starts with its actions in the menu. */
+  .fold[data-unmeasured] { width: 0; overflow: hidden; visibility: hidden; }
+  .header, .page { --gutter: 16px; }
+  .crumbs li:nth-last-child(2) .crumb { margin-left: -4px; }
+  .crumbs li:last-child, .crumbs li:nth-last-child(2) svg, .crumbs li:nth-last-child(n + 3) { display: none; }
+}
+@container (max-width: 440px) {
+  .fixed .shrinks { width: var(--uf-h-sm); padding: 0; }
+  .fixed .shrinks span span span { display: none; }
+  .compactBadge { display: none; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .crumb:hover { color: var(--uf-ink); }
+  .up:hover { color: var(--uf-accent); }
+}
+@media (pointer: coarse) {
+  .crumb::after, .up::after { position: absolute; inset: min(0px, (100% - 44px) / 2); content: ""; }
+  .crumb, .up { min-height: 44px; }
+  .crumb { min-width: 44px; }
+  a.crumb { display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) { .page { animation: none; } }

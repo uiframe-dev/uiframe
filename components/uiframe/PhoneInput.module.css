@@ -1,0 +1,171 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; min-width: 0; letter-spacing: var(--uf-tracking); }
+.control {
+  --edge: var(--uf-line-strong);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--uf-h-md);
+  border: 1px solid var(--edge);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  transition: border-color var(--uf-fast) var(--uf-ease);
+}
+.control:has(.input:focus) { --edge: var(--uf-accent); }
+.control[data-invalid] { --edge: var(--uf-red); }
+.control[data-invalid]:has(.input:focus) { box-shadow: inset 0 0 0 1px var(--uf-red); }
+.control[data-disabled] { background: var(--uf-muted); opacity: .55; }
+
+.country {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  align-self: stretch;
+  margin: 3px 0 3px 3px;
+  padding: 0 6px 0 5px;
+  border: 0;
+  border-radius: calc(var(--uf-r-control) - 4px);
+  background: transparent;
+  color: var(--uf-ink);
+  font: inherit;
+  font-size: var(--uf-text-sm);
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease);
+}
+.country::after { content: ""; position: absolute; top: 7px; right: -4px; bottom: 7px; width: 1px; background: var(--uf-line); }
+.country:is(:active, [aria-expanded="true"]):not(:disabled) { background: var(--uf-muted); }
+.country:focus-visible { outline: var(--uf-focus); outline-offset: -1px; }
+.country:disabled { cursor: not-allowed; }
+.iso {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 20px;
+  border: 1px solid var(--uf-line);
+  border-radius: 6px;
+  background: var(--uf-muted);
+  color: var(--uf-ink-2);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .02em;
+}
+.dial { font-weight: 500; font-variant-numeric: tabular-nums; }
+.chevron { color: var(--uf-ink-3); transition: rotate var(--uf-standard) var(--uf-ease); }
+.country[aria-expanded="true"] .chevron { rotate: 180deg; }
+
+.wrap { position: relative; display: flex; flex: 1; align-items: center; min-width: 0; height: 100%; }
+.input, .guide {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 14px;
+  font: inherit;
+  font-size: var(--uf-text-field);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--uf-tracking);
+}
+.input {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  border-radius: 0 var(--uf-r-control) var(--uf-r-control) 0;
+  background: transparent;
+  color: var(--uf-ink);
+  outline: none;
+}
+/* Room for the tick is kept only while it shows, so a narrow field fits the whole number. */
+.wrap[data-done] :is(.input, .guide) { padding-right: 32px; }
+.input:disabled { cursor: not-allowed; }
+.guide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: color-mix(in oklab, var(--uf-ink-3) 70%, var(--uf-surface));
+  white-space: pre;
+  pointer-events: none;
+}
+.guide span { visibility: hidden; }
+.done { position: absolute; right: 11px; display: grid; color: var(--uf-green); pointer-events: none; }
+
+.panel {
+  z-index: var(--uf-z-pop);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(320px, calc(100vw - 16px));
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+  font-size: var(--uf-text-sm);
+  letter-spacing: var(--uf-tracking);
+}
+.search { display: flex; flex: none; align-items: center; gap: 9px; margin: 0 14px; border-bottom: 1px solid var(--uf-line); color: var(--uf-ink-3); }
+.search:focus-within { color: var(--uf-accent); }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--uf-ink);
+  font: inherit;
+  font-size: var(--uf-text-field);
+  letter-spacing: inherit;
+  outline: none;
+}
+.search input::placeholder { color: var(--uf-ink-3); opacity: 1; }
+.scroll { max-height: 284px; min-height: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.head { padding: 8px 10px 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: calc(var(--uf-r-panel) - 6px);
+  color: var(--uf-ink);
+  cursor: pointer;
+  scroll-margin-block: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.option[data-active] { background: var(--uf-accent-soft); }
+.option[aria-selected="true"] .name, .check { color: var(--uf-accent); }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.code { flex: none; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.check { display: grid; flex: none; width: 16px; height: 16px; }
+.none { margin: 0; padding: 14px 10px 16px; color: var(--uf-ink-2); overflow-wrap: anywhere; }
+
+@media (hover: hover) and (pointer: fine) {
+  .control:hover:not(:has(.input:focus), [data-invalid], [data-disabled]) { --edge: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong)); }
+  .country:hover:not(:disabled) { background: var(--uf-muted); }
+}
+@media (pointer: coarse) {
+  .control { height: calc(var(--uf-tap) + 2px); }
+  .country { margin-block: 0; min-height: var(--uf-tap); }
+  .search input, .option { min-height: var(--uf-tap); }
+}
+@media (max-width: 640px) {
+  .country { font-size: var(--uf-text-md); }
+}
+@media (max-width: 400px) {
+  .country { gap: 4px; padding: 0 3px 0 2px; }
+  .country .iso { width: 24px; }
+  .input, .guide { padding-inline: 8px; }
+  .wrap[data-done] :is(.input, .guide) { padding-right: 24px; }
+  .done { right: 6px; }
+}

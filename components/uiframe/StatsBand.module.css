@@ -1,0 +1,130 @@
+/* UIFrame. MIT licence. */
+.root {
+  container: stats / inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.root * { box-sizing: border-box; }
+.inner { max-width: 1120px; margin: 0 auto; padding: clamp(32px, 6cqi, 80px) clamp(20px, 4cqi, 40px); }
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: last baseline;
+  gap: 12px 40px;
+  margin-bottom: clamp(32px, 5cqi, 56px);
+}
+.head h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(28px, 18px + 2cqi, 40px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.head p { max-width: 38ch; margin: 0; color: var(--uf-ink-2); font-size: var(--uf-text-md); text-wrap: pretty; }
+
+.grid { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: 40px 28px; margin: 0; }
+.stat {
+  --mark: var(--uf-accent);
+  --quiet: color-mix(in oklab, var(--uf-accent) 24%, var(--uf-surface));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--uf-r-small);
+}
+.stat:focus-visible { outline: var(--uf-focus); outline-offset: 8px; }
+.stat dd { margin: 0; }
+.stat dt { font-weight: 500; text-wrap: pretty; }
+.stat .figure { order: -1; margin-bottom: 12px; }
+.number { display: inline-flex; align-items: baseline; font-size: clamp(32px, 20px + 2.2cqi, 40px); font-weight: 500; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.unit { color: var(--uf-ink-3); font-size: .55em; letter-spacing: -.02em; }
+.digits + .unit { margin-left: .12em; }
+.unit:first-child { margin-right: .08em; }
+.digits { display: inline-grid; }
+.digits > * { grid-area: 1 / 1; }
+.digits > :first-child { visibility: hidden; }
+
+.stat .caption { display: grid; margin-top: 2px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.caption > * { grid-area: 1 / 1; text-wrap: pretty; transition: opacity var(--uf-standard) var(--uf-ease); }
+.context { color: var(--uf-ink-2); }
+.stat[data-swap] .context, .stat[data-swap]:focus .detail { opacity: 0; }
+.stat[data-swap]:focus .context { opacity: 1; }
+
+.stat .slot { margin-top: auto; }
+.visual { height: 72px; padding-top: 24px; }
+.visual svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.trend { position: relative; height: 100%; margin-right: 4px; }
+.trend svg { clip-path: inset(-4px 100% -4px 0); transition: clip-path 700ms var(--uf-ease); }
+.area { fill: var(--quiet); opacity: .45; }
+.line { fill: none; stroke: var(--mark); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.trend i { position: absolute; left: 100%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--mark); opacity: 0; transition: opacity var(--uf-considered) var(--uf-ease) 400ms; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 100%; }
+.bars i { flex: 1 1 0; min-width: 0; border-radius: 1px; background: var(--quiet); transform: scaleY(0); transform-origin: bottom; transition: transform 500ms var(--uf-ease); }
+.bars[data-kind="days"] { gap: 1px; height: 24px; margin-top: 24px; }
+.bars i[data-on] { background: var(--mark); }
+.bars[data-kind="days"] i[data-on] { background: var(--uf-amber); }
+.dots circle { fill: var(--quiet); }
+.dots circle[data-on] { fill: var(--mark); }
+.dots { clip-path: inset(0 100% 0 0); transition: clip-path 700ms var(--uf-ease); }
+.visual[data-kind="map"] { height: 104px; padding-top: 16px; }
+.map circle { fill: color-mix(in oklab, var(--uf-ink-3) 42%, var(--uf-surface)); }
+.map g { opacity: 0; transition: opacity var(--uf-considered) var(--uf-ease); }
+.map g circle { fill: var(--mark); }
+.map g circle:first-child { opacity: .24; }
+.root[data-seen] .map g { opacity: 1; }
+.root[data-seen] .trend svg, .root[data-seen] .dots { clip-path: inset(-4px -4px -4px 0); }
+.root[data-seen] .trend i { opacity: 1; }
+.root[data-seen] .bars i { transform: none; }
+
+.note { margin: 28px 0 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+
+/* Hairlines are drawn by each cell on its top and left edge and clipped at the outside, so any column count works. */
+.grid[data-layout="divided"] { gap: 0; overflow: hidden; border-block: 1px solid var(--uf-line); }
+.grid[data-layout="divided"] .stat { padding: 28px 20px; border-radius: 0; }
+.grid[data-layout="divided"] .stat::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 0 -1px;
+  border: 1px solid var(--uf-line);
+  border-width: 1px 0 0 1px;
+  pointer-events: none;
+}
+.grid[data-layout="divided"] .stat:focus-visible { outline-offset: -2px; }
+
+@container stats (max-width: 640px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid[data-count="3"], .grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+}
+@container stats (max-width: 460px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .stat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42%); column-gap: 20px; }
+  .stat dt, .stat .caption { grid-column: 1 / -1; }
+  .stat dt { grid-row: 2; }
+  .stat .caption { grid-row: 3; }
+  .stat .figure { grid-area: 1 / 1; align-self: end; }
+  .stat .slot { grid-area: 1 / 2; align-self: end; margin-bottom: 12px; }
+  .visual { height: 36px; padding: 0; }
+  .visual[data-kind="map"] { height: 60px; padding: 0; }
+  .map { width: 100%; }
+  .bars[data-kind="days"] { height: 100%; margin: 0; }
+  .dots { width: 100%; }
+  .grid[data-layout="divided"] .stat { padding-inline: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .stat[data-swap]:hover .detail { opacity: 0; }
+  .stat[data-swap]:hover .context { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trend svg, .dots { clip-path: none; transition: none; }
+  .trend i { opacity: 1; transition: none; }
+  .bars i { transform: none; transition: none; }
+  .map g { transition: none; }
+}

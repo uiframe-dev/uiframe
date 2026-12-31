@@ -1,0 +1,4 @@
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; width: 100%; max-width: 560px; margin-inline: auto; }
+.panel { padding: 0 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.panel > div { border-top: 0; }
+.panel > div > :last-child { border-bottom: 0; }

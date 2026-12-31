@@ -1,0 +1,2 @@
+.demo { display: grid; width: min(100%, 520px); gap: 12px; margin-inline: auto; }
+.demo p { margin: 0; padding-inline: 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }

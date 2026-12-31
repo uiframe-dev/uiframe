@@ -1,0 +1,84 @@
+/* UIFrame. MIT licence. */
+.frame {
+  --glide: var(--uf-standard) var(--uf-ease);
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-muted);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.frame[data-orientation="vertical"] { cursor: ns-resize; touch-action: pan-x; }
+.frame[data-dragging] { --glide: 0ms; }
+/* A hairline keeps light pictures from bleeding into the page. */
+.frame::after { content: ""; position: absolute; z-index: 3; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--uf-ink) 10%, transparent); pointer-events: none; }
+
+.layer { position: absolute; inset: 0; }
+.layer > :where(img, svg, picture, video) { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* Each picture is cut at the divider, so the one below never shines through the rounded corners of the other. */
+.before { clip-path: inset(0 var(--rest) 0 0); transition: clip-path var(--glide); }
+.after { clip-path: inset(0 0 0 var(--at)); transition: clip-path var(--glide); }
+[data-orientation="vertical"] > .before { clip-path: inset(0 0 var(--rest) 0); }
+[data-orientation="vertical"] > .after { clip-path: inset(var(--at) 0 0 0); }
+
+.caption {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--uf-surface) 88%, transparent);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  pointer-events: none;
+  transition: opacity var(--uf-fast) var(--uf-ease);
+}
+.caption[data-hidden] { opacity: 0; }
+.caption[data-side="before"] { left: 12px; }
+.caption[data-side="after"] { right: 12px; }
+[data-orientation="vertical"] > .caption[data-side="after"] { top: auto; right: auto; bottom: 12px; left: 12px; }
+
+/* The line sits on a picture, not on the theme, so it is light in both modes. */
+.divider { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.divider::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; margin-left: -1px; background: var(--uf-on-fill); box-shadow: 0 0 0 .5px color-mix(in oklab, var(--uf-scrim) 60%, transparent); transition: left var(--glide), top var(--glide); }
+[data-orientation="vertical"] > .divider::before { inset: var(--at) 0 auto; width: auto; height: 2px; margin: -1px 0 0; }
+/* The handle follows the line but stops short of the edge, so it and its focus ring are never cut. */
+.handle {
+  --keep: calc(var(--size) / 2 + 6px);
+  --size: 40px;
+  position: absolute;
+  top: 50%;
+  left: clamp(var(--keep), var(--at), 100% - var(--keep));
+  display: flex;
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: var(--size);
+  height: var(--size);
+  align-items: center;
+  justify-content: center;
+  translate: -50% -50%;
+  border: 1px solid var(--uf-line);
+  border-radius: 50%;
+  background: var(--uf-raised);
+  color: var(--uf-accent);
+  box-shadow: var(--uf-shadow-2);
+  transition: scale var(--uf-standard) var(--uf-ease), border-color var(--uf-fast) var(--uf-ease), left var(--glide), top var(--glide);
+}
+.handle::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+.handle svg { margin-inline: -1px; }
+.handle:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.frame[data-dragging] .handle { scale: var(--uf-press); }
+[data-orientation="vertical"] .handle { top: clamp(var(--keep), var(--at), 100% - var(--keep)); left: 50%; rotate: 90deg; }
+
+@media (hover: hover) and (pointer: fine) { .frame:hover .handle { border-color: var(--uf-line-strong); } }
+@media (pointer: coarse) { .handle { --size: var(--uf-tap); } }
+@media (prefers-reduced-motion: reduce) { .before, .after, .divider::before, .caption, .handle { transition: none; } }

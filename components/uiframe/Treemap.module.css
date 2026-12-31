@@ -1,0 +1,40 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; gap: 12px; }
+.bar { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 12px; }
+.trail { min-width: 0; margin-left: -6px; }
+.trail ol { display: flex; min-width: 0; min-height: var(--uf-h-sm); flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; }
+.trail li { display: inline-flex; min-width: 0; align-items: center; }
+.trail li + li::before { margin: 0 2px; color: var(--uf-ink-3); content: "/"; }
+.crumb, .here { padding: 4px 6px; border: 0; border-radius: var(--uf-r-small); font: inherit; font-size: var(--uf-text-sm); letter-spacing: inherit; overflow-wrap: anywhere; }
+.crumb { background: transparent; color: var(--uf-ink-2); cursor: pointer; transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease); }
+.crumb:focus-visible { outline: var(--uf-focus); outline-offset: 0; }
+.here { font-weight: 500; }
+.total { flex: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.stage { position: relative; min-width: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+/* Rounded no more than the narrowest tile, or it would cut that tile's corner. */
+.clip { position: absolute; inset: -1.5px; overflow: hidden; border-radius: 5px; }
+/* Tiles are sized each frame instead of scaled, so the words inside never stretch. */
+.tile { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; overflow: hidden; margin: 0; padding: 6px 8px; border: 0; border-radius: var(--uf-r-small); background: color-mix(in oklab, var(--tone) var(--depth), var(--uf-surface)); color: var(--uf-ink); font: inherit; font-size: var(--uf-text-xs); line-height: 16px; letter-spacing: inherit; text-align: left; cursor: default; transition: opacity var(--uf-fast) var(--uf-ease), background-color var(--uf-considered) var(--uf-ease); }
+.tile[data-branch], .tile[data-branch] ~ span { cursor: zoom-in; }
+.tile[data-frame] { flex-direction: row; justify-content: space-between; gap: 8px; padding: 5px 9px; border-radius: 10px; background: color-mix(in oklab, var(--tone) 11%, var(--uf-surface)); }
+/* Padding would hold a sliver wider than its share and push it past the edge. */
+.tile[data-bare] { padding: 0; }
+.tile[data-dim] { opacity: .5; }
+.tile[data-lit] { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--tone) 70%, var(--uf-ink)); }
+.tile:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.leaving { pointer-events: none; animation: leave 420ms var(--uf-ease) forwards; }
+.name, .amount { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name { min-width: 0; font-weight: 500; }
+.amount { flex: none; font-variant-numeric: tabular-nums; }
+.tile[data-frame] .amount { color: var(--uf-ink-2); }
+
+.scale { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.scale > :first-child { color: var(--uf-ink-2); }
+.steps { display: inline-flex; gap: 2px; }
+.step { width: 18px; height: 10px; border-radius: 3px; background: color-mix(in oklab, var(--tone) var(--depth), var(--uf-surface)); }
+
+@media (hover: hover) and (pointer: fine) { .crumb:hover { background: var(--uf-hover); color: var(--uf-ink); } }
+@media (pointer: coarse) { .trail ol { min-height: var(--uf-tap); } .crumb { min-width: var(--uf-tap); min-height: var(--uf-tap); } }
+@keyframes leave { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .leaving { display: none; } }

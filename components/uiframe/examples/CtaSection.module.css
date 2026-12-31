@@ -1,0 +1,5 @@
+.stack { display: grid; gap: 16px; width: 100%; min-width: 0; }
+.switch { width: 100%; max-width: 340px; margin: 0 auto; }
+.frame { min-width: 0; overflow: hidden; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.again { display: grid; place-items: center; min-height: 54px; }
+.bare { min-width: 0; }

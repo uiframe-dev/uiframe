@@ -1,0 +1,84 @@
+/* UIFrame. MIT licence. */
+.card, .panel {
+  box-sizing: border-box;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.card { position: relative; display: flex; min-width: 0; flex-direction: column; overflow: hidden; isolation: isolate; transition: border-color var(--uf-fast) var(--uf-ease); }
+.media { flex: none; overflow: hidden; background: var(--uf-muted); }
+.zoom { display: grid; min-height: 112px; place-items: center; transition: scale 600ms var(--uf-ease); }
+.zoom > :is(img, svg, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.content { display: flex; min-width: 0; flex: 1; flex-direction: column; padding: 16px; }
+.title { margin: 0; font-size: var(--uf-text-md); font-weight: 500; overflow-wrap: anywhere; text-wrap: balance; }
+.trigger { appearance: none; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; }
+/* The title is the one real button. Its hit area covers the card, and the footer action sits above it. */
+.trigger::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: calc(var(--uf-r-panel) - 1px); }
+.trigger:focus-visible { outline: none; }
+.trigger:focus-visible::after { outline: var(--uf-focus); outline-offset: -2px; }
+.description { margin-top: 4px; color: var(--uf-ink-2); overflow-wrap: anywhere; text-wrap: pretty; }
+.extra { margin-top: 12px; }
+
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; }
+.byline { display: flex; min-width: 0; flex: 1; align-items: center; gap: 8px; }
+.avatar { display: grid; flex: none; width: 24px; height: 24px; overflow: hidden; place-items: center; border-radius: 50%; background: var(--uf-muted); }
+.lines { min-width: 0; flex: 1; font-size: var(--uf-text-xs); }
+.meta { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.status { position: relative; overflow: hidden; color: var(--uf-ink-3); font-variant-numeric: tabular-nums; }
+.status span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.action { position: relative; z-index: 2; flex: none; }
+
+.layer { position: relative; z-index: var(--uf-z-panel); }
+.layer[data-leaving] { pointer-events: none; }
+.scrim { position: fixed; inset: 0; background: var(--uf-scrim); }
+.panel {
+  position: fixed;
+  top: 50dvh;
+  left: 50vw;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+}
+/* Centred without a transform or a translate, so the measured box and the animated box are the same. */
+.panel:not([style*="top"]) { inset: 0; height: fit-content; margin: auto; }
+.panel:focus { outline: none; }
+.scroll { max-height: inherit; overflow-y: auto; overscroll-behavior: contain; }
+.panel .content { padding: 20px; }
+.panel .title { font-size: 18px; letter-spacing: -.02em; }
+/* Without a picture the title shares its row with the close button. */
+.panel .content:first-child .title { padding-inline-end: 40px; }
+.panel .footer { margin-top: 0; }
+.details { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--uf-line); color: var(--uf-ink-2); }
+.close {
+  appearance: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--uf-line);
+  border-radius: 50%;
+  background: var(--uf-raised);
+  color: var(--uf-ink);
+  cursor: pointer;
+  transition: background-color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.close:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.close:active { scale: var(--uf-press); }
+
+@media (hover: hover) and (pointer: fine) {
+  .card[data-opens]:hover { border-color: var(--uf-line-strong); }
+  .close:hover { background: var(--uf-muted); }
+}
+@media (pointer: coarse) { .close { width: var(--uf-tap); height: var(--uf-tap); } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card[data-opens]:hover .zoom { scale: 1.03; } }
+@media (prefers-reduced-motion: reduce) { .zoom { transition: none; } }

@@ -1,0 +1,9 @@
+.card { width: 100%; max-width: 560px; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-surface); background: var(--uf-surface); }
+.card h3 { margin: 0; font-size: var(--uf-text-md); font-weight: 500; }
+.card p { margin: 2px 0 16px; color: var(--uf-ink-2); font-size: var(--uf-text-sm); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--uf-line); }
+.preview { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+/* The exported ink is dark, so it is shown on light paper in both themes. */
+.preview img { max-width: 120px; height: 40px; padding: 4px; border-radius: var(--uf-r-small); background: var(--uf-on-fill); object-fit: contain; }
+.foot .confirm[aria-disabled="true"] { opacity: .52; scale: none; cursor: not-allowed; }
+@media (max-width: 480px) { .card { padding: 14px; } }

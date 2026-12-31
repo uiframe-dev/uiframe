@@ -1,0 +1,62 @@
+/* UIFrame. MIT licence. */
+.row {
+  --cap: 22px;
+  --pad: 6px;
+  --round: 7px;
+  --ledge: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sm { --cap: 18px; --pad: 4px; --round: 6px; gap: 2px; font-size: 11px; }
+.md { --cap: 22px; }
+.lg { --cap: 28px; --pad: 8px; --round: var(--uf-r-small); --ledge: 2px; gap: 4px; font-size: var(--uf-text-sm); }
+
+/* A cap stands on a hairline ledge. Going down is immediate, coming back up takes its time, like a real switch. */
+.cap {
+  --under: color-mix(in oklab, var(--uf-ink) 16%, var(--uf-surface));
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  min-width: var(--cap);
+  height: var(--cap);
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--ledge);
+  padding: 0 var(--pad);
+  border: 1px solid color-mix(in oklab, var(--uf-ink) 13%, var(--uf-surface));
+  border-radius: var(--round);
+  background: var(--uf-raised);
+  box-shadow: 0 var(--ledge) 0 var(--under);
+  color: var(--uf-ink-2);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  transition:
+    transform var(--uf-considered) var(--uf-ease),
+    box-shadow var(--uf-standard) var(--uf-ease),
+    background-color var(--uf-fast) var(--uf-ease),
+    border-color var(--uf-fast) var(--uf-ease),
+    color var(--uf-fast) var(--uf-ease);
+}
+.row .cap { font: inherit; font-variant-numeric: tabular-nums; }
+.cap[data-down] {
+  transform: translateY(var(--ledge));
+  border-color: var(--uf-accent);
+  background: var(--uf-accent-soft);
+  box-shadow: 0 0 0 var(--under);
+  color: var(--uf-accent);
+  transition-duration: 50ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap, .cap[data-down] { transform: none; transition: none; }
+}

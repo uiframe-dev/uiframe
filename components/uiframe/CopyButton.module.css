@@ -1,0 +1,12 @@
+/* UIFrame. MIT licence. */
+.button.button { max-width: 100%; }
+.button:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.face { display: inline-grid; align-items: center; justify-items: center; }
+.room, .shown { grid-area: 1 / 1; white-space: nowrap; }
+/* The icon and the gap beside it, without drawing them. */
+.room { padding-left: 24px; visibility: hidden; }
+.shown { display: inline-flex; align-items: center; gap: 8px; }
+.glyph { display: grid; width: 16px; height: 16px; place-items: center; transition: color var(--uf-fast) var(--uf-ease); }
+.glyph[data-result="copied"] { color: var(--uf-green); }
+.glyph[data-result="failed"] { color: var(--uf-red); }
+@media (pointer: coarse) { .button { min-width: var(--uf-tap); min-height: var(--uf-tap); } }

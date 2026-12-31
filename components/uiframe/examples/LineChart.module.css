@@ -1,0 +1,5 @@
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; max-width: 660px; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.head { display: grid; gap: 2px; color: var(--uf-ink-2); font-size: var(--uf-text-sm); font-variant-numeric: tabular-nums; }
+.head strong { color: var(--uf-ink); font-size: 28px; font-weight: 500; line-height: 1.15; letter-spacing: -.03em; }
+@media (max-width: 480px) { .card { padding: 16px; } }

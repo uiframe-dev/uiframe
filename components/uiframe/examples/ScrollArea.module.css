@@ -1,0 +1,13 @@
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; max-width: 480px; margin-inline: auto; font-size: var(--uf-text-sm); }
+.card { overflow: hidden; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.card h3 { margin: 0; padding: 14px 20px; border-bottom: 1px solid var(--uf-line); font-size: var(--uf-text-sm); font-weight: 500; }
+/* Follows the card's inner corner, so the focus ring and the bar are never cut. */
+.area { --scroll-area-end: 12px; border-radius: 0 0 calc(var(--uf-r-panel) - 1px) calc(var(--uf-r-panel) - 1px); }
+.list { margin: 0; padding: 4px 20px; list-style: none; }
+.list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--uf-line-soft); color: var(--uf-ink-2); }
+.list li:first-child { border-top: 0; }
+.list b { color: var(--uf-ink); font-weight: 500; }
+.list time { color: var(--uf-ink-3); font-variant-numeric: tabular-nums; }
+.strip { display: flex; gap: 8px; margin: 0; padding: 0 0 14px; list-style: none; }
+.strip li { display: grid; grid-template-rows: 1fr auto; gap: 12px; width: 148px; padding: 14px 16px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-control); background: var(--uf-surface); scroll-snap-align: start; }
+.count { color: var(--uf-ink-2); font-variant-numeric: tabular-nums; }

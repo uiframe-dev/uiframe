@@ -1,0 +1,58 @@
+/* UIFrame. MIT licence. */
+.reveal { flex: none; min-width: 0; overflow: hidden; }
+.notice {
+  --tone: var(--uf-accent);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in oklab, var(--tone) var(--uf-edge), var(--uf-line));
+  border-radius: var(--uf-r-control);
+  background: color-mix(in oklab, var(--tone) 6%, var(--uf-surface));
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  transition: background-color var(--uf-standard) var(--uf-ease), border-color var(--uf-standard) var(--uf-ease);
+}
+.success { --tone: var(--uf-green); }
+.warning { --tone: var(--uf-amber); }
+.danger { --tone: var(--uf-red); }
+.icon { position: relative; flex: none; color: var(--tone); transition: color var(--uf-standard) var(--uf-ease); }
+.swap { display: block; }
+.flow { display: flow-root; }
+.icon svg { display: block; }
+.main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.message { border-radius: 4px; }
+.message:focus { outline: 0; }
+.message:focus-visible { outline: var(--uf-focus); outline-offset: 2px; }
+.title { position: relative; font-weight: 500; }
+.body { position: relative; margin-top: 2px; color: var(--uf-ink-2); font-size: var(--uf-text-xs); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.dismiss {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: -5px -7px -5px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+  transition: background-color var(--uf-fast), color var(--uf-fast), scale var(--uf-standard) var(--uf-ease);
+}
+.dismiss:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.dismiss:active { scale: var(--uf-press); }
+@media (hover: hover) and (pointer: fine) {
+  .dismiss:hover { background: var(--uf-hover); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .dismiss { width: 44px; height: 44px; margin: -12px -14px -12px -6px; }
+  .dismiss:focus-visible { outline-offset: -4px; }
+}

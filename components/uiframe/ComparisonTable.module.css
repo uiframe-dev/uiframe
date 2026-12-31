@@ -1,0 +1,123 @@
+/* UIFrame. MIT licence. */
+.root {
+  container: compare / inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+  margin-inline: auto;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 20px; }
+.head > div { max-width: 52ch; }
+.head h2 { margin: 0; font-size: 28px; font-weight: 500; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.head p { margin: 8px 0 0; color: var(--uf-ink-2); font-size: var(--uf-text-md); text-wrap: pretty; }
+.picker { margin-bottom: 8px; }
+.root[data-unmeasured] .picker { display: none; }
+
+.view:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); border-radius: var(--uf-r-small); }
+.scrolls { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+
+.table {
+  --face: var(--uf-surface);
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.first { width: 36%; }
+.table th, .table td { padding: 0; border: 0; text-align: center; font-weight: 400; overflow-wrap: anywhere; }
+.table :is(th[scope="row"], th[scope="rowgroup"]) { text-align: left; }
+
+.table thead > tr > * {
+  position: sticky;
+  z-index: 1;
+  top: var(--top);
+  padding: 16px 6px 12px;
+  border-bottom: 1px solid var(--uf-line);
+  background: var(--face);
+  vertical-align: bottom;
+}
+.name { display: block; font-size: var(--uf-text-md); font-weight: 500; }
+[data-own] .name { color: var(--uf-accent); }
+.caption { display: block; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+
+.table [data-own] { background: var(--uf-accent-soft); }
+/* The header cell stays opaque and square, so rows passing under it never show through the rounded corners. */
+.table thead > tr > [data-own] { background: var(--face); }
+.table thead > tr > [data-own]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--uf-r-panel) var(--uf-r-panel) 0 0;
+  background: var(--uf-accent-soft);
+}
+
+.group th { padding: 24px 8px 8px 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 500; }
+.table .row > * { border-bottom: 1px solid var(--uf-line); vertical-align: middle; transition: background-color var(--uf-fast) var(--uf-ease); }
+.fold { overflow: hidden; }
+.feature { display: grid; padding: 13px 12px 13px 0; font-weight: 500; }
+.hint { color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; }
+.mark { display: grid; justify-items: center; gap: 2px; padding: 8px 6px; }
+.text { font-variant-numeric: tabular-nums; color: var(--uf-ink-2); }
+[data-own] .text { color: var(--uf-ink); font-weight: 500; }
+.remark { color: var(--uf-ink-3); font-size: var(--uf-text-xs); text-wrap: balance; }
+[data-own] .remark { color: var(--uf-ink-2); }
+.yes { color: var(--uf-ink-2); }
+[data-own] .yes { color: var(--uf-accent); }
+.no { color: var(--uf-ink-3); }
+.half circle { fill: none; stroke: var(--uf-ink-3); stroke-width: 1.5; }
+.half path { fill: var(--uf-ink-3); }
+
+.none { height: 96px; color: var(--uf-ink-2); }
+.table tfoot td { height: 20px; }
+.table tfoot [data-own] { padding: 16px 6px; border-radius: 0 0 var(--uf-r-panel) var(--uf-r-panel); }
+.table tfoot [data-own]:empty { padding: 0; }
+
+/* Inside a scrolling block the action row stays in view, and rows fade out above it while there are more below. */
+/* Its cells stay opaque and square, like the header's; the tint inside the highlighted one carries the rounding. */
+.scrolls .table tfoot td { position: sticky; z-index: 1; bottom: 0; border-radius: 0; background: var(--face); }
+.scrolls .table tfoot [data-own]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 0 0 var(--uf-r-panel) var(--uf-r-panel);
+  background: var(--uf-accent-soft);
+}
+.scrolls .table tfoot td::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 40px;
+  background: var(--face);
+  mask-image: linear-gradient(to top, black, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--uf-fast) var(--uf-ease);
+}
+.scrolls .table tfoot [data-own]::after { background: linear-gradient(var(--uf-accent-soft) 0 0), var(--face); }
+.scrolls[data-more] .table tfoot td::after { opacity: 1; }
+
+.foot { display: grid; gap: 16px; padding-top: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.wide { width: 100%; }
+
+@container compare (min-width: 521px) { .root[data-unmeasured] .wide { display: none; } }
+@container compare (max-width: 520px) {
+  .head h2 { font-size: 24px; }
+  .name { font-size: var(--uf-text-sm); }
+  .root[data-unmeasured] .picker { display: block; }
+  .root[data-unmeasured] :is([data-spare], tfoot td > *) { display: none; }
+  .first { width: 34%; }
+  .table thead > tr > * { padding-inline: 2px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .table .row:hover > * { background: var(--uf-hover); }
+  .table .row:hover > [data-own] { background: color-mix(in oklab, var(--uf-accent) calc(var(--uf-wash) * 1.5), var(--uf-surface)); }
+}

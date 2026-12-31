@@ -1,0 +1,5 @@
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; }
+.facts { display: grid; gap: 10px; margin: 0; }
+.facts > div { display: flex; justify-content: space-between; gap: 24px; }
+.facts dt { flex: none; }
+.facts dd { margin: 0; color: var(--uf-ink); text-align: right; font-variant-numeric: tabular-nums; }

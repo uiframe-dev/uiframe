@@ -1,0 +1,78 @@
+/* UIFrame. MIT licence. */
+.root {
+  --dot: 10px;
+  --stroke: 1.5px;
+  --tone: var(--uf-ink-3);
+  /* The colour behind the mark. Set --status-dot-behind when it does not sit on a surface. */
+  --behind: var(--status-dot-behind, var(--uf-surface));
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  color: var(--uf-ink-2);
+  font-size: var(--uf-text-sm);
+  font-weight: 500;
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sm { --dot: 8px; --stroke: 1.25px; gap: 6px; font-size: var(--uf-text-xs); }
+.md { --dot: 10px; }
+.lg { --dot: 12px; --stroke: 1.75px; font-size: var(--uf-text-md); }
+
+.neutral { --tone: var(--uf-ink-3); }
+.blue { --tone: var(--uf-accent); }
+.green { --tone: var(--uf-green); }
+.amber { --tone: var(--uf-amber); }
+.red { --tone: var(--uf-red); }
+
+.mark { position: relative; flex: none; width: var(--dot); height: var(--dot); }
+
+/* One box for every status. Shapes are settings of it, so a change of status is a morph: fill drains to a ring,
+   corners sharpen into a diamond, and the cut-outs (::before is the minus, ::after the crescent) grow from nothing. */
+.shape {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: var(--stroke) solid var(--tone);
+  border-radius: 50%;
+  background: var(--tone);
+  transition:
+    background-color var(--uf-standard) var(--uf-ease),
+    border-color var(--uf-standard) var(--uf-ease),
+    border-radius var(--uf-standard) var(--uf-ease),
+    transform var(--uf-considered) var(--uf-ease);
+}
+.shape::before, .shape::after {
+  content: "";
+  position: absolute;
+  background: var(--behind);
+  transition: transform var(--uf-considered) var(--uf-ease);
+}
+.shape::before { inset: 0 8%; height: max(1.5px, calc(var(--dot) * .2)); margin-block: auto; border-radius: 1px; transform: scaleX(0); }
+.shape::after { top: -36%; left: -36%; width: 100%; height: 100%; border-radius: 50%; transform: scale(0); transform-origin: 20% 20%; }
+
+.shape[data-shape="ring"] { background: transparent; }
+.shape[data-shape="diamond"] { border-radius: 1.5px; transform: rotate(45deg) scale(.82); }
+.shape[data-shape="bar"]::before { transform: none; }
+.shape[data-shape="moon"]::after { transform: none; }
+
+.mark::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--tone); opacity: 0; }
+.mark[data-live]::before { animation: breathe 2.8s var(--uf-ease-enter) infinite; }
+@keyframes breathe {
+  0% { opacity: .4; transform: scale(1); }
+  65%, 100% { opacity: 0; transform: scale(2.5); }
+}
+
+.slot { position: relative; display: inline-block; min-width: 0; overflow: clip; overflow-clip-margin: 4px; }
+.word { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mark[data-live]::before { animation: none; }
+  .shape, .shape::before, .shape::after { transition: none; }
+}

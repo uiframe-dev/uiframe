@@ -1,0 +1,57 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; width: 100%; min-width: 0; font-size: var(--uf-text-sm); line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); }
+.list { position: relative; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.row {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 56px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 7px;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+}
+/* Rows glide only while something is being moved. When the order is saved the offsets vanish in the same frame. */
+.list[data-moving] .row { transition: translate var(--uf-standard) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease), border-color var(--uf-fast) var(--uf-ease); }
+.list[data-moving] .row[data-follow] { transition: background-color var(--uf-fast) var(--uf-ease), border-color var(--uf-fast) var(--uf-ease); }
+.row[data-top] { z-index: 1; }
+.row[data-lifted] { border-color: var(--uf-accent); background: var(--uf-accent-soft); box-shadow: var(--uf-shadow-2); }
+
+.handle {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-right: -6px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uf-r-small);
+  background: none;
+  color: var(--uf-ink-3);
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease);
+}
+.handle:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.handle:disabled { cursor: not-allowed; opacity: .5; }
+.row[data-lifted] .handle { color: var(--uf-accent); cursor: grabbing; }
+.number { flex: none; min-width: 2ch; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; text-align: center; }
+.leading { display: flex; flex: none; color: var(--uf-ink-2); }
+/* In a narrow list the trailing part moves under the text instead of squeezing it. */
+.body { display: flex; flex: 1; flex-wrap: wrap; min-width: 0; align-items: center; gap: 4px 10px; }
+.copy { display: grid; flex: 1 1 160px; min-width: 0; gap: 1px; overflow-wrap: anywhere; }
+.title { font-weight: 500; }
+.description { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.trailing { display: flex; flex: none; align-items: center; gap: 8px; color: var(--uf-ink-2); }
+
+@media (hover: hover) and (pointer: fine) {
+  .handle:hover:not(:disabled) { background: var(--uf-hover); color: var(--uf-ink); }
+}
+@media (pointer: coarse) { .handle { width: var(--uf-tap); height: var(--uf-tap); } }
+@media (prefers-reduced-motion: reduce) { .list[data-moving] .row, .handle { transition: none; } }

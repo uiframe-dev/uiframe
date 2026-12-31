@@ -1,0 +1,28 @@
+/* UIFrame. MIT licence. */
+.layer {
+  position: fixed;
+  z-index: var(--uf-z-toast);
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 24px;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.layer[data-position="bottom-left"] { justify-content: flex-start; }
+.layer[data-position="bottom-center"] { justify-content: center; }
+.inline { position: relative; z-index: auto; inset: auto; width: 100%; }
+.toast {
+  box-sizing: border-box;
+  width: min(100%, 360px);
+  min-width: 0;
+  border: 1px solid var(--uf-line);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+.toast:active { cursor: grabbing; }
+@media (max-width: 640px) {
+  .layer:not(.inline) { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 16px; justify-content: center; }
+}

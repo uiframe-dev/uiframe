@@ -1,0 +1,123 @@
+/* UIFrame. MIT licence. */
+.field {
+  --height: var(--uf-h-md);
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  letter-spacing: var(--uf-tracking);
+}
+.label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: 100%; min-width: 0; letter-spacing: var(--uf-tracking); }
+.title { color: var(--uf-ink); font-size: var(--uf-text-sm); font-weight: 500; line-height: var(--uf-leading); overflow-wrap: anywhere; }
+
+/* The input is the whole shell, so a press on the icon or the hint lands in the text. */
+.input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--height);
+  margin: 0;
+  padding: 0 38px 0 36px;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font: inherit;
+  font-size: var(--uf-text-field);
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+  outline: none;
+  transition: border-color var(--uf-fast);
+}
+.input::placeholder { color: var(--uf-ink-3); opacity: 1; }
+.input::-webkit-search-cancel-button, .input::-webkit-search-decoration { appearance: none; }
+
+.input:read-only { background: var(--uf-muted); color: var(--uf-ink-2); }
+.input:disabled { background: var(--uf-muted); opacity: .55; cursor: not-allowed; }
+
+.lead {
+  position: absolute;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  color: var(--uf-ink-3);
+  pointer-events: none;
+  transition: color var(--uf-fast);
+}
+.lead svg { display: block; }
+.spinner {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid color-mix(in oklab, var(--uf-accent) 22%, var(--uf-surface));
+  border-top-color: var(--uf-accent);
+  border-radius: 50%;
+  animation: turn .7s linear infinite;
+}
+
+.hint {
+  position: absolute;
+  right: 9px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: 6px;
+  background: var(--uf-surface);
+  color: var(--uf-ink-2);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+  animation: appear var(--uf-fast) ease-out;
+  transition: opacity var(--uf-fast);
+}
+.clear {
+  appearance: none;
+  position: absolute;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+  transition: background-color var(--uf-fast), color var(--uf-fast), scale var(--uf-standard) var(--uf-ease);
+}
+.clear:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.clear:active { scale: var(--uf-press); }
+
+@media (hover: hover) and (pointer: fine) {
+  .input:hover:not(:focus, :disabled, :read-only) { border-color: color-mix(in oklab, var(--uf-ink) 24%, var(--uf-line-strong)); }
+  .clear:hover { background: var(--uf-hover); color: var(--uf-ink); }
+}
+.input:focus { border-color: var(--uf-accent); }
+.input:focus ~ .lead { color: var(--uf-accent); }
+.input:focus ~ .hint { opacity: 0; }
+
+@media (pointer: coarse) {
+  .field { --height: var(--uf-tap); }
+  .hint { display: none; }
+  .clear::after { content: ""; position: absolute; inset: -10px; }
+}
+
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes fade { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: fade 1.6s ease-in-out infinite; }
+}

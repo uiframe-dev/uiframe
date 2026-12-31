@@ -1,0 +1,3 @@
+.card { width: 100%; min-width: 0; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.years { width: 140px; }
+@media (max-width: 480px) { .card { padding: 16px; } }

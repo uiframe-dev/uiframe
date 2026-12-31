@@ -1,0 +1,8 @@
+.stage { display: grid; justify-items: center; gap: 24px; }
+.bar { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--uf-line); border-radius: calc(var(--uf-r-control) + 4px); background: var(--uf-surface); }
+.bar [data-done] { color: var(--uf-green); }
+.sides { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.fact { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--uf-ink-2); font-size: var(--uf-text-sm); }
+.help { position: relative; display: grid; border-radius: 50%; color: var(--uf-ink-3); cursor: help; }
+.help::after { content: ""; position: absolute; inset: -14px; }
+.help:focus-visible { outline: var(--uf-focus); outline-offset: 2px; }

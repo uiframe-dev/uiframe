@@ -1,0 +1,4 @@
+.card { width: 100%; max-width: 460px; margin-inline: auto; padding: 4px 20px; box-sizing: border-box; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.row { padding-block: 14px; }
+.row + .row { border-top: 1px solid var(--uf-line-soft); }
+@media (pointer: coarse) { .row { padding-block: 4px; } }

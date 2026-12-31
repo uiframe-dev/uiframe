@@ -1,0 +1,11 @@
+.card { width: min(480px, 100%); border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); font-size: var(--uf-text-sm); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-bottom: 1px solid var(--uf-line-soft); }
+.title { display: grid; min-width: 0; gap: 2px; font-size: var(--uf-text-md); font-weight: 500; }
+.note { color: var(--uf-ink-2); font-size: var(--uf-text-xs); font-weight: 400; }
+.actions { display: flex; flex: none; gap: 8px; }
+.facts { margin: 0; padding: 6px 16px; }
+.facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.facts[data-density="compact"] > div { padding: 5px 0; }
+.facts > div + div { border-top: 1px solid var(--uf-line-soft); }
+.facts dt { color: var(--uf-ink-2); }
+.facts dd { margin: 0; }

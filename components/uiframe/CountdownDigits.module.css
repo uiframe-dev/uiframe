@@ -1,0 +1,11 @@
+/* UIFrame. MIT licence. */
+.run { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; white-space: pre; }
+.place { display: inline-block; white-space: pre; }
+.wheel {
+  display: inline-grid;
+  overflow: clip;
+  overflow-clip-margin: .1em;
+  /* The window fades at both ends, so a turning digit is never cut by a hard edge. */
+  mask-image: linear-gradient(to bottom, transparent, currentColor 14%, currentColor 86%, transparent);
+}
+.digit { grid-area: 1 / 1; }

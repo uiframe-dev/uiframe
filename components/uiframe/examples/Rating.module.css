@@ -1,0 +1,2 @@
+.card { box-sizing: border-box; display: grid; gap: 22px; width: 100%; max-width: 420px; margin-inline: auto; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.shown { display: grid; gap: 22px; padding-top: 20px; border-top: 1px solid var(--uf-line); }

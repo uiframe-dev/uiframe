@@ -1,0 +1,2 @@
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; max-width: 560px; margin-inline: auto; }
+.card { display: grid; justify-items: start; gap: 16px; padding: 16px 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }

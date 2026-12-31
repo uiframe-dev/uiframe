@@ -1,0 +1,108 @@
+/* UIFrame. MIT licence. */
+.field { min-width: 0; }
+.root { display: block; min-width: 0; }
+.shell { position: relative; display: block; min-width: 0; }
+.trigger {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: var(--uf-h-md);
+  margin: 0;
+  padding: 0 35px 0 11px;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font: inherit;
+  font-size: var(--uf-text-field);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  text-align: start;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.shell[data-filled] .trigger { padding-left: 5px; }
+.shell[data-clear] .trigger { padding-right: 64px; }
+.trigger:is(:focus-visible, [aria-expanded="true"]) { border-color: var(--uf-accent); }
+.trigger[aria-invalid="true"] { border-color: var(--uf-red); }
+.trigger[aria-invalid="true"]:is(:focus-visible, [aria-expanded="true"]) { box-shadow: inset 0 0 0 1px var(--uf-red); }
+.trigger:disabled { background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
+
+.value { display: flex; flex: 1; align-items: center; min-width: 0; overflow: hidden; }
+.slot { display: flex; flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.rest { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+/* A chip has no edge of its own beyond a hairline: inner radius = control radius less the 6px inset. */
+.chip {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 160px;
+  height: 26px;
+  margin-right: 4px;
+  padding: 0 8px;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-small);
+  background: var(--uf-muted);
+  color: inherit;
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.placeholder { overflow: hidden; color: var(--uf-ink-3); text-overflow: ellipsis; white-space: nowrap; animation: arrive var(--uf-standard) var(--uf-ease-enter); }
+@keyframes arrive { from { opacity: 0; } }
+
+.clear {
+  position: absolute;
+  top: calc(50% - 12px);
+  right: 34px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uf-r-small);
+  background: none;
+  color: var(--uf-ink-3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.clear:focus-visible { outline: var(--uf-focus); outline-offset: 0; }
+.clear:active { scale: var(--uf-press); }
+.chevron {
+  position: absolute;
+  top: calc(50% - 8px);
+  right: 12px;
+  color: var(--uf-ink-3);
+  pointer-events: none;
+  transition: rotate var(--uf-standard) var(--uf-ease);
+}
+.shell:has(.trigger[aria-expanded="true"]) .chevron { rotate: 180deg; }
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover:not(:disabled, :focus-visible, [aria-expanded="true"], [aria-invalid="true"]) {
+    border-color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong));
+  }
+  .clear:hover { background: var(--uf-hover); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .trigger { height: var(--uf-tap); }
+  .shell[data-clear] .trigger { padding-right: 78px; }
+  .clear { top: 0; right: 32px; width: var(--uf-tap); height: var(--uf-tap); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trigger, .clear, .chevron { transition: none; }
+  .placeholder { animation: none; }
+}

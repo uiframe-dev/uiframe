@@ -1,0 +1,10 @@
+.wrap { display: grid; width: min(520px, 100%); justify-items: center; gap: 20px; }
+.grid { display: grid; width: 100%; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cell { display: grid; height: 104px; place-content: center; justify-items: center; gap: 12px; padding: 8px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-control); background: var(--uf-surface); color: var(--uf-ink); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease); }
+.cell:active { scale: var(--uf-press); transition-duration: var(--uf-instant); }
+.cell:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.label { color: var(--uf-ink-2); font-size: var(--uf-text-xs); }
+@media (hover: hover) and (pointer: fine) { .cell:hover { border-color: var(--uf-line-strong); } }
+@media (max-width: 420px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .cell { transition: none; } }

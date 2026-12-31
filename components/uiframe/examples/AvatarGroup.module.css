@@ -1,0 +1,6 @@
+.card { width: 100%; max-width: 480px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); }
+.row { display: flex; min-height: 72px; box-sizing: border-box; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--uf-line-soft); }
+.text { min-width: 0; }
+.text p { margin: 0; font-weight: 500; }
+.text small { color: var(--uf-ink-2); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px; }

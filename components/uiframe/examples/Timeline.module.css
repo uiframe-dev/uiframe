@@ -1,0 +1,5 @@
+.demo { display: grid; width: min(100%, 520px); gap: 12px; margin-inline: auto; }
+.actions { display: flex; gap: 8px; }
+.change { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+.change dt { color: var(--uf-ink-3); }
+.change dd { margin: 0; color: var(--uf-ink); }

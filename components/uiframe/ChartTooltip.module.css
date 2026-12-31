@@ -1,0 +1,35 @@
+/* UIFrame. MIT licence. */
+.tip {
+  position: absolute;
+  z-index: var(--uf-z-pop);
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  width: max-content;
+  min-width: 124px;
+  max-width: min(248px, 100%);
+  padding: 9px 12px 10px;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-2);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-xs);
+  line-height: var(--uf-leading);
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--uf-fast) var(--uf-ease), translate var(--uf-standard) var(--uf-ease);
+}
+.tip[data-open] { opacity: 1; }
+.tip p { margin: 0; }
+.title { color: var(--uf-ink-3); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.row { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.label { flex: 1; min-width: 0; overflow: hidden; color: var(--uf-ink-2); text-overflow: ellipsis; white-space: nowrap; }
+.value { flex: none; margin-left: 8px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row[data-strong] .label { color: var(--uf-ink); font-weight: 500; }
+.mark { width: 8px; height: 8px; flex: none; border-radius: 3px; background: var(--tone); }
+.mark[data-dashed] { height: 0; border-radius: 0; border-top: 2px dashed var(--tone); background: none; }
+.note { color: var(--uf-ink-3); font-variant-numeric: tabular-nums; }

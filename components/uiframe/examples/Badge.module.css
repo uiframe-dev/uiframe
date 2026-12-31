@@ -1,0 +1,13 @@
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; width: 100%; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.list { width: 100%; max-width: 480px; margin: 0; padding: 0; list-style: none; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; }
+.list li + li { border-top: 1px solid var(--uf-line-soft); }
+.list div { display: grid; min-width: 0; }
+.list b { font-weight: 500; }
+.list div span { color: var(--uf-ink-2); font-size: var(--uf-text-xs); }
+.change { display: flex; flex: none; align-items: center; gap: 8px; }
+@media (max-width: 480px) { .change { flex-direction: column; align-items: flex-end; } }
+@media (pointer: coarse) { .row[role="group"] { gap: 20px 12px; } }
+/* Reset stays focusable so focus can land on it; it only looks and reads as unavailable while nothing is removed. */
+.demo .row button[aria-disabled="true"] { --face: transparent; --text: var(--uf-ink-3); scale: 1; cursor: not-allowed; }

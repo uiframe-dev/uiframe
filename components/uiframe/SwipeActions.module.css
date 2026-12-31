@@ -1,0 +1,71 @@
+/* UIFrame. MIT licence. */
+.root { overflow: hidden; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.flush { border: 0; border-radius: 0; background: transparent; }
+.list { margin: 0; padding: 0; list-style: none; }
+.list:focus { outline: none; }
+.list:focus-visible { outline: var(--uf-focus); outline-offset: -2px; border-radius: inherit; }
+
+.row { position: relative; overflow: hidden; }
+
+/* The content follows the finger by transform. Vertical movement stays with the page. */
+.content {
+  position: relative;
+  display: flex;
+  min-height: 64px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 12px 16px;
+  background: var(--uf-surface);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.row:not(:first-child) .content::before { content: ""; position: absolute; top: 0; right: 0; left: 16px; height: 1px; background: var(--uf-line-soft); }
+.body { min-width: 0; flex: 1; }
+
+/* A rail is exactly as wide as the gap the content leaves, and its actions share that width. When one of them
+   takes over, the others give up their share, so it stretches across without a second layer. */
+.rail { position: absolute; top: 0; bottom: 0; display: flex; overflow: hidden; touch-action: pan-y; }
+.leading { left: 0; }
+.trailing { right: 0; }
+.action {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: flex-grow var(--uf-considered) var(--uf-ease);
+}
+.leading .action { justify-content: flex-end; }
+.trailing .action { justify-content: flex-start; }
+.rail[data-taken] .action:not([data-chosen]) { flex-grow: 0; }
+.action:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+
+.action[data-tone="neutral"] { background: color-mix(in oklab, var(--uf-ink) 12%, var(--uf-surface)); color: var(--uf-ink); }
+.action[data-tone="neutral"] + .action[data-tone="neutral"] { box-shadow: inset 1px 0 0 var(--uf-line-strong); }
+.action[data-tone="accent"] { background: var(--uf-fill); color: var(--uf-on-fill); }
+.action[data-tone="danger"] { background: var(--uf-red); color: var(--uf-bg); }
+
+.face { display: flex; width: 76px; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.face svg { width: 20px; height: 20px; }
+.caption { font-size: var(--uf-text-xs); font-weight: 500; line-height: var(--uf-leading); white-space: nowrap; }
+
+@media (hover: hover) and (pointer: fine) {
+  .content { cursor: grab; }
+  .row[data-swiping] .content { cursor: grabbing; }
+}
+/* Room for the 44px menu button inside the row. */
+@media (pointer: coarse) {
+  .content { min-height: calc(var(--uf-tap) + 24px); padding-right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .action { transition: none; }
+}

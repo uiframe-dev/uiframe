@@ -1,0 +1,99 @@
+/* UIFrame. MIT licence. */
+.field { min-width: 0; }
+.root { position: relative; display: block; min-width: 0; }
+.shell {
+  display: block;
+  box-sizing: content-box;
+  overflow: hidden;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-field);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.shell:has(.input:focus) { border-color: var(--uf-accent); }
+.shell[data-invalid], .shell[data-invalid]:has(.input:focus) { border-color: var(--uf-red); }
+.shell[data-invalid]:has(.input:focus) { box-shadow: inset 0 0 0 1px var(--uf-red); }
+.shell[data-disabled] { background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
+/* One row fills the 38px control exactly, so tags hold their line when a second row opens. */
+.rows { position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px; min-height: calc(var(--uf-h-md) - 2px); padding: 5px; cursor: text; }
+
+.tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 26px;
+  padding: 0 3px 0 8px;
+  border: 1px solid var(--uf-line);
+  border-radius: 9px;
+  background: var(--uf-muted);
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  cursor: default;
+  transition: background-color var(--uf-fast) var(--uf-ease), border-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease);
+}
+.tag[data-picked] { border-color: var(--uf-accent); background: var(--uf-accent-soft); color: var(--uf-accent); }
+.tag[data-clash] { border-color: var(--uf-red); color: var(--uf-red); }
+.text { min-width: 0; overflow-wrap: anywhere; }
+.remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--uf-ink-3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.tag:is([data-picked], [data-clash]) .remove { color: inherit; }
+.remove:focus-visible { outline: var(--uf-focus); outline-offset: -1px; }
+.remove:active:not(:disabled) { scale: var(--uf-press); }
+/* A locked field offers nothing to remove, so its tags are plain labels. */
+.shell[data-disabled] .remove { display: none; }
+.shell[data-disabled] .tag { padding-inline: 8px; }
+
+.input {
+  flex: 1 1 96px;
+  min-width: 64px;
+  height: 26px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  outline: none;
+}
+.input::placeholder { color: var(--uf-ink-3); opacity: 1; }
+.input:disabled { cursor: not-allowed; }
+/* Nothing can be typed, so the text part gives its room to the tags. */
+.tag ~ .input:disabled { flex-basis: 0; min-width: 0; width: 0; padding: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .shell:hover:not(:has(.input:focus), [data-disabled], [data-invalid]) {
+    border-color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong));
+  }
+  .remove:hover:not(:disabled) { background: var(--uf-hover); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .rows { min-height: 54px; }
+  .tag { min-height: var(--uf-tap); padding: 0 0 0 12px; }
+  .shell[data-disabled] .tag { padding-inline: 12px; }
+  /* The button covers the hairline of its tag too, for the full target height. */
+  .remove { width: var(--uf-tap); height: var(--uf-tap); margin-block: -1px; }
+  .input { height: var(--uf-tap); }
+}
+@media (prefers-reduced-motion: reduce) { .shell, .tag, .remove { transition: none; } }

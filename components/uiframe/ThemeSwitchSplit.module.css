@@ -1,0 +1,3 @@
+/* UIFrame. MIT licence. */
+/* The icons fold through their own centre line, like the page. */
+.split { --theme-away: scaleX(.2); }

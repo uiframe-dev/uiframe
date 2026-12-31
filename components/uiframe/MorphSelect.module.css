@@ -1,0 +1,104 @@
+/* UIFrame. MIT licence. */
+.root {
+  position: relative;
+  display: inline-grid;
+  justify-items: start;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.root[data-align="end"] { justify-items: end; }
+.root[data-block] { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+.label { margin-bottom: 6px; font-weight: 500; }
+.label[data-hidden] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.message { display: flex; gap: 6px; margin: 6px 0 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.message[data-invalid] { color: var(--uf-red); }
+.message svg { flex: none; margin-top: calc((1.45em - 14px) / 2); }
+
+.trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: min(320px, 100%);
+  height: var(--uf-h-md);
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--uf-line-strong);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.root[data-block] .trigger { max-width: none; }
+.trigger:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.trigger[aria-expanded="true"] { outline: none; }
+/* Opacity keeps it focusable and named while the open surface stands in for it. */
+.trigger[data-covered] { opacity: 0; }
+.trigger[aria-invalid="true"] { border-color: var(--uf-red); }
+.trigger:disabled { background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
+.swap { display: flex; flex: 1; min-width: 0; }
+.chevron { flex: none; color: var(--uf-ink-3); }
+
+.face { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; }
+.face[data-empty] { color: var(--uf-ink-3); }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icon { display: grid; flex: none; place-items: center; width: 18px; height: 18px; color: var(--uf-ink-3); }
+
+/* The layer has the full size from the start; the frame and the clip grow inside it, so nothing reflows while it moves. */
+.layer {
+  box-sizing: border-box;
+  z-index: var(--uf-z-pop);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.frame { position: absolute; box-sizing: border-box; border: 1px solid var(--uf-line-strong); background: var(--uf-raised); box-shadow: var(--uf-shadow-3); }
+.content { position: relative; display: flex; flex-direction: column; }
+/* Opening upward keeps the lid where the trigger is: at the bottom. */
+.layer[data-side="top"] .content { flex-direction: column-reverse; }
+
+.lid { display: flex; flex: none; align-items: center; gap: 8px; box-sizing: border-box; padding: 0 13px; cursor: pointer; }
+.lid svg { flex: none; color: var(--uf-ink-3); }
+.lid [data-flip] { color: var(--uf-accent); rotate: 180deg; }
+.layer[data-side="top"] .lid [data-flip] { rotate: 0deg; }
+.input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--uf-text-field); letter-spacing: inherit; outline: none; cursor: text; }
+.input::placeholder { color: var(--uf-ink-3); opacity: 1; }
+.act { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: 0 -6px 0 0; padding: 0; border: 0; border-radius: var(--uf-r-small); background: none; cursor: pointer; }
+.act:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+
+.scroller { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; border-top: 1px solid var(--uf-line); }
+.layer[data-side="top"] .scroller { border-top: 0; border-bottom: 1px solid var(--uf-line); }
+.list { position: relative; padding: 5px; }
+.mark { position: absolute; top: 0; right: 5px; left: 5px; border-radius: 15px; background: color-mix(in oklab, var(--uf-ink) 6%, transparent); pointer-events: none; transition: transform var(--uf-fast) var(--uf-ease); }
+.group + .group { margin-top: 4px; }
+.heading { padding: 8px 10px 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.option { position: relative; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.option[aria-selected="true"], .option[aria-selected="true"] .icon { color: var(--uf-accent); }
+.option[aria-selected="true"] { font-weight: 500; }
+.option[aria-disabled="true"] { color: var(--uf-ink-3); cursor: not-allowed; opacity: .6; }
+.meta { flex: none; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; font-variant-numeric: tabular-nums; }
+.check { display: grid; flex: none; place-items: center; width: 16px; height: 16px; }
+.empty { margin: 0; padding: 10px; color: var(--uf-ink-3); overflow-wrap: anywhere; }
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover:not(:disabled, [aria-invalid="true"]) { border-color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong)); }
+  .act:hover { background: var(--uf-hover); }
+}
+@media (pointer: coarse) {
+  .trigger { height: var(--uf-tap); }
+  .option { min-height: var(--uf-tap); }
+  .act { width: var(--uf-tap); height: var(--uf-tap); margin-right: -13px; }
+}
+@media (prefers-reduced-motion: reduce) { .trigger, .mark { transition: none; } }

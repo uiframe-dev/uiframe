@@ -1,0 +1,90 @@
+/* UIFrame. MIT licence. */
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.shell { position: relative; justify-self: start; max-width: 100%; min-width: 0; }
+.stretch .shell { justify-self: stretch; }
+.strip { --clear: 26px; --solid: 52px; overflow-x: auto; overscroll-behavior-x: contain; border-radius: inherit; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.shell[data-left] .strip { mask-image: linear-gradient(to right, transparent var(--clear), black var(--solid)); }
+.shell[data-right] .strip { mask-image: linear-gradient(to left, transparent var(--clear), black var(--solid)); }
+.shell[data-left][data-right] .strip { mask-image: linear-gradient(to right, transparent var(--clear), black var(--solid), black calc(100% - var(--solid)), transparent calc(100% - var(--clear))); }
+.list { position: relative; display: flex; width: max-content; isolation: isolate; }
+.stretch .list { width: auto; min-width: max-content; }
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: calc(var(--uf-r-control) - 3px);
+  background: none;
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.stretch .tab { flex: 1 0 auto; }
+.tab[aria-selected="true"] { color: var(--uf-accent); }
+.tab:disabled { color: var(--uf-ink-3); opacity: .6; cursor: not-allowed; }
+.tab:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.tab svg { flex: none; }
+.count { color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-weight: 400; font-variant-numeric: tabular-nums; }
+.tab[aria-selected="true"] .count { color: inherit; }
+.mark { position: absolute; z-index: -1; }
+
+.pill .shell { border: 1px solid var(--uf-line); border-radius: var(--uf-r-control); background: var(--uf-muted); }
+.pill .list { padding: 2px; }
+.pill .mark { inset: 0; border: 1px solid var(--uf-line); border-radius: calc(var(--uf-r-control) - 3px); background: var(--uf-surface); }
+
+.line .shell { justify-self: stretch; box-shadow: inset 0 -1px var(--uf-line); }
+.line .list { gap: 4px; }
+.line .tab { min-height: 38px; padding-inline: 10px; }
+.line .mark { inset: auto 0 0; height: 2px; border-radius: 1px; background: var(--uf-accent); }
+
+.more {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  width: 32px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+}
+.left { left: 0; }
+.right { right: 0; }
+
+.stage { position: relative; min-width: 0; }
+.stage[data-moving] { overflow: clip; overflow-clip-margin: 4px; }
+.panel { min-width: 0; color: var(--uf-ink-2); overflow-wrap: anywhere; }
+.panel:focus-visible { border-radius: var(--uf-r-small); outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover:not(:disabled, [aria-selected="true"]), .more:hover { color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .tab { min-width: var(--uf-tap); min-height: var(--uf-tap); }
+  .line .tab { min-height: var(--uf-tap); }
+  .strip { --clear: 34px; --solid: 60px; }
+  .more { width: var(--uf-tap); }
+}

@@ -1,0 +1,14 @@
+.note { max-width: 440px; margin-inline: auto; padding: 4px 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); color: var(--uf-ink-2); font-size: var(--uf-text-md); line-height: 1.6; }
+.note p { margin: 0; padding: 12px 0; border-top: 1px solid var(--uf-line-soft); }
+.note p:first-child { border-top: 0; }
+.link { margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--uf-accent); font: inherit; font-weight: 500; cursor: pointer; }
+.link:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.facts { display: grid; gap: 8px; margin: 0; }
+.facts > div { display: flex; justify-content: space-between; gap: 16px; }
+.facts dt { color: var(--uf-ink-2); }
+.facts dd { margin: 0; text-align: right; }
+@media (pointer: coarse) {
+  /* One name per row, so the 44px targets never meet. */
+  .link { position: relative; }
+  .link::after { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, var(--uf-tap)); height: var(--uf-tap); translate: -50% -50%; }
+}

@@ -1,0 +1,45 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; min-width: 0; color: var(--uf-ink); letter-spacing: var(--uf-tracking); line-height: var(--uf-leading); }
+.units { display: inline-flex; white-space: nowrap; }
+.group { display: inline-flex; }
+.number { transition: opacity var(--uf-considered) var(--uf-ease); }
+.root[data-pending] .number { opacity: .3; }
+.name, .colon { color: var(--uf-ink-3); }
+
+/* Large: sized from the container, so four groups fit on a phone and breathe on a wide card. */
+.large { container-type: inline-size; display: flex; width: 100%; justify-content: center; }
+.large .units { font-size: clamp(28px, 11.5cqi, 56px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
+.large .cell { display: inline-grid; min-width: min(calc((100cqi - 1.6em) / 4), 1.55em); justify-items: center; gap: 8px; }
+.large .colon { padding-inline: .1em; font-weight: 400; translate: 0 -.05em; }
+.large .name { font-size: var(--uf-text-xs); font-weight: 400; line-height: 1; letter-spacing: var(--uf-tracking); }
+.large .done { font-size: clamp(28px, 9cqi, 44px); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+
+.compact {
+  box-sizing: border-box;
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 28px;
+  align-items: center;
+  padding: 0 11px;
+  border: 1px solid var(--uf-line);
+  border-radius: 999px;
+  background: var(--uf-surface);
+  font-size: var(--uf-text-sm);
+  font-weight: 500;
+  vertical-align: middle;
+  transition: background-color var(--uf-standard) var(--uf-ease), border-color var(--uf-standard) var(--uf-ease);
+}
+.compact .units { gap: 6px; }
+.compact .cell { display: inline-flex; align-items: baseline; gap: 1px; }
+.compact .name { font-weight: 400; }
+.compact[data-complete] {
+  border-color: color-mix(in oklab, var(--uf-green) var(--uf-edge), var(--uf-surface));
+  background: color-mix(in oklab, var(--uf-green) var(--uf-tint), var(--uf-surface));
+  color: color-mix(in oklab, var(--uf-green) 78%, var(--uf-ink));
+}
+
+.done { display: inline-flex; align-items: center; gap: .45em; }
+.live { position: relative; flex: none; width: max(7px, .26em); height: max(7px, .26em); border-radius: 50%; background: var(--uf-green); }
+.live::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ping 2s var(--uf-ease) infinite; }
+@keyframes ping { from { opacity: .5; scale: 1; } 70%, to { opacity: 0; scale: 2.6; } }
+@media (prefers-reduced-motion: reduce) { .live::after { animation: none; } }

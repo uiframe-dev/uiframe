@@ -1,0 +1,162 @@
+/* UIFrame. MIT licence. */
+/* Set --money-input-height to resize the shell. */
+.root { position: relative; min-width: 0; letter-spacing: var(--uf-tracking); }
+.control {
+  --edge: var(--uf-line-strong);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: var(--money-input-height, 72px);
+  padding: 0 8px 0 18px;
+  border: 1px solid var(--edge);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  transition: border-color var(--uf-fast) var(--uf-ease);
+}
+.control:has(.input:focus) { --edge: var(--uf-accent); }
+.control[data-invalid] { --edge: var(--uf-red); }
+.control[data-invalid]:has(.input:focus) { box-shadow: inset 0 0 0 1px var(--uf-red); }
+.control[data-disabled] { background: var(--uf-muted); opacity: .55; }
+
+.area { display: flex; flex: 1; align-items: center; min-width: 0; height: 100%; overflow: hidden; cursor: text; }
+.control[data-disabled] .area { cursor: not-allowed; }
+.push { display: flex; min-width: 0; }
+.figure {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  color: var(--uf-ink);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  white-space: pre;
+  transform-origin: 0 50%;
+}
+.symbol { margin-right: .08em; color: var(--uf-ink-2); white-space: pre; }
+.number + .symbol { margin: 0 0 0 .2em; }
+.figure[data-empty] .symbol { color: var(--uf-ink-3); }
+
+/* The input draws only the caret and the selection; the amount under it is painted by the digits or the mirror. */
+.number { position: relative; display: inline-flex; font-variant-numeric: tabular-nums; font-kerning: none; }
+.mirror { white-space: pre; }
+.ghost { color: color-mix(in oklab, var(--uf-ink-3) 62%, var(--uf-surface)); }
+.input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% + .4em);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--uf-accent);
+  font: inherit;
+  font-variant-numeric: inherit;
+  font-kerning: inherit;
+  letter-spacing: inherit;
+  outline: none;
+}
+.input::selection { background: color-mix(in oklab, var(--uf-accent) 24%, transparent); color: transparent; }
+.input:disabled { cursor: not-allowed; }
+
+.switch, .fixed { flex: none; color: var(--uf-ink); font-size: var(--uf-text-sm); font-weight: 500; }
+.fixed { padding: 0 10px; color: var(--uf-ink-2); }
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border: 0;
+  border-radius: calc(var(--uf-r-panel) - 8px);
+  background: transparent;
+  font-family: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease);
+}
+.switch:active:not(:disabled), .switch[aria-expanded="true"] { background: var(--uf-muted); }
+.switch:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.switch:disabled { cursor: not-allowed; }
+.chevron { color: var(--uf-ink-3); transition: rotate var(--uf-standard) var(--uf-ease); }
+.switch[aria-expanded="true"] .chevron { rotate: 180deg; }
+
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-top: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--uf-line);
+  border-radius: 15px;
+  background: var(--uf-surface);
+  color: var(--uf-ink-2);
+  font: inherit;
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.chip:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+.chip:active:not(:disabled, [aria-disabled="true"]) { scale: var(--uf-press); }
+.chip:is(:disabled, [aria-disabled="true"]) { background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
+.range { color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; transition: color var(--uf-standard) var(--uf-ease); }
+.range[data-flash] { color: color-mix(in oklab, var(--uf-amber) 78%, var(--uf-ink)); }
+
+.menu {
+  z-index: var(--uf-z-pop);
+  box-sizing: border-box;
+  width: 264px;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+  font-size: var(--uf-text-sm);
+  letter-spacing: var(--uf-tracking);
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: calc(var(--uf-r-panel) - 6px);
+  color: var(--uf-ink);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:focus { background: var(--uf-accent-soft); }
+.option[aria-selected="true"] .code, .check { color: var(--uf-accent); }
+.code { flex: none; width: 32px; font-weight: 500; }
+.name { flex: 1; min-width: 0; overflow: hidden; color: var(--uf-ink-2); text-overflow: ellipsis; white-space: nowrap; }
+.sign { flex: none; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.check { display: grid; flex: none; width: 16px; height: 16px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .control:hover:not(:has(.input:focus), [data-invalid], [data-disabled]) { --edge: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong)); }
+  .switch:hover:not(:disabled) { background: var(--uf-muted); }
+  .chip:hover:not(:disabled, [aria-disabled="true"]) { background: var(--uf-muted); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .switch, .chip, .option { min-height: var(--uf-tap); }
+  .chip { min-width: var(--uf-tap); border-radius: 22px; }
+}
+@media (max-width: 420px) {
+  .control { padding-left: 14px; }
+  .figure { font-size: 24px; }
+}

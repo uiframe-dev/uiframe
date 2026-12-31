@@ -1,0 +1,12 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; }
+.lines { transition: opacity var(--uf-considered) var(--uf-ease); }
+.lines[data-loading] { opacity: .35; }
+.series { transition: opacity var(--uf-considered) var(--uf-ease); }
+.series[data-off] { opacity: 0; }
+.line { fill: none; stroke: var(--tone); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.line[data-dashed] { stroke-width: 1.75; stroke-dasharray: 3 5; }
+.area { fill: color-mix(in oklab, var(--tone) 8%, transparent); }
+.bone { position: absolute; inset: 24% 44px 26px 0; border-radius: var(--uf-r-control); background: var(--uf-bone); animation: breathe 1.4s ease-in-out infinite alternate; }
+@keyframes breathe { to { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .bone { animation: none; } }

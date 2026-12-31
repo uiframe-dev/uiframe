@@ -1,0 +1,5 @@
+.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; max-width: 680px; min-width: 0; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; color: var(--uf-ink); font-size: var(--uf-text-md); }
+.head strong { font-weight: 500; }
+.presets { display: flex; flex-wrap: wrap; gap: 2px; margin-inline: -4px; }
+@media (max-width: 480px) { .card { padding: 16px; } }

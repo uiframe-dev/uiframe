@@ -1,0 +1,27 @@
+/* UIFrame. MIT licence. */
+.slots {
+  position: relative;
+  display: inline-block;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.plain { user-select: none; -webkit-user-select: none; }
+.row { display: inline-flex; align-items: baseline; }
+.still { white-space: pre; }
+.slot { display: inline-block; flex: none; }
+.reel { position: relative; display: inline-block; }
+/* An invisible copy of the character gives the slot its width, height and baseline. */
+.sizer { display: inline-block; visibility: hidden; white-space: pre; }
+
+/* Slightly larger than the character, with soft ends, so passing characters fade at the edge instead of being cut. */
+.window {
+  --lip: .22em;
+  position: absolute;
+  inset: calc(-1 * var(--lip)) -.12em;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, var(--uf-ink) .24em calc(100% - .24em), transparent);
+}
+.strip { position: absolute; inset: 0 0 auto; display: grid; justify-items: center; }
+/* 1.6em is PITCH in the component. The first line of a cell sits exactly over the sizer. */
+.cell { display: block; box-sizing: border-box; height: 1.6em; padding-top: .22em; white-space: pre; }

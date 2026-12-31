@@ -1,0 +1,144 @@
+/* UIFrame. MIT licence. */
+/* UIFrame design tokens. Import once at the root of the app:  import "@/components/uiframe/tokens.css"
+   Every component reads these roles; override any of them on :root (or a subtree) after the import.
+   Dark mode: set data-theme="dark" on <html>. */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --uf-bg: oklch(99.2% 0 0);
+  --uf-surface: oklch(100% 0 0);
+  --uf-raised: oklch(100% 0 0);
+  --uf-muted: oklch(97.2% 0 0);
+
+  /* Text */
+  --uf-ink: oklch(20.5% 0 0);
+  --uf-ink-2: oklch(44% 0 0);
+  --uf-ink-3: oklch(52% 0 0);
+
+  /* Lines */
+  --uf-line: oklch(94.4% 0 0);
+  --uf-line-soft: oklch(96.8% 0 0);
+  --uf-line-strong: oklch(88.5% 0 0);
+
+  /* Accent: --uf-accent is for text and marks, --uf-fill for solid fills that carry white text. */
+  --uf-accent: oklch(54% .2 259);
+  --uf-fill: oklch(54% .2 259);
+  --uf-on-fill: oklch(100% 0 0);
+  --uf-wash: 8%;
+  --uf-accent-soft: color-mix(in oklab, var(--uf-accent) var(--uf-wash), var(--uf-surface));
+
+  /* Status */
+  --uf-green: oklch(52% .165 150);
+  --uf-amber: oklch(57% .15 68);
+  --uf-red: oklch(54% .21 25);
+  --uf-tint: 8%;
+  --uf-edge: 18%;
+
+  /* Hover is one step of the same colour: darker in light mode, lighter in dark mode. */
+  --uf-step: black;
+  --uf-step-amount: 9%;
+  --uf-hover: color-mix(in oklab, var(--uf-ink) 4%, transparent);
+
+  /* Elevation */
+  --uf-shadow-1: 0 1px 2px oklch(0% 0 0 / .04);
+  --uf-shadow-2: 0 8px 24px -8px oklch(0% 0 0 / .1), 0 1px 3px oklch(0% 0 0 / .035);
+  --uf-shadow-3: 0 16px 36px -10px oklch(0% 0 0 / .16), 0 2px 6px -2px oklch(0% 0 0 / .05);
+  --uf-scrim: oklch(12% 0 0 / .22);
+
+  /* Shape and size */
+  --uf-r-small: 8px;
+  --uf-r-control: 14px;
+  --uf-r-panel: 20px;
+  --uf-r-surface: 24px;
+  --uf-h-sm: 32px;
+  --uf-h-md: 38px;
+  --uf-h-lg: 42px;
+  /* Smallest target a finger gets. Components grow to it under (pointer: coarse). */
+  --uf-tap: 44px;
+
+  /* Keyboard focus: one ring everywhere. Text fields use the border colour instead. */
+  --uf-focus: 2px solid var(--uf-accent);
+  --uf-focus-offset: 2px;
+
+  /* Loading placeholders */
+  --uf-bone: color-mix(in oklab, var(--uf-line-strong) 38%, var(--uf-surface));
+
+  /* Scrollbars: one quiet thumb on a clear track everywhere. scrollbar-color inherits, so every scroll
+     region in the app follows it; a component only adds `scrollbar-width: thin` for inner regions. */
+  --uf-scroll-thumb: color-mix(in oklab, var(--uf-ink) 22%, transparent);
+  scrollbar-color: var(--uf-scroll-thumb) transparent;
+
+  /* Layers */
+  /* Modal layers sit above app chrome; floating layers (menus, popovers, tooltips) sit above modals. */
+  --uf-z-scrim: 1000;
+  --uf-z-panel: 1001;
+  --uf-z-pop: 1010;
+  --uf-z-toast: 1020;
+
+  /* Type */
+  --uf-font: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --uf-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --uf-text-xs: 12px;
+  --uf-text-sm: 13px;
+  --uf-text-md: 14px;
+  --uf-text-lg: 15px;
+  --uf-leading: 1.45;
+  --uf-tracking: -.005em;
+  /* Form text never drops below 16px on phones, so iOS does not zoom the page on focus. */
+  --uf-text-field: var(--uf-text-sm);
+
+  /* Motion */
+  --uf-ease: cubic-bezier(.22, 1, .36, 1);
+  --uf-ease-enter: cubic-bezier(.16, 1, .3, 1);
+  --uf-ease-exit: cubic-bezier(.7, 0, .84, 0);
+  --uf-instant: 80ms;
+  --uf-fast: 140ms;
+  --uf-standard: 180ms;
+  --uf-considered: 280ms;
+  --uf-press: .97;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --uf-bg: oklch(16.5% .002 286);
+  --uf-surface: oklch(19.5% .002 286);
+  --uf-raised: oklch(21.5% .002 286);
+  --uf-muted: oklch(23.5% .002 286);
+  --uf-ink: oklch(94% 0 0);
+  --uf-ink-2: oklch(77% 0 0);
+  --uf-ink-3: oklch(67% 0 0);
+  --uf-line: oklch(26.5% .002 286);
+  --uf-line-soft: oklch(23% .002 286);
+  --uf-line-strong: oklch(33% .002 286);
+  --uf-accent: oklch(72% .17 257);
+  --uf-fill: oklch(56% .19 258);
+  --uf-wash: 14%;
+  --uf-green: oklch(78% .175 150);
+  --uf-amber: oklch(84% .16 78);
+  --uf-red: oklch(72% .18 23);
+  --uf-tint: 12%;
+  --uf-edge: 24%;
+  --uf-step: white;
+  --uf-step-amount: 8%;
+  --uf-hover: color-mix(in oklab, var(--uf-ink) 6%, transparent);
+  --uf-shadow-1: 0 1px 2px oklch(0% 0 0 / .24);
+  --uf-shadow-2: 0 10px 28px -8px oklch(0% 0 0 / .45);
+  --uf-shadow-3: 0 18px 44px -10px oklch(0% 0 0 / .6), 0 0 0 1px oklch(100% 0 0 / .04);
+  --uf-scrim: oklch(0% 0 0 / .5);
+  /* The light mix all but vanishes on a dark card, so placeholders take more of the strong line here. */
+  --uf-bone: color-mix(in oklab, var(--uf-line-strong) 78%, var(--uf-surface));
+}
+
+@media (max-width: 640px) {
+  :root { --uf-text-field: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --uf-instant: 0ms; --uf-fast: 0ms; --uf-standard: 0ms; --uf-considered: 0ms;
+    --uf-press: 1;
+  }
+}
+
+::selection { background: color-mix(in oklab, var(--uf-accent) 24%, transparent); }

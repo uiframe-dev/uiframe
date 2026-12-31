@@ -1,0 +1,2 @@
+.card { display: grid; gap: 20px; width: 100%; max-width: 440px; min-width: 0; margin-inline: auto; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px; align-items: start; }

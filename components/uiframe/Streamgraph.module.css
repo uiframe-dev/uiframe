@@ -1,0 +1,14 @@
+/* UIFrame. MIT licence. */
+.root { position: relative; }
+/* The stream swells out of its centre line the first time it is seen. */
+.stream { transform: scaleY(0); }
+.stream[data-seen] { transform: none; animation: swell 820ms var(--uf-ease) backwards; }
+/* A surface-coloured edge separates the layers, so they stay distinct without relying on hue. */
+.layer { fill: color-mix(in oklab, var(--tone) 46%, var(--uf-surface)); stroke: var(--uf-surface); stroke-width: 2; stroke-linejoin: round; transition: fill var(--uf-standard) var(--uf-ease), opacity var(--uf-standard) var(--uf-ease); }
+.layer[data-on] { fill: color-mix(in oklab, var(--tone) 50%, var(--uf-surface)); }
+.layer[data-dim] { opacity: .38; }
+.name { fill: var(--uf-ink); font-size: var(--uf-text-xs); font-weight: 500; pointer-events: none; animation: arrive var(--uf-considered) var(--uf-ease) backwards; transition: opacity var(--uf-standard) var(--uf-ease); }
+.name[data-dim] { opacity: .35; }
+@keyframes swell { from { transform: scaleY(0); } }
+@keyframes arrive { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stream, .stream[data-seen] { transform: none; animation: none; } }

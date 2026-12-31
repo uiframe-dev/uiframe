@@ -1,0 +1,90 @@
+/* UIFrame. MIT licence. */
+.root {
+  container: marquee / inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-surface);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+.flush { border: 0; border-radius: 0; background: none; }
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: last baseline;
+  gap: 12px 40px;
+  padding: 32px 32px 28px;
+}
+.head h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.head p { margin: 0; color: var(--uf-ink-2); font-size: var(--uf-text-md); text-wrap: pretty; }
+
+.view {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--uf-line-soft);
+  -webkit-mask-image: linear-gradient(to right, transparent, currentColor 8% 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, currentColor 8% 92%, transparent);
+}
+.view[data-held] { -webkit-mask-image: none; mask-image: none; }
+.track { display: flex; width: max-content; animation: drift var(--loop) linear infinite; }
+.view[data-paused] .track { animation-play-state: paused; }
+.view[data-held] .track { animation: none; }
+.set { display: flex; flex: none; align-items: center; margin: 0; padding: 26px 0; list-style: none; }
+.set li { flex: none; padding-inline: 14px; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: var(--uf-r-small);
+  color: var(--uf-ink-2);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--uf-fast) var(--uf-ease);
+}
+.brand:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.mark, .logo { display: inline-flex; flex: none; align-items: center; }
+.mark svg { display: block; width: 22px; height: 22px; }
+
+.foot { display: flex; justify-content: flex-end; padding: 8px; }
+
+@keyframes drift { to { transform: translateX(var(--shift)); } }
+
+@container marquee (max-width: 560px) {
+  .head { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 20px; }
+  .head h2 { font-size: 24px; }
+  .set { padding-block: 18px; }
+  .set li { padding-inline: 6px; }
+  .brand { font-size: var(--uf-text-lg); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .view:hover .track { animation-play-state: paused; }
+  .brand:hover { color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .brand { min-height: var(--uf-tap); min-width: var(--uf-tap); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view { -webkit-mask-image: none; mask-image: none; }
+  .track { width: auto; animation: none; }
+  .set { flex: 1 1 auto; flex-wrap: wrap; justify-content: center; padding-inline: 12px; }
+  .set[aria-hidden], .foot { display: none; }
+}

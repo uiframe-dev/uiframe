@@ -1,0 +1,8 @@
+.card { display: flex; height: 100%; box-sizing: border-box; flex-direction: column; padding: 20px; }
+.mark { display: grid; width: 40px; height: 40px; place-items: center; margin-bottom: 12px; border-radius: 50%; background: var(--uf-accent-soft); color: var(--uf-accent); font-size: var(--uf-text-sm); font-weight: 500; }
+.card h3 { margin: 0; font-size: var(--uf-text-lg); font-weight: 500; }
+.card p { margin: 2px 0 0; color: var(--uf-ink-2); font-size: var(--uf-text-sm); }
+.card dl { display: grid; gap: 6px; margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--uf-line); font-size: var(--uf-text-sm); }
+.card dl div { display: flex; justify-content: space-between; gap: 12px; }
+.card dt { color: var(--uf-ink-3); }
+.card dd { margin: 0; }

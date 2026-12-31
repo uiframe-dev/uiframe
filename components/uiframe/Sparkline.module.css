@@ -1,0 +1,17 @@
+/* UIFrame. MIT licence. */
+.root { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; margin: 0; color: var(--uf-ink); font-size: var(--uf-text-sm); line-height: var(--uf-leading); letter-spacing: var(--uf-tracking); }
+.caption { display: flex; min-width: 0; align-items: baseline; gap: 8px; }
+.label { flex: 1; min-width: 0; overflow: hidden; color: var(--uf-ink-2); text-overflow: ellipsis; white-space: nowrap; }
+.value { flex: none; font-size: var(--uf-text-lg); font-weight: 500; font-variant-numeric: tabular-nums; }
+.aside { flex: none; color: color-mix(in oklab, var(--tone) 86%, var(--uf-ink)); font-size: var(--uf-text-xs); font-weight: 500; font-variant-numeric: tabular-nums; }
+/* A date is context, not a change, so it stays neutral whatever the tone. */
+.aside[data-reading] { color: var(--uf-ink-3); font-weight: 400; }
+.plot { width: 100%; }
+.line, .rest { fill: none; stroke: var(--tone); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Points after the cursor step back, so the reading has a clear edge. */
+.rest { stroke: var(--uf-line-strong); }
+.area { fill: color-mix(in oklab, var(--tone) 9%, transparent); }
+.dot { opacity: 0; transition: opacity var(--uf-fast) var(--uf-ease) 700ms; }
+.dot[data-seen] { opacity: 1; }
+.plot[data-reading] .dot { transition-delay: 0ms; }
+@media (prefers-reduced-motion: reduce) { .dot { transition: none; } }

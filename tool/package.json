@@ -1,0 +1,33 @@
+{
+  "name": "uiframe",
+  "version": "0.1.0",
+  "description": "Find, read and install UIFrame React components from a terminal or a coding agent.",
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "cli",
+    "mcp"
+  ],
+  "homepage": "https://uiframe.dev",
+  "type": "module",
+  "bin": {
+    "uiframe": "uiframe.mjs"
+  },
+  "files": [
+    "uiframe.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uiframe-dev/uiframe.git",
+    "directory": "tool"
+  }
+}

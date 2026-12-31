@@ -1,0 +1,140 @@
+/* UIFrame. MIT licence. */
+/* Set --number-field-width to resize the control. */
+.root {
+  --height: var(--uf-h-md);
+  --gap: 3px;
+  --figure: 18px;
+  --width: var(--number-field-width, 196px);
+  position: relative;
+  width: var(--width);
+  max-width: 100%;
+  min-width: 0;
+  letter-spacing: var(--uf-tracking);
+}
+.sm { --height: var(--uf-h-sm); --figure: max(14px, var(--uf-text-field)); --width: var(--number-field-width, 164px); }
+.lg { --height: var(--uf-h-lg); --figure: 22px; --width: var(--number-field-width, 228px); }
+
+.scrub { display: inline-block; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+
+.control {
+  --edge: var(--uf-line-strong);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--height);
+  padding: 0 calc(var(--gap) - 1px);
+  border: 1px solid var(--edge);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
+}
+.control:focus-within { --edge: var(--uf-accent); }
+.control[data-limit] {
+  --edge: color-mix(in oklab, var(--uf-amber) 60%, var(--uf-line-strong));
+  background: color-mix(in oklab, var(--uf-amber) 5%, var(--uf-surface));
+}
+.control[data-invalid] { --edge: var(--uf-red); }
+.control[data-disabled] { background: var(--uf-muted); opacity: .55; }
+
+.step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--height) - 2 * var(--gap));
+  height: calc(var(--height) - 2 * var(--gap));
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--uf-r-control) - var(--gap));
+  background: transparent;
+  color: var(--uf-ink-2);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--uf-fast) var(--uf-ease), color var(--uf-fast) var(--uf-ease), opacity var(--uf-fast);
+}
+.step svg { transition: scale var(--uf-standard) var(--uf-ease); }
+.step:active:not(:disabled, [aria-disabled="true"]) { background: var(--uf-muted); color: var(--uf-ink); }
+.step:active svg { scale: .9; }
+.step[aria-disabled="true"] { color: var(--uf-ink-3); cursor: not-allowed; opacity: .5; }
+.step:disabled { cursor: not-allowed; }
+.step:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+
+.middle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  cursor: text;
+}
+.control[data-disabled] .middle { cursor: not-allowed; }
+.figure {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--uf-ink);
+  font-size: var(--figure);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: pre;
+}
+.affix { color: var(--uf-ink-2); font-size: max(var(--uf-text-sm), .74em); font-weight: 400; }
+
+/* The input draws only the caret and the selection; the figure under it is painted by the digits or, while typing, the mirror. */
+.number { position: relative; display: inline-flex; font-variant-numeric: tabular-nums; font-kerning: none; }
+.mirror { white-space: pre; }
+.input {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(100% + 6px);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--uf-accent);
+  font: inherit;
+  font-variant-numeric: inherit;
+  font-kerning: inherit;
+  letter-spacing: inherit;
+  outline: none;
+  translate: 0 -50%;
+}
+.input::selection { background: color-mix(in oklab, var(--uf-accent) 24%, transparent); color: transparent; }
+.input:disabled { cursor: not-allowed; }
+
+.note {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 7px);
+  padding-left: 8px;
+  background: transparent;
+  color: color-mix(in oklab, var(--uf-amber) 78%, var(--uf-ink));
+  font-size: var(--uf-text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .control:hover:not(:focus-within, [data-limit], [data-invalid], [data-disabled]) {
+    --edge: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong));
+  }
+  .step:hover:not(:disabled, [aria-disabled="true"]) { background: var(--uf-hover); color: var(--uf-ink); }
+}
+@media (pointer: coarse) {
+  .root { --height: calc(var(--uf-tap) + 8px); --width: var(--number-field-width, 216px); }
+  .input { height: var(--uf-tap); }
+  .scrub { padding-block: 12px; margin-block: -12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step:active svg { scale: none; }
+}

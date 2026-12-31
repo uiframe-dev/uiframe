@@ -1,0 +1,62 @@
+/* UIFrame. MIT licence. */
+.title {
+  --long: calc(var(--uf-considered) * 2.4);
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  color: var(--uf-ink);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.blur, .word, .tracking, .wipe { text-wrap: balance; }
+.plain { user-select: none; -webkit-user-select: none; }
+
+.soft, .letter, .riser { display: inline-block; max-width: 100%; }
+
+/* Every moving part eases in when shown: opacity first, then blur, position last, so it can be read before it lands.
+   Going back to waiting is a short fade with no stagger. */
+.soft, .riser {
+  transition:
+    opacity calc(var(--long) * .55) var(--uf-ease) var(--wait, 0s),
+    filter calc(var(--long) * .8) var(--uf-ease-enter) var(--wait, 0s),
+    translate var(--long) var(--uf-ease-enter) var(--wait, 0s);
+}
+.letter { transition: translate var(--long) var(--uf-ease-enter) var(--wait, 0s); }
+
+[data-phase="waiting"] :is(.soft, .riser, .letter) { transition: opacity var(--uf-fast) var(--uf-ease); }
+[data-phase="waiting"] :is(.soft, .riser) { opacity: 0; }
+[data-phase="waiting"] .soft { filter: blur(5px); }
+[data-phase="waiting"].blur .soft { translate: 0 .22em; }
+[data-phase="waiting"] .letter { translate: calc(var(--pull) * .07em) 0; }
+[data-phase="waiting"] .riser { translate: 0 1.1em; }
+
+/* Edges the rising parts come out from. Equal padding and negative margin keep descenders whole and layout unchanged. */
+.slot, .row {
+  overflow: hidden;
+  margin: -.1em -.14em -.22em;
+  padding: .1em .14em .22em;
+}
+.slot { display: inline-block; max-width: calc(100% + .28em); vertical-align: top; }
+.row, .row .riser { display: block; }
+
+/* One wide mask slides across: solid on its left part, clear on its right, with a soft edge between the two. */
+.title .wipe {
+  display: inline-block;
+  max-width: calc(100% + .28em);
+  margin: -.1em -.14em -.22em;
+  padding: .1em .14em .22em;
+}
+[data-phase="shown"] .wipe, [data-phase="waiting"] .wipe {
+  mask-image: linear-gradient(90deg, var(--uf-ink) 44%, transparent 56%);
+  mask-repeat: no-repeat;
+  mask-size: 230% 100%;
+  mask-position: 0 0;
+  transition: mask-position calc(var(--long) * 1.3) var(--uf-ease);
+}
+[data-phase="waiting"] .wipe { mask-position: 100% 0; transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .title :is(.soft, .riser, .letter, .wipe) { transition: none; opacity: 1; filter: none; translate: none; mask-image: none; }
+}

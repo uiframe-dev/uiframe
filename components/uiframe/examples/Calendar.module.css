@@ -1,0 +1,4 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; width: 100%; }
+.card { display: grid; align-content: space-between; justify-items: center; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.note { width: 100%; margin: 0; padding-top: 12px; border-top: 1px solid var(--uf-line); color: var(--uf-ink-2); font-size: var(--uf-text-xs); line-height: var(--uf-leading); }
+@media (max-width: 400px) { .card { padding: 12px; } }

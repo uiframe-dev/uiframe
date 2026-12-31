@@ -1,0 +1,2 @@
+.stage { display: grid; justify-items: center; gap: 12px; }
+.note { margin: 0; color: var(--uf-ink-2); font-size: var(--uf-text-xs); }

@@ -1,0 +1,106 @@
+/* UIFrame. MIT licence. */
+/* The layer is placed by useAnchored; the panel inside it carries the entrance, so measuring never sees a scaled box.
+   Menus open last, so they sit above drawers as well as pages. */
+.layer { z-index: var(--uf-z-pop); display: flex; width: max-content; max-width: calc(100vw - 16px); }
+.bottom { position: fixed; inset: auto 0 0; width: auto; max-width: none; max-height: 88dvh; }
+.scrim { position: fixed; inset: 0; z-index: var(--uf-z-pop); background: var(--uf-scrim); }
+
+.panel {
+  --inset: 5px;
+  position: relative;
+  flex: 1;
+  min-width: min(188px, 100%);
+  max-width: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--inset);
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-panel);
+  background: var(--uf-raised);
+  box-shadow: var(--uf-shadow-3);
+  color: var(--uf-ink);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+  text-align: start;
+}
+.panel:focus-visible { outline: 0; }
+.panel[data-leaving] { pointer-events: none; }
+
+/* One highlight moves between rows. It follows the pointer on a spring and the keyboard at once. */
+.highlight {
+  position: absolute;
+  inset: 0 var(--inset) auto;
+  border-radius: calc(var(--uf-r-panel) - var(--inset) - 1px);
+  background: var(--uf-hover);
+  pointer-events: none;
+}
+.highlight[data-tone="danger"] { background: color-mix(in oklab, var(--uf-red) var(--uf-tint), transparent); }
+
+.row {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 34px;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: calc(var(--uf-r-panel) - var(--inset) - 1px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.row:focus-visible { outline: 0; }
+.panel[data-keys] .row:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.row:active:not([aria-disabled]) { background: var(--uf-hover); }
+.row[data-open] { background: var(--uf-hover); }
+.row[data-tone="danger"] { color: var(--uf-red); }
+.row[aria-disabled] { color: var(--uf-ink-3); cursor: not-allowed; }
+.row[aria-disabled] :is(.icon, .shortcut, .arrow) { opacity: .6; }
+.row[aria-busy] { cursor: progress; }
+
+.icon { display: inline-grid; flex: none; width: 16px; place-items: center; color: var(--uf-ink-2); }
+.icon svg { display: block; width: 16px; height: 16px; }
+.row[data-tone="danger"] .icon { color: inherit; }
+.tick { display: inline-grid; flex: none; width: 16px; place-items: center; color: var(--uf-accent); opacity: 0; scale: .7; transition: opacity var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease); }
+.tick[data-shown] { opacity: 1; scale: 1; }
+.text { display: grid; min-width: 0; flex: 1; }
+.label { overflow-wrap: anywhere; }
+.description { color: var(--uf-ink-3); font-size: var(--uf-text-xs); overflow-wrap: anywhere; }
+.shortcut { flex: none; margin-inline-start: 16px; color: var(--uf-ink-3); font: inherit; font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }
+.arrow { flex: none; margin-inline: 8px -3px; color: var(--uf-ink-3); }
+.heading { padding: 8px 10px 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+.separator { height: 1px; margin: var(--inset) 10px; background: var(--uf-line); }
+.spinner { width: 14px; height: 14px; border: 1.5px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: turn .7s linear infinite; }
+
+.sheet {
+  --inset: 8px;
+  max-height: 88dvh;
+  padding: 0 var(--inset) calc(var(--inset) + env(safe-area-inset-bottom));
+  border-width: 1px 0 0;
+  border-radius: var(--uf-r-panel) var(--uf-r-panel) 0 0;
+}
+.sheet .row { min-height: 46px; font-size: var(--uf-text-lg); }
+.sheet .shortcut { display: none; }
+.grip { display: grid; height: 24px; place-items: center; cursor: grab; touch-action: none; }
+.grip::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--uf-line-strong); }
+
+@keyframes turn { to { rotate: 360deg; } }
+
+@media (pointer: coarse) {
+  .row { min-height: var(--uf-tap); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tick { transition: none; scale: 1; }
+  .spinner { animation-duration: 2.4s; }
+}

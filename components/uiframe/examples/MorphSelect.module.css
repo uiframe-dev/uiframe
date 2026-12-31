@@ -1,0 +1,7 @@
+.card { display: grid; gap: 20px; width: 100%; max-width: 440px; min-width: 0; margin-inline: auto; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.row > span { flex: none; color: var(--uf-ink-2); font-size: var(--uf-text-sm); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--uf-ink-3); }
+.dot[data-tone="blue"] { background: var(--uf-accent); }
+.dot[data-tone="green"] { background: var(--uf-green); }
+.dot[data-tone="amber"] { background: var(--uf-amber); }

@@ -1,0 +1,4 @@
+.card { box-sizing: border-box; display: grid; gap: 20px; width: 100%; max-width: 520px; margin-inline: auto; padding: 20px; border: 1px solid var(--uf-line); border-radius: var(--uf-r-panel); background: var(--uf-surface); }
+.block { display: grid; gap: 10px; min-width: 0; }
+.title { margin: 0; font-size: var(--uf-text-sm); font-weight: 500; }
+.note { margin: 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); font-variant-numeric: tabular-nums; }

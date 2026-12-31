@@ -1,0 +1,6 @@
+.demo { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; text-align: center; }
+.demo > :first-child { max-width: 320px; margin-bottom: 16px; }
+.title { font-size: clamp(32px, 7.5vw, 50px); line-height: 1.15; letter-spacing: -.035em; }
+.hint { color: var(--uf-ink-2); font-size: var(--uf-text-sm); }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; margin-top: 16px; }
+.reply { font-size: var(--uf-text-md); font-variant-numeric: tabular-nums; }

@@ -1,0 +1,61 @@
+/* UIFrame. MIT licence. */
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+  color: var(--uf-ink-2);
+  font-size: var(--uf-text-sm);
+  line-height: var(--uf-leading);
+  letter-spacing: var(--uf-tracking);
+}
+/* The fade is a mask one and a half lines taller than the box when open, so opening slides it off the end. */
+.box {
+  --soft: calc(var(--uf-leading) * 1.6em);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  mask-image: linear-gradient(to bottom, black calc(100% - var(--soft)), transparent);
+  mask-repeat: no-repeat;
+  mask-size: 100% calc(100% + var(--soft));
+  transition: mask-size var(--uf-considered) var(--uf-ease);
+}
+.box[data-clamped] { mask-size: 100% 100%; }
+.box[data-clamped]:not([data-measured]) { max-height: calc(var(--lines) * var(--uf-leading) * 1em); }
+.ruler { position: absolute; width: 0; height: calc(var(--lines) * var(--uf-leading) * 1em); visibility: hidden; }
+.text { display: flow-root; }
+.text p { margin: 0 0 .75em; }
+.text > :first-child { margin-top: 0; }
+.text > :last-child { margin-bottom: 0; }
+.text a { color: var(--uf-accent); }
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--uf-h-sm);
+  margin: 0 0 0 -8px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--uf-r-small);
+  background: none;
+  color: var(--uf-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--uf-fast) var(--uf-ease), scale var(--uf-standard) var(--uf-ease);
+}
+.toggle:focus-visible { outline: var(--uf-focus); outline-offset: 0; }
+.toggle:active { scale: var(--uf-press); }
+.labels { display: inline-grid; justify-items: start; }
+.labels > span { grid-area: 1 / 1; opacity: 0; transition: opacity var(--uf-standard) var(--uf-ease); }
+.labels > [data-on] { opacity: 1; }
+.icon { flex: none; color: var(--uf-accent); transition: rotate var(--uf-considered) var(--uf-ease); }
+.toggle[aria-expanded="true"] .icon { rotate: 180deg; }
+
+@media (hover: hover) and (pointer: fine) { .toggle:hover { color: var(--uf-ink-2); } }
+@media (pointer: coarse) { .toggle { min-height: var(--uf-tap); } }

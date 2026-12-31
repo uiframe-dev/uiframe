@@ -1,0 +1,6 @@
+/* UIFrame. MIT licence. */
+.row { display: inline-flex; white-space: pre; font-variant-numeric: tabular-nums; font-kerning: none; }
+/* The window reaches a little past the line, so a turning digit fades out instead of being cut at its own edge. */
+.column { position: relative; display: inline-block; clip-path: inset(-.12em -1em); }
+.sizer { visibility: hidden; }
+.glyph { position: absolute; inset: 0; text-align: center; }

@@ -1,0 +1,21 @@
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; max-width: 600px; }
+.note { margin: -8px 4px 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); line-height: var(--uf-leading); }
+.output { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.choice { width: 100%; max-width: 220px; }
+.output pre {
+  max-height: 150px;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  border: 1px solid var(--uf-line);
+  border-radius: var(--uf-r-control);
+  background: var(--uf-surface);
+  color: var(--uf-ink-2);
+  font-family: var(--uf-mono);
+  font-size: var(--uf-text-xs);
+  line-height: 1.6;
+  scrollbar-width: thin;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.output pre:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }

@@ -1,0 +1,10 @@
+.stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.hint { flex-basis: 100%; margin: 8px 0 0; color: var(--uf-ink-2); font-size: var(--uf-text-xs); text-align: center; }
+.stops { margin: 0; padding: 0; list-style: none; }
+.stops li { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--uf-line-soft); }
+.stops li:first-child { border-top: 0; }
+.stops time { width: 40px; flex: none; color: var(--uf-ink-3); font-variant-numeric: tabular-nums; }
+.place { display: grid; min-width: 0; font-weight: 500; }
+.place small { color: var(--uf-ink-2); font-size: var(--uf-text-xs); font-weight: 400; }
+.stops [data-done] .place { color: var(--uf-ink-2); font-weight: 400; }
+.actions { display: grid; gap: 8px; }
