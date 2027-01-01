@@ -22,8 +22,8 @@ export type BottomSheetProps = {
   description?: ReactNode;
   /** Content, or a function that receives `close`. */
   children?: ReactNode | ((close: () => void) => ReactNode);
-  /** Resting heights as fractions of the viewport, for example [0.45, 0.9]. */
-  snapPoints?: readonly number[];
+  /** Resting heights as fractions of the viewport, for example [0.45, 0.9], or "content" for one height that fits what is inside. */
+  snapPoints?: readonly number[] | "content";
   /** Index of the snap point it opens at, counted from the smallest. */
   defaultSnap?: number;
   onSnapChange?: (index: number) => void;
@@ -50,7 +50,8 @@ function Sheet({
   const calm = useReducedMotion();
   const [here, remove] = usePresence();
   const { layer, surface } = useDialogLayer(ref, onClose);
-  const key = snapPoints.join();
+  const fits = snapPoints === "content";
+  const key = snapPoints === "content" ? "1" : snapPoints.join();
   const stops = useMemo(() => key.split(",").map(Number).filter(stop => stop > 0 && stop <= 1).sort((a, b) => a - b), [key]);
   const top = Math.max(0, stops.length - 1);
   const [level, setLevel] = useState(() => clamp(defaultSnap, 0, top));
@@ -238,7 +239,7 @@ function Sheet({
         {...surface} ref={ref} role="dialog" className={cx(css.sheet, className)} onKeyDown={read}
         aria-labelledby={id + "-title"} aria-describedby={description ? id + "-text" : undefined}
         style={{ y, "--reach": stops[top] ?? 1, "--spare": SPARE + "px" } as unknown as CSSProperties}
-        data-full={full || undefined} data-dragging={dragging || undefined} data-scrolled={scrolled || undefined}
+        data-fits={fits || undefined} data-full={full || undefined} data-dragging={dragging || undefined} data-scrolled={scrolled || undefined}
       >
         <header className={css.head} onPointerDown={down} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}>
           {top > 0

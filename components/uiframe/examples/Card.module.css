@@ -1,6 +1,6 @@
 .grid { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
-.art { background: var(--uf-accent-soft); fill: none; stroke: var(--uf-ink-3); stroke-width: 1.5; }
-.art [data-mark] { stroke: var(--uf-accent); fill: color-mix(in oklab, var(--uf-accent) 24%, var(--uf-surface)); }
+/* A photograph, cut to the wide strip a card has room for; the windows stay in it. */
+.art { aspect-ratio: 32 / 15; object-position: 50% 36%; }
 .face { color: var(--uf-ink-2); font-size: 10px; font-weight: 500; }
 .facts { display: grid; gap: 12px; margin: 0; }
 .facts div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }

@@ -1,4 +1,4 @@
 .demo { display: grid; width: 100%; justify-items: center; gap: 16px; text-align: center; }
-.title { font-size: clamp(30px, 7vw, 46px); letter-spacing: -.035em; }
-.copy { max-width: 46ch; color: var(--uf-ink-2); font-size: var(--uf-text-lg); font-weight: 400; line-height: 1.55; letter-spacing: var(--uf-tracking); }
+h2.title { font-size: clamp(30px, 7vw, 46px); letter-spacing: -.035em; }
+p.copy { max-width: 46ch; color: var(--uf-ink-2); font-size: var(--uf-text-lg); font-weight: 400; line-height: 1.55; letter-spacing: var(--uf-tracking); }
 .demo button { margin-top: 8px; }

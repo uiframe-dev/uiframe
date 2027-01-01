@@ -37,6 +37,8 @@ const aliases: Record<string, string> = {
   arrowup: "up", arrowdown: "down", arrowleft: "left", arrowright: "right"
 };
 const modifiers = ["meta", "ctrl", "alt", "shift"];
+/** Modifiers stand in the order the system itself prints them: Control, Option, Shift, Command on a Mac. */
+const printed: Record<KbdPlatform, readonly string[]> = { mac: ["ctrl", "alt", "shift", "meta"], pc: ["meta", "ctrl", "alt", "shift"] };
 
 /** [what the cap shows, what a screen reader says] per platform. */
 const caps: Record<string, { mac: [string, string]; pc: [string, string] }> = {
@@ -63,10 +65,11 @@ const caps: Record<string, { mac: [string, string]; pc: [string, string] }> = {
 
 function parse(keys: string | readonly string[], platform: KbdPlatform): string[] {
   const parts = typeof keys !== "string" ? keys : keys === "+" ? ["+"] : keys.split("+").filter(Boolean);
-  return parts.map(part => {
+  const names = parts.map(part => {
     const name = part.length > 1 ? part.trim().toLowerCase() : part.toLowerCase();
     return name === "mod" ? (platform === "mac" ? "meta" : "ctrl") : aliases[name] ?? name;
   });
+  return [...printed[platform].filter(name => names.includes(name)), ...names.filter(name => !modifiers.includes(name))];
 }
 
 /** The names a physical press answers to. The code covers Option on a Mac, which types a different character. */

@@ -33,6 +33,8 @@ type CopyButtonProps = {
   copiedLabel?: string;
   failedLabel?: string;
   iconOnly?: boolean;
+  /** Drops the word when the nearest size container is 420px wide or less. */
+  fold?: boolean;
   variant?: "secondary" | "ghost";
   size?: "sm" | "md" | "lg";
   disabled?: boolean;

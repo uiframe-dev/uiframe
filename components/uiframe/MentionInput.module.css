@@ -33,6 +33,7 @@
   letter-spacing: var(--uf-tracking);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+  text-wrap-style: auto;
 }
 .paint { position: relative; pointer-events: none; }
 .area {

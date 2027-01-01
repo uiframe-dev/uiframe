@@ -47,6 +47,14 @@ export function useWidth(ref: RefObject<HTMLElement | null>): number {
   return width;
 }
 
+/** Keeps a chart's place in the first HTML, while its width is still unknown, so nothing below it moves later. Below `under` pixels the chart is `narrow` high. */
+export function ChartRoom({ height, narrow, under = 0 }: { height: number | string; narrow?: number; under?: number }) {
+  const step = narrow === undefined || typeof height === "string" ? 0 : height - narrow;
+  // One height that changes at one width, without a query of its own for every chart.
+  const tall = step ? `calc(${narrow}px ${step < 0 ? "-" : "+"} clamp(0px, (100cqi - ${under - .5}px) * 999, ${Math.abs(step)}px))` : height;
+  return <span className={css.room} aria-hidden="true"><i style={{ height: tall }} /></span>;
+}
+
 export type Shapes = Record<string, readonly number[]>;
 type MorphOptions = {
   /** Holds every shape at its `enter` state until true. */

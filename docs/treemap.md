@@ -81,7 +81,7 @@ const regions: Record<string, Record<string, Plan[]>> = {
   "Asia Pacific": {
     Japan: [["Business", 2100, 52, 19], ["Team", 1250, 88, 24]], Australia: [["Team", 1400, 120, 16]], India: [["Solo", 760, 980, 40], ["Team", 690, 150, 36]]
   },
-  "Middle East": { Emirates: [["Business", 1150, 26, 29]], "Saudi Arabia": [["Business", 940, 20, 33]] }
+  Gulf: { Emirates: [["Business", 1150, 26, 29]], Qatar: [["Business", 940, 20, 33]] }
 };
 const tree = (by: 1 | 2): TreemapNode => ({
   id: "all", label: "All regions",

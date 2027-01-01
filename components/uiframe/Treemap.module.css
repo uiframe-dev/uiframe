@@ -1,5 +1,5 @@
 /* UIFrame. MIT licence. */
-.root { position: relative; gap: 12px; }
+figure.root { position: relative; gap: 12px; }
 .bar { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 12px; }
 .trail { min-width: 0; margin-left: -6px; }
 .trail ol { display: flex; min-width: 0; min-height: var(--uf-h-sm); flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; }

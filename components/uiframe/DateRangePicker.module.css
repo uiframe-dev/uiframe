@@ -22,10 +22,20 @@
   padding: 10px 12px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  scroll-padding-inline: 32px;
   scrollbar-width: none;
   border-bottom: 1px solid var(--uf-line);
 }
 .presets::-webkit-scrollbar { display: none; }
+/* Shortcuts that do not fit fade at the edge they go on behind. */
+.layer:not([data-months="2"]) .presets::before, .layer:not([data-months="2"]) .presets::after { content: ""; position: sticky; z-index: 1; flex: none; width: 32px; opacity: 0; pointer-events: none; }
+.layer:not([data-months="2"]) .presets::before { left: -12px; margin-right: -36px; background: linear-gradient(to right, var(--uf-raised), transparent); }
+.layer:not([data-months="2"]) .presets::after { right: -12px; margin-left: -36px; background: linear-gradient(to left, var(--uf-raised), transparent); }
+@supports (animation-timeline: scroll(nearest inline)) {
+  .layer:not([data-months="2"]) .presets::before { animation: goes-on linear both; animation-timeline: scroll(nearest inline); animation-range: 0 32px; }
+  .layer:not([data-months="2"]) .presets::after { animation: goes-on linear reverse both; animation-timeline: scroll(nearest inline); animation-range: calc(100% - 32px) 100%; }
+}
+@keyframes goes-on { from { opacity: 0; } to { opacity: 1; } }
 .preset {
   flex: none;
   min-height: var(--uf-h-sm);

@@ -68,8 +68,8 @@
 .slot { display: inline-flex; flex: none; align-items: center; }
 .slot:first-child { margin-left: var(--inset); }
 .slot:last-child { margin-right: var(--inset); }
-.button.button { --size: 28px; min-height: var(--size); padding-inline: 10px; border-radius: calc(var(--uf-r-control) - 1px - var(--inset)); }
-.button.square { padding: 0; }
+button.button.button { --size: 28px; min-height: var(--size); padding-inline: 10px; border-radius: calc(var(--uf-r-control) - 1px - var(--inset)); }
+button.button.square { padding: 0; }
 
 .swap { position: relative; display: inline-grid; align-items: center; justify-items: end; min-width: 28px; }
 .swap > * { grid-area: 1 / 1; }
@@ -96,7 +96,7 @@
 }
 @media (pointer: coarse) {
   .group { height: var(--uf-tap); }
-  .button.button { --size: 36px; min-width: var(--uf-tap); border-radius: calc(var(--uf-r-control) - 4px); }
+  button.button.button { --size: 36px; min-width: var(--uf-tap); border-radius: calc(var(--uf-r-control) - 4px); }
   .group { --inset: 3px; }
   /* The shell's edge counts as part of the picker's target. */
   .trigger { min-width: var(--uf-tap); }

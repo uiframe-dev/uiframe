@@ -408,6 +408,8 @@ export function RichTextEditor({
 
   // The DOM is the source of truth while someone types. It is rewritten only when the value came from outside.
   const starting = useRef(defaultValue || (defaultMarkdown ? richTextEditorFromMarkdown(defaultMarkdown) : ""));
+  // Markdown comes out escaped, so it can stand in the first HTML. Given HTML has to be cleaned first, and that needs a browser.
+  const [written] = useState(() => value === undefined && !defaultValue && defaultMarkdown ? { __html: fill(starting.current) } : undefined);
   useLayoutEffect(() => {
     const node = root.current;
     if (!node) return;
@@ -953,7 +955,7 @@ export function RichTextEditor({
         aria-placeholder={placeholder} aria-invalid={invalid || undefined} aria-readonly={readOnly || undefined}
         aria-disabled={disabled || undefined} aria-controls={shown ? listId : undefined}
         aria-activedescendant={shown ? `${listId}-${(found[pick] ?? found[0]).command}` : undefined}
-        tabIndex={disabled ? -1 : 0} contentEditable={!locked} suppressContentEditableWarning
+        tabIndex={disabled ? -1 : 0} contentEditable={!locked} suppressContentEditableWarning dangerouslySetInnerHTML={written}
         className={css.text} data-empty={empty || undefined} data-placeholder={placeholder} spellCheck
         onInput={input} onCompositionEnd={() => { emit("type"); translate(); }} onKeyDown={keys} onFocus={inspect}
         onPointerDown={event => {

@@ -1,7 +1,7 @@
 /* UIFrame. MIT licence. */
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { VisuallyHidden, cx, glyph, useMediaQuery, useIsoLayoutEffect } from "./core";
@@ -45,7 +45,8 @@ export function Pagination({
   const count = Math.max(0, Math.floor(pageCount));
   const current = Math.min(Math.max(1, Math.floor(page)), Math.max(1, count));
   const widest = 5 + Math.max(0, Math.floor(siblings)) * 2;
-  const [room, setRoom] = useState(widest);
+  const [found, setRoom] = useState<number | null>(null);
+  const room = found ?? widest;
   const length = digits.format(count).length;
 
   // Fewer numbers in a narrow container instead of a second row; under five slots it reads "Page 4 of 20".
@@ -108,29 +109,38 @@ export function Pagination({
     </button>
   );
 
+  const words = <span className={css.compact}>Page {digits.format(current)} of {digits.format(count)}</span>;
+  const numbers = (room: number) => (
+    <div ref={found === null ? undefined : track} className={css.track}>
+      <span className={css.mark} data-mark="" aria-hidden="true" />
+      <ul className={css.list}>
+        {slotsFor(current, count, room).map(slot => (
+          <li key={slot} data-slot={slot}>
+            {typeof slot === "number" ? (
+              <button type="button" className={css.cell} aria-label={`Page ${slot}`}
+                aria-current={slot === current ? "page" : undefined} aria-disabled={disabled || undefined}
+                onClick={() => go(slot)}>{digits.format(slot)}</button>
+            ) : (
+              <span className={css.gap} aria-hidden="true">…</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+  // Until the width is known every length the row can have is drawn, and the style sheet shows the one that fits.
+  const longest = Math.min(count, widest), lengths = [0, ...Array.from({ length: Math.max(0, Math.ceil((longest - 5) / 2)) }, (_, index) => 5 + index * 2), longest];
+
   return (
-    <nav ref={nav} aria-label={label} className={cx(css.nav, className)} data-disabled={disabled || undefined}>
+    <nav ref={nav} aria-label={label} className={cx(css.nav, className)} data-disabled={disabled || undefined} data-unmeasured={found === null || undefined}>
       {arrow("Previous page", current - 1, ArrowLeft01Icon)}
-      {compact ? (
-        <span className={css.compact}>Page {digits.format(current)} of {digits.format(count)}</span>
-      ) : (
-        <div ref={track} className={css.track}>
-          <span className={css.mark} data-mark="" aria-hidden="true" />
-          <ul className={css.list}>
-            {slotsFor(current, count, room).map(slot => (
-              <li key={slot} data-slot={slot}>
-                {typeof slot === "number" ? (
-                  <button type="button" className={css.cell} aria-label={`Page ${slot}`}
-                    aria-current={slot === current ? "page" : undefined} aria-disabled={disabled || undefined}
-                    onClick={() => go(slot)}>{digits.format(slot)}</button>
-                ) : (
-                  <span className={css.gap} aria-hidden="true">…</span>
-                )}
-              </li>
-            ))}
-          </ul>
+      {found === null ? (
+        <div className={css.lengths} style={{ "--digits": length } as CSSProperties}>
+          {lengths.map((slots, index) => (
+            <div key={slots} className={css.length} inert={slots !== longest} style={{ "--slots": slots, "--more": lengths[index + 1] ?? 999 } as CSSProperties}>{slots ? numbers(slots) : words}</div>
+          ))}
         </div>
-      )}
+      ) : compact ? words : numbers(room)}
       {arrow("Next page", current + 1, ArrowRight01Icon)}
       <VisuallyHidden role="status">{`Page ${current} of ${count}`}</VisuallyHidden>
     </nav>

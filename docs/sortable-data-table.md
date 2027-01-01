@@ -55,6 +55,8 @@ type RecordsProps<T> = {
   defaultSelectedKeys?: string[];
   selectedKeys?: string[];
   onSelectionChange?: (selection: string[]) => void;
+  /** Total matching rows across pages. Selection and Select all still apply to the visible page. */
+  total?: number;
   itemName?: { one: string; other: string };
 };
 

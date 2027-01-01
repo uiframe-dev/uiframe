@@ -53,7 +53,7 @@ export function DropdownMenu({
     <Button
       ref={mergeRefs(trigger, ref)}
       variant={variant} size={size} iconOnly={iconOnly} disabled={disabled}
-      className={cx(css.trigger, className)}
+      className={cx(css.trigger, variant === "primary" && css.filled, className)}
       aria-haspopup="menu" aria-expanded={shown} aria-controls={shown ? id : undefined}
       aria-label={iconOnly ? label : undefined}
       // The open menu says enough. Its name must not appear on top of it.

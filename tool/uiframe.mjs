@@ -134,7 +134,13 @@ async function add({ slugs, project = process.cwd(), overwrite = false, example 
   inside(project, path.join(dir, lockName));
   const lock = lockOf(dir), next = new Map(), needs = new Set(), notes = [];
   const items = await Promise.all([...new Set(slugs)].map(find));
-  const bundles = await Promise.all(items.flatMap(item => [source(item), ...(example && item.example ? [source(item, true)] : [])]));
+  // Bound requests, including examples, and preserve the original order for shared files.
+  const requests = items.flatMap(item => [() => source(item), ...(example && item.example ? [() => source(item, true)] : [])]);
+  const bundles = [];
+  for (let offset = 0; offset < requests.length; offset += 6) {
+    const batch = requests.slice(offset, offset + 6);
+    bundles.push(...await Promise.all(batch.map(download => download())));
+  }
   for (const bundle of bundles) {
     for (const name of bundle.dependencies ?? []) {
       if (!packages.test(name)) throw new Problem(`Nothing was written. The registry asked for a package UIFrame does not use: ${line(name).slice(0, 100)}`);
@@ -176,8 +182,8 @@ async function add({ slugs, project = process.cwd(), overwrite = false, example 
   return [
     `${items.map(item => item.slug).join(", ")}: ${write.length} file${write.length === 1 ? "" : "s"} written to ${relative}/, ${next.size - write.length} already in place.`,
     missing.length ? `Install the packages it needs:\n  ${manager} ${missing.join(" ")}` : "",
-    `Import:\n${items.map(item => `  import { ${item.component} } from "@/${item.import}";`).join("\n")}`,
-    `Import ${relative}/tokens.css once at the root of the app, if it is not there yet.`,
+    `Import from ${relative.startsWith("src/") ? "src/" : "the project root"}:\n${items.map(item => `  import { ${item.component} } from "./${item.import}";`).join("\n")}`,
+    'Import once in the app entry file in the same folder:\n  import "./components/uiframe/tokens.css";',
     ...notes
   ].filter(Boolean).join("\n\n");
 }

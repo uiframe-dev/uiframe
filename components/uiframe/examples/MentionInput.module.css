@@ -3,4 +3,4 @@
 .note strong { font-weight: 500; }
 .note p { margin: 0; color: var(--uf-ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
 .note code { color: var(--uf-ink-3); font-family: var(--uf-mono); font-size: var(--uf-text-xs); overflow-wrap: anywhere; }
-.push { margin-left: auto; }
+button.push { margin-left: auto; }

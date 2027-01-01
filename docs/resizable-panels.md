@@ -83,12 +83,12 @@ export default function ResizablePanelsDemo() {
         <ResizablePanels
           label="Cases" onChange={setSizes}
           panels={[
-            { id: "list", label: "Case list", defaultSize: 38, minSize: 132, maxSize: 340, collapsible: true, content: (
+            { id: "list", label: "Case list", defaultSize: 42, minSize: 136, maxSize: 480, collapsible: true, content: (
               <ul className={css.list}>
                 {cases.map(([title, from], index) => <li key={title}><button type="button" aria-current={open === index || undefined} onClick={() => setOpen(index)}><span>{title}</span><small>{from}</small></button></li>)}
               </ul>
             ) },
-            { id: "case", label: "Case", defaultSize: 62, minSize: 140, content: (
+            { id: "case", label: "Case", defaultSize: 58, minSize: 140, content: (
               <article className={css.case}><h3>{cases[open][0]}</h3><small>{cases[open][1]}</small><p>{cases[open][2]}</p></article>
             ) }
           ]}

@@ -55,7 +55,7 @@
 .text { display: block; overflow: hidden; text-overflow: ellipsis; white-space: pre; animation: arrive var(--uf-standard) var(--uf-ease-enter); transition: opacity var(--uf-standard) var(--uf-ease); }
 .text[data-empty] { color: var(--uf-ink-3); }
 .root[data-phase="saving"] .text { opacity: .55; }
-.root[data-multiline] :is(.text, .sizer) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.root[data-multiline] :is(.text, .sizer) { white-space: pre-wrap; overflow-wrap: anywhere; text-wrap-style: auto; }
 
 .sizer { display: block; min-width: 6em; padding-right: calc(var(--pad-x) + 14px); overflow: hidden; visibility: hidden; white-space: pre; }
 .root[data-multiline] .sizer { padding-right: var(--pad-x); }

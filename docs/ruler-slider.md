@@ -68,7 +68,7 @@ export default function RulerSliderDemo() {
   return (
     <div className={css.card}>
       <RulerSlider label="Your height" unit="cm" min={120} max={220} value={height} onChange={setHeight} onCommit={setSaved} />
-      <p className={css.note}>A standing desk at {Math.round(saved * .61)} cm suits someone {saved} cm tall.</p>
+      <p className={css.note}>A standing desk at {Math.round(saved * .61)}&nbsp;cm suits someone {saved}&nbsp;cm tall.</p>
       <RulerSlider label="Parcel weight" unit="kg" max={30} step={0.1} spacing={12} defaultValue={4.6} />
     </div>
   );

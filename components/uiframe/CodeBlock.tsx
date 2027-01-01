@@ -83,11 +83,12 @@ export function CodeBlock({
               <HugeiconsIcon icon={TextWrapIcon} {...glyph} />
             </Button>
           )}
-          <CopyButton variant="ghost" size="sm" failedLabel="Failed" value={source} onCopied={() => onCopy?.(source)} />
+          <CopyButton variant="ghost" size="sm" fold failedLabel="Failed" value={source} onCopied={() => onCopy?.(source)} />
         </span>
       </figcaption>
       <motion.div
         className={css.view}
+        data-folded={(collapsible && !open) || undefined}
         initial={false}
         animate={{ height: collapsible && !open ? maxLines * lineHeight + inset + peek : "auto" }}
         transition={calm ? { duration: 0 } : springs.settle}

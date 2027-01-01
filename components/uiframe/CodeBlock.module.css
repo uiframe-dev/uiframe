@@ -25,6 +25,8 @@
 .wrap[aria-pressed="true"] { color: var(--uf-accent); }
 
 .view { overflow: hidden; }
+/* The last line of a folded block is half a line: it fades, so it reads as "goes on" and not as a cut. */
+.view[data-folded] { mask-image: linear-gradient(to top, transparent, black 34px); }
 .code {
   margin: 0;
   padding: 14px 0;
@@ -40,7 +42,7 @@
 }
 .code:focus-visible { outline: var(--uf-focus); outline-offset: -2px; border-radius: 4px; }
 /* Lines are as wide as the longest one, so a mark spans the full width even after scrolling sideways. */
-.code code { display: block; width: max-content; min-width: 100%; font: inherit; }
+.code.code code { display: block; width: max-content; min-width: 100%; font: inherit; }
 .line { position: relative; display: block; box-sizing: border-box; min-height: 20px; padding: 0 18px; }
 .code[data-wrap] code { width: 100%; }
 .code[data-wrap] .line { white-space: pre-wrap; overflow-wrap: anywhere; }

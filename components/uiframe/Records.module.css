@@ -125,7 +125,7 @@
   transition: background-color .16s, transform .15s, stroke .15s;
 }
 .control input:focus-visible + svg { outline: 2px solid var(--blue); outline-offset: 2px; }
-.control input:is(:checked,:indeterminate) + svg { background: var(--fill); stroke: var(--uf-on-fill); box-shadow: none; }
+.control input:is(:checked, :indeterminate, [data-mixed]) + svg { background: var(--fill); stroke: var(--uf-on-fill); box-shadow: none; }
 .control input:active + svg { transform: scale(.95); }
 
 .summary {
@@ -173,7 +173,7 @@
 
 /* As tall with a placeholder or a line of text as with the pager in it: its buttons, the padding and the edge. */
 .footer { border-top: 1px solid var(--edge); padding: 4px 8px 4px 12px; min-height: calc(var(--uf-h-sm) + 9px); display: flex; align-items: center; }
-.footer > * { flex: 1; min-width: 0; }
+.footer.footer > * { flex: 1; min-width: 0; }
 .records td.empty { cursor: default; }
 
 @media (hover: hover) and (pointer: fine) {

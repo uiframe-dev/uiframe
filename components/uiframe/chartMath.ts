@@ -336,11 +336,12 @@ function wallTicks(low: number, high: number, count: number): { ticks: number[];
 const formats = new Map<string, Intl.NumberFormat>();
 
 /** Grouped number in the kit's locale, one decimal at most unless told otherwise. Formatters are cached. */
+/** Below zero it writes a true minus, as wide as the plus and the digits. */
 export function formatNumber(value: number, options: Intl.NumberFormatOptions = {}, locale = "en-US"): string {
   const key = locale + JSON.stringify(options);
   let format = formats.get(key);
   if (!format) formats.set(key, format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1, ...options }));
-  return format.format(value);
+  return format.format(value).replace("-", "−");
 }
 
 /** Short form for axes: 1.2K, 3M. */

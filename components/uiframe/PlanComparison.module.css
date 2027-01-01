@@ -1,7 +1,7 @@
 /* UIFrame. MIT licence. */
 .root {
   --gutter: 24px;
-  --cell: 20px;
+  --cell: 24px;
   container-type: inline-size;
   position: relative;
   box-sizing: border-box;
@@ -99,6 +99,7 @@
 
 @container (max-width: 760px) {
   .plans .plan { padding: 16px 14px; }
+  .plans .plan:last-child { padding-right: var(--gutter); }
   .table .value { padding-inline: 14px; }
 }
 /* Narrow: each feature name sits above its values, which stay lined up under the plan columns. */
@@ -109,6 +110,7 @@
   .plans, .row { grid-template-columns: repeat(var(--plans), minmax(0, 1fr)); }
   .plans .corner { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
   .plans .plan { padding: 14px 12px; }
+  .plans .plan:last-child { padding-right: 16px; }
   .plans .corner + .plan { border-left: 0; }
   .price { flex-direction: column; }
   .table .feature { grid-column: 1 / -1; min-height: 0; padding: 12px 12px 0; color: var(--uf-ink-2); font-size: var(--uf-text-xs); }

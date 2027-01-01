@@ -1,12 +1,12 @@
 /* UIFrame. MIT licence. */
 /* The face comes from Button.module.css, so links and buttons can never drift apart. */
-.link { box-sizing: border-box; text-decoration: none; }
-.link:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+a.link { box-sizing: border-box; text-decoration: none; }
+a.link:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
 .arrow { transition: translate var(--uf-standard) var(--uf-ease); }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .link:hover .arrow, .action:hover .arrow { translate: 2px 0; }
 }
 @media (pointer: coarse) {
-  .link { min-height: max(var(--size), var(--uf-tap)); }
+  a.link { min-height: max(var(--size), var(--uf-tap)); }
 }

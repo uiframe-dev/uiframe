@@ -104,7 +104,7 @@ const files = [
 export default function ContextMenuDemo() {
   const [pinned, setPinned] = useState<string[]>(["Guest list.csv"]);
   const [gone, setGone] = useState<string[]>([]);
-  const [note, setNote] = useState("Click or right-click a file. Shift F10 works too.");
+  const [note, setNote] = useState("Press a file, or right-click it. Shift F10 works too.");
   const left = files.filter(file => !gone.includes(file.name));
   const restore = useRef<HTMLButtonElement>(null);
   // A deleted card takes its focus with it. Restore is the next useful place for it.

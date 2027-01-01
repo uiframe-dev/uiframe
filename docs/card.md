@@ -58,20 +58,14 @@ import { Button } from "@/components/uiframe/Button";
 import { Card } from "@/components/uiframe/Card";
 import css from "./Card.module.css";
 
-function Plan() {
-  return (
-    <svg className={css.art} viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Floor plan with four rooms">
-      <path d="M60 28h200v94H60zM150 28v40M150 88v34M150 68H60M196 122V80h64" />
-      <path data-mark="" d="M150 68a20 20 0 0 1 20 20h-20z" />
-    </svg>
-  );
-}
+/** The room the project is about. */
+const room = <img className={css.art} src="https://uiframe.dev/photos/scenes/harbour-room.webp" alt="Meeting room with a long table and a wide window onto the harbour" />;
 
 export default function CardDemo() {
   const [followed, setFollowed] = useState(false);
   return (
     <div className={css.grid}>
-      <Card title="Harbour office fit-out" description="New meeting rooms and a quieter open floor." media={<Plan />}
+      <Card title="Harbour office fit-out" description="New meeting rooms and a quieter open floor." media={room}
         avatar={<span className={css.face}>MC</span>} meta="Maya Chen" status={followed ? "You follow this project" : "Updated 2 hours ago"}
         action={<Button size="sm" variant="secondary" aria-pressed={followed} onClick={() => setFollowed(!followed)}>{followed ? "Following" : "Follow"}</Button>}
         details={

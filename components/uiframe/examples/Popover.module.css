@@ -1,7 +1,5 @@
 .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.list { display: grid; margin: -4px 0; }
-.list label { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; }
-.list input { width: 16px; height: 16px; margin: 0; accent-color: var(--uf-fill); }
+.list { display: grid; gap: 14px; padding-block: 4px; }
 .form { display: grid; gap: 12px; width: 240px; }
 .end { display: flex; justify-content: flex-end; gap: 8px; }
-@media (pointer: coarse) { .list label { min-height: 44px; } }
+@media (pointer: coarse) { .list { gap: 0; padding-block: 0; } }

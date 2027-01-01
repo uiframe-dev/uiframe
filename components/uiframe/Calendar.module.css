@@ -20,11 +20,12 @@
 .header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; margin-bottom: 8px; }
 .titles { display: flex; flex: 1; gap: var(--between); min-width: 0; padding-left: 10px; }
 /* Old and new names share one cell while they cross. */
-.title { display: grid; flex: 1; min-width: 0; font-size: var(--uf-text-md); font-weight: 500; }
+.title { display: grid; flex: 1; min-width: 0; min-height: 1lh; font-size: var(--uf-text-md); font-weight: 500; }
 .title > span { grid-area: 1 / 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .controls { display: flex; flex: none; align-items: center; gap: 2px; }
-.today { padding-inline: 10px; }
-.step[aria-disabled="true"] { color: var(--uf-ink-3); cursor: not-allowed; opacity: .45; }
+button.today { padding-inline: 10px; }
+.later { visibility: hidden; }
+button.step[aria-disabled="true"] { color: var(--uf-ink-3); cursor: not-allowed; opacity: .45; }
 
 /* The clip box reaches 4px past the grid, so the focus ring of an edge day is never cut. */
 .viewport {
@@ -144,7 +145,7 @@
   .header:has(.today) { flex-wrap: wrap; }
   .header:has(.today) .titles { flex-basis: 100%; }
   .header:has(.today) .controls { flex: 1; }
-  .header:has(.today) .today { margin-right: auto; }
+  .header:has(.today) button.today { margin-right: auto; }
 }
 /* Touch targets make the same row wider, so it breaks earlier. */
 @media (pointer: coarse) {
@@ -152,7 +153,7 @@
     .header:has(.today) { flex-wrap: wrap; }
     .header:has(.today) .titles { flex-basis: 100%; }
     .header:has(.today) .controls { flex: 1; }
-    .header:has(.today) .today { margin-right: auto; }
+    .header:has(.today) button.today { margin-right: auto; }
   }
 }
 @media (hover: hover) and (pointer: fine) {
@@ -160,7 +161,7 @@
 }
 @media (pointer: coarse) {
   .root { --row: max(var(--uf-tap), var(--cell)); }
-  .step, .today { min-height: var(--uf-tap); }
+  button.step, button.today { min-height: var(--uf-tap); }
 }
 @media (prefers-reduced-motion: reduce) {
   .viewport, .day, .bar, .number { transition: none; }

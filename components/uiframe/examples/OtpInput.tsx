@@ -36,7 +36,7 @@ export default function OtpInputDemo() {
     <div className={css.stack}>
       <section className={css.card}>
         <h3>Confirm it is you</h3>
-        <p>Enter the code we sent to mara@example.com. For this demo it is {right}.</p>
+        <p>Enter the code we sent to mara@example.com. Here it is&nbsp;{right}.</p>
         <OtpInput label="Verification code" groupSize={3} value={code} busy={state === "checking"}
           onChange={next => { setCode(next); if (state !== "idle") setState("idle"); }} onComplete={verify}
           description={state === "checking" ? "Checking the code" : wait ? "New code sent. It works for 10 minutes" : "The code works for 10 minutes"}

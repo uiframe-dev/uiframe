@@ -76,7 +76,7 @@ export function ActivityHeatmap({
   const row = (index: number) => names.format(new Date((index + weekStartsOn + 3) * DAY));
 
   // The newest weeks matter most, so a grid wider than its container starts at its right end.
-  useIsoLayoutEffect(() => { const node = scroller.current; if (node) node.scrollLeft = node.scrollWidth; }, [first, last]);
+  useIsoLayoutEffect(() => { const node = scroller.current; if (node) { node.dataset.ready = ""; node.scrollLeft = node.scrollWidth; } }, [first, last]);
 
   const selected = selectedDate ? parse(selectedDate) : null;
   const inRange = (day: number | null) => day !== null && day >= first && day <= last;

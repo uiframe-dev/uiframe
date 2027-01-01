@@ -73,7 +73,7 @@
 .note { margin-top: 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); text-wrap: balance; }
 
 .fold { overflow: hidden; }
-.error { display: flex; gap: 6px; margin: 0; padding-top: 8px; color: var(--uf-red); font-size: var(--uf-text-xs); }
+p.error { display: flex; gap: 6px; margin: 0; padding-top: 8px; color: var(--uf-red); font-size: var(--uf-text-xs); }
 .error svg, .reason svg { flex: none; margin-top: calc((1.45em - 14px) / 2); }
 
 .list { margin: 0; padding: 0; list-style: none; }

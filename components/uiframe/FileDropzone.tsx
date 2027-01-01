@@ -51,11 +51,11 @@ export type FileDropzoneRejection = { file: File; reason: string };
 
 /** 1536000 becomes "1.5 MB". */
 export function fileDropzoneSize(bytes: number): string {
-  if (bytes < 1000) return `${bytes} B`;
+  if (bytes < 1000) return `${bytes}\u00a0B`;
   const units = ["KB", "MB", "GB", "TB"];
   let size = bytes / 1000, unit = 0;
   while (size >= 999.5 && unit < units.length - 1) { size /= 1000; unit++; }
-  return `${size.toLocaleString("en", { maximumFractionDigits: size < 10 ? 1 : 0 })} ${units[unit]}`;
+  return `${size.toLocaleString("en", { maximumFractionDigits: size < 10 ? 1 : 0 })}\u00a0${units[unit]}`;
 }
 
 const rules = (accept?: string) => (accept ?? "").split(",").map(rule => rule.trim().toLowerCase()).filter(Boolean);
@@ -91,13 +91,15 @@ function iconFor(file: File) {
 
 const same = (a: File, b: File) => a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
 
-// A File has no id of its own; this gives each one a stable key for as long as it exists.
-const ids = new WeakMap<File, string>();
-let next = 0;
-function idOf(file: File) {
-  let id = ids.get(file);
-  if (!id) ids.set(file, id = "file-" + next++);
-  return id;
+// A File has no id of its own; this gives each one a stable key for as long as it exists. Counted per list, so the server and the browser agree.
+function naming() {
+  const ids = new WeakMap<File, string>();
+  let next = 0;
+  return (file: File) => {
+    let id = ids.get(file);
+    if (!id) ids.set(file, id = "file-" + next++);
+    return id;
+  };
 }
 
 function Thumb({ file }: { file: File }) {
@@ -133,6 +135,7 @@ export function FileDropzone({
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const limit = multiple ? maxFiles : 1;
+  const [idOf] = useState(naming);
 
   function add(incoming: File[]) {
     if (disabled || !incoming.length) return;

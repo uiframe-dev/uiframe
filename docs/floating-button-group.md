@@ -99,7 +99,7 @@ export default function FloatingButtonGroupDemo() {
     { type: "separator" },
     { id: "present", label: presenting ? "Stop" : "Present", reserve: ["Present", "Stop"], icon: icon(presenting ? StopIcon : PlayIcon), pressed: presenting, onSelect: () => setPresenting(!presenting) }
   ];
-  const notes = ["Interview 6 guests", "Draft the welcome mail", "Book the small room"].slice(0, past.length);
+  const notes = ["Interview six guests", "Draft the welcome mail", "Book the small room"].slice(0, past.length);
   return (
     <div className={css.board}>
       <div className={css.notes} style={{ scale: zoom }}>{notes.map(text => <span key={text} className={css.sticky}>{text}</span>)}</div>

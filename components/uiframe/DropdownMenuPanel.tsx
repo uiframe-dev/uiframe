@@ -339,8 +339,12 @@ type Context = {
   keepSubmenu: () => void;
 };
 
+/** A check mark or an icon on one row opens a column for it, and the rows without either start behind that column too. */
+const leads = (item: DropdownMenuItem) => item.type === "checkbox" || item.type === "radio" || ("icon" in item && !!item.icon);
+
 /** Rows in order. A label starts a named group that runs to the next label or separator. */
 function render(items: readonly DropdownMenuItem[], context: Context) {
+  const column = items.some(leads);
   const out: ReactNode[] = [];
   let group: ReactNode[] | null = null;
   items.forEach((item, index) => {
@@ -352,9 +356,9 @@ function render(items: readonly DropdownMenuItem[], context: Context) {
     }
     if (item.type === "separator") { group = null; out.push(<div key={key} role="separator" data-menu-part="" className={css.separator} />); return; }
     if (item.type === "radio") { group = null; out.push(<Radio key={key} item={item} choose={context.choose} />); return; }
-    const row = item.type === "submenu" ? <Submenu key={key} name={key} item={item} context={context} />
+    const row = item.type === "submenu" ? <Submenu key={key} name={key} item={item} context={context} column={column} />
       : item.type === "custom" ? <div key={key} role="none" data-menu-part="">{item.content}</div>
-      : <Row key={key} item={item} choose={context.choose} />;
+      : <Row key={key} item={item} choose={context.choose} column={column} />;
     (group ?? out).push(row);
   });
   return out;
@@ -370,7 +374,7 @@ function Group({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function Row({ item, choose }: { item: DropdownMenuAction | DropdownMenuCheck; choose: Context["choose"] }) {
+function Row({ item, choose, column }: { item: DropdownMenuAction | DropdownMenuCheck; choose: Context["choose"]; column: boolean }) {
   const check = item.type === "checkbox" ? item : null;
   const action = item.type === "checkbox" ? null : item;
   const disabled = item.disabled || action?.busy;
@@ -386,7 +390,7 @@ function Row({ item, choose }: { item: DropdownMenuAction | DropdownMenuCheck; c
     <>
       {check && !item.icon && <Tick shown={check.checked} />}
       {action?.busy ? <span className={css.icon}><span className={css.spinner} /></span>
-        : item.icon && <span className={css.icon} aria-hidden="true">{item.icon}</span>}
+        : (item.icon || (column && !check)) && <span className={css.icon} aria-hidden="true">{item.icon}</span>}
       <span className={css.text}>
         <span className={css.label}>{item.label}</span>
         {action?.description && <span className={css.description}>{action.description}</span>}
@@ -430,7 +434,7 @@ function Tick({ shown }: { shown: boolean }) {
   );
 }
 
-function Submenu({ item, name, context }: { item: DropdownMenuSubmenu; name: string; context: Context }) {
+function Submenu({ item, name, context, column }: { item: DropdownMenuSubmenu; name: string; context: Context; column: boolean }) {
   const row = useRef<HTMLButtonElement>(null);
   const id = useId();
   // Beside the row when there is room, under it on a phone.
@@ -444,7 +448,7 @@ function Submenu({ item, name, context }: { item: DropdownMenuSubmenu; name: str
         data-open={open || undefined}
         onClick={event => { if (!item.disabled) context.openSubmenu(name, event.detail === 0); }}
       >
-        {item.icon && <span className={css.icon} aria-hidden="true">{item.icon}</span>}
+        {column && <span className={css.icon} aria-hidden="true">{item.icon}</span>}
         <span className={css.text}><span className={css.label}>{item.label}</span></span>
         <HugeiconsIcon icon={ArrowRight01Icon} {...glyph} className={css.arrow} />
       </button>

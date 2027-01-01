@@ -8,7 +8,7 @@ import {
 import { animate, AnimatePresence, motion, useMotionValue, usePresence, useTransform } from "motion/react";
 import { AlertCircleIcon, ArrowDown01Icon, Cancel01Icon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { cx, glyph, Portal, springs, useAnchored, useControllable, useDismiss, VisuallyHidden, type Side, useReducedMotion } from "./core";
+import { cx, glyph, Portal, springs, useAnchored, useControllable, useDismiss, VisuallyHidden, type Side, useFirstHtml, useReducedMotion } from "./core";
 import { useFieldControl } from "./Field";
 import css from "./MorphSelect.module.css";
 
@@ -147,7 +147,7 @@ export function MorphSelect({
   const scroller = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const typed = useRef({ term: "", time: 0 });
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion(), first = useFirstHtml();
   // A negative gap lays the surface over the trigger, so the trigger itself appears to grow.
   const place = useAnchored(trigger, layer, open, { gap: -size.height, align });
   useDismiss(open, reason => close(reason === "escape"), [trigger, layer]);
@@ -282,7 +282,7 @@ export function MorphSelect({
         aria-describedby={cx(message && `${field}-note`, bare && outer["aria-describedby"]) || undefined}
         onClick={() => { if (open) close(); else show(); }} onKeyDown={keys}
         onBlur={event => { if (open && !layer.current?.contains(event.relatedTarget as Node)) setOpen(false); }}>
-        <motion.span key={value ?? ""} className={css.swap} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduced ? 0 : .18 }}>
+        <motion.span key={value ?? ""} className={css.swap} initial={first ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduced ? 0 : .18 }}>
           <Face option={chosen} placeholder={placeholder} />
         </motion.span>
         <HugeiconsIcon icon={ArrowDown01Icon} {...glyph} className={css.chevron} />

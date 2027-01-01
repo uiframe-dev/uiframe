@@ -138,7 +138,7 @@ export function Ridgeline({
           <svg className={chart.svg} width={width} height={height + foot} aria-hidden="true">
             {ticks.map(tick => (
               <g key={tick}>
-                <line className={chart.grid} x1={x(tick)} x2={x(tick)} y1={rowHeight * .5} y2={height} />
+                <line className={chart.grid} x1={x(tick)} x2={x(tick)} y1={0} y2={height} />
                 <text className={chart.axis} x={Math.min(x(tick), width - 14)} y={height + 18} textAnchor="middle">{formatValue(tick)}</text>
               </g>
             ))}

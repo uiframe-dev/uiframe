@@ -52,6 +52,7 @@ export type ShortcutRecorderListProps = {
 
 type Press = Pick<KeyboardEvent, "key" | "code" | "metaKey" | "ctrlKey" | "altKey" | "shiftKey">;
 const order = ["mod", "meta", "ctrl", "alt", "shift"];
+const printed = ["ctrl", "alt", "shift", "mod", "meta"];
 const named: Record<string, string> = {
   arrowup: "up", arrowdown: "down", arrowleft: "left", arrowright: "right", " ": "space", escape: "esc", "+": "plus"
 };
@@ -82,13 +83,18 @@ export function shortcutRecorderNormalize(shortcut: string): string {
   const parts = shortcut.toLowerCase().split("+").filter(Boolean);
   return [...order.filter(part => parts.includes(part)), ...parts.filter(part => !order.includes(part))].join("+");
 }
+/** The parts in the order the system prints them: Control, Option, Shift, Command on a Mac. */
+function partsOf(shortcut: string, platform: KbdPlatform): string[] {
+  const parts = shortcutRecorderNormalize(shortcut).split("+");
+  return platform === "mac" ? [...printed.filter(part => parts.includes(part)), ...parts.filter(part => !printed.includes(part))] : parts;
+}
 /** True when a keydown is this shortcut. Use it in the listener that runs the action. */
 export function shortcutRecorderMatches(event: KeyboardEvent, shortcut: string, platform?: KbdPlatform): boolean {
   const system = platform ?? (/mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent) ? "mac" : "pc");
   const key = keyIn(event);
   return !!key && [...heldIn(event, system), key].join("+") === shortcutRecorderNormalize(shortcut);
 }
-/** "Command Shift K", for labels and announcements. */
+/** "Shift Command K", for labels and announcements. */
 export function shortcutRecorderSpoken(shortcut: string, platform: KbdPlatform = "mac"): string {
   const mac = platform === "mac";
   const words: Record<string, string> = {
@@ -96,7 +102,7 @@ export function shortcutRecorderSpoken(shortcut: string, platform: KbdPlatform =
     up: "Up arrow", down: "Down arrow", left: "Left arrow", right: "Right arrow", esc: "Escape", plus: "Plus", ",": "Comma", ".": "Period",
     "/": "Slash", ";": "Semicolon", "-": "Minus", "=": "Equals"
   };
-  return shortcutRecorderNormalize(shortcut).split("+").map(part => words[part] ?? (part.length === 1 ? part.toUpperCase() : part[0].toUpperCase() + part.slice(1))).join(" ");
+  return partsOf(shortcut, platform).map(part => words[part] ?? (part.length === 1 ? part.toUpperCase() : part[0].toUpperCase() + part.slice(1))).join(" ");
 }
 
 const reserved = new Set(["mod+w", "mod+t", "mod+n", "mod+q", "mod+c", "mod+v", "mod+x", "mod+z", "mod+a", "mod+r", "mod+l", "mod+shift+t", "mod+shift+n"]);
@@ -181,7 +187,7 @@ export function ShortcutRecorder({
             {recording && <i className={css.dot} aria-hidden="true" />}
             {drawn
               ? <span className={css.keys} aria-hidden="true"><AnimatePresence initial={false} mode="popLayout">
-                  {shortcutRecorderNormalize(drawn).split("+").map(part => (
+                  {partsOf(drawn, system).map(part => (
                     <motion.span key={part} layout={reduced ? false : "position"} className={css.key}
                       initial={{ opacity: 0, scale: reduced ? 1 : .8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: .08 } }}
                       transition={reduced ? { duration: .1 } : springs.snap}>
@@ -232,12 +238,12 @@ export function ShortcutRecorder({
   );
 }
 
-/** Compact text form: "⌘⇧K" on a Mac, "Ctrl+Shift+K" elsewhere. */
+/** Compact text form: "⇧⌘K" on a Mac, "Ctrl+Shift+K" elsewhere. */
 export function shortcutRecorderShort(shortcut: string, platform: KbdPlatform = "mac"): string {
   const mac: Record<string, string> = { mod: "⌘", meta: "⌘", ctrl: "⌃", alt: "⌥", shift: "⇧", up: "↑", down: "↓", left: "←", right: "→", plus: "+", enter: "↵" };
   const pc: Record<string, string> = { mod: "Ctrl", meta: "Win", up: "↑", down: "↓", left: "←", right: "→", plus: "+" };
   const words = platform === "mac" ? mac : pc;
-  return shortcutRecorderNormalize(shortcut).split("+").map(part => words[part] ?? part[0].toUpperCase() + part.slice(1)).join(platform === "mac" ? "" : "+");
+  return partsOf(shortcut, platform).map(part => words[part] ?? part[0].toUpperCase() + part.slice(1)).join(platform === "mac" ? "" : "+");
 }
 
 // Held modifiers, shared by every list on the page.
@@ -302,7 +308,7 @@ export function ShortcutRecorderList({
               <ul aria-labelledby={`${id}-${group.at}`} className={css.rows}>
                 <AnimatePresence initial={false}>
                   {group.items.map(item => {
-                    const parts = shortcutRecorderNormalize(item.shortcut).split("+");
+                    const parts = partsOf(item.shortcut, system);
                     return (
                       <motion.li key={item.shortcut + item.label} className={css.fold} {...fold} transition={glide}>
                         <div className={css.row} data-dim={held.some(part => !parts.includes(part)) || undefined}>

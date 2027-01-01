@@ -19,7 +19,7 @@ export default function SlopeChartDemo() {
       <div className={css.card}>
         <SlopeChart
           label="Conversion by channel" startLabel="Before" endLabel="After" highlightKey="email" categoryLabel="Channel"
-          formatValue={value => value.toFixed(1) + "%"} formatChange={change => (change > 0 ? "+" : "") + change.toFixed(1) + " pts"}
+          formatValue={value => value.toFixed(1) + "%"} formatChange={change => (change > 0 ? "+" : "") + change.toFixed(1).replace("-", "−") + " pts"}
           data={channels.map(([key, label], i) => ({ key, label, start: steps[step][i][0], end: steps[step][i][1] }))}
         />
       </div>

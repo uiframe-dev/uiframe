@@ -2,13 +2,13 @@
 "use client";
 
 import {
-  useEffect, useMemo, useRef, useState,
+  useMemo, useRef, useState,
   type CSSProperties, type KeyboardEvent, type ReactNode
 } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { AlertCircleIcon, ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon, ArrowUpDownIcon } from "@hugeicons/core-free-icons";
-import { cx, glyph, springs, useControllable, useRoving, VisuallyHidden, useReducedMotion } from "./core";
+import { cx, glyph, springs, useControllable, useIsoLayoutEffect, useRoving, VisuallyHidden, useReducedMotion } from "./core";
 import css from "./TreeTable.module.css";
 
 export type TreeTableRow<T> = {
@@ -93,9 +93,11 @@ export function TreeTable<T>({
   const [width, setWidth] = useState(Infinity);
   const rove = useRoving({ selector: "[data-line]:not([inert])", loop: false, typeahead: true });
 
-  useEffect(() => {
+  // Read before the first paint: a narrow table must not show its wide columns for a moment.
+  useIsoLayoutEffect(() => {
     const node = root.current;
     if (!node) return;
+    setWidth(node.clientWidth);
     const watch = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
     watch.observe(node);
     return () => watch.disconnect();
@@ -243,12 +245,11 @@ export function TreeTable<T>({
     } else rove(event);
   }
 
-  const folded = columns.slice(1).filter(column => column.foldBelow !== undefined && width < column.foldBelow);
-  const shown = columns.filter(column => !folded.includes(column));
-  const template = [
-    ...(selectable ? ["var(--check)"] : []),
-    ...shown.map((column, index) => column.width ?? (index ? "minmax(0, 1fr)" : "minmax(0, 2fr)"))
-  ].join(" ");
+  const foldedAt = (width: number) => columns.slice(1).filter(column => column.foldBelow !== undefined && width < column.foldBelow);
+  // Until the width is known a short table is drawn twice, folded and whole, and the style sheet shows the one that fits.
+  const unknown = width === Infinity && lines.length <= 60 && foldedAt(0).length > 0;
+  const kept = useRef<"folded" | "whole" | null>(null);
+  if (width !== Infinity) kept.current ??= foldedAt(width).length ? "folded" : "whole";
   const current = lines.find(line => line.key === visited) ?? lines[0];
 
   function cycle(column: TreeTableColumn<T>) {
@@ -258,9 +259,14 @@ export function TreeTable<T>({
     setMessage(next ? `Sorted by ${column.header}, ${next.direction === "asc" ? "ascending" : "descending"}` : "Sorting removed");
   }
 
-  return (
-    <div ref={root} className={cx(css.root, flush && css.flush, className)} style={{ "--columns": template } as CSSProperties}>
-      <div className={css.scroll} style={{ maxHeight }}>
+  const table = (width: number, name: "folded" | "whole" | null) => {
+    const folded = foldedAt(width), shown = columns.filter(column => !folded.includes(column));
+    const template = [
+      ...(selectable ? ["var(--check)"] : []),
+      ...shown.map((column, index) => column.width ?? (index ? "minmax(0, 1fr)" : "minmax(0, 2fr)"))
+    ].join(" ");
+    return (
+      <div key={name} className={css.scroll} data-first={unknown ? name : undefined} style={{ maxHeight, "--columns": template } as CSSProperties}>
         <div role="treegrid" aria-label={label} aria-multiselectable={selectable || undefined}>
           <div role="rowgroup" className={css.head}>
             <div role="row" className={css.columns}>
@@ -290,7 +296,7 @@ export function TreeTable<T>({
               })}
             </div>
           </div>
-          <div ref={body} role="rowgroup" className={css.body} onKeyDown={key}>
+          <div ref={unknown ? undefined : body} role="rowgroup" className={css.body} onKeyDown={key}>
             <AnimatePresence initial={false}>
               {lines.map(line => {
                 const { row } = line;
@@ -360,6 +366,12 @@ export function TreeTable<T>({
           </div>
         </div>
       </div>
+    );
+  };
+
+  return (
+    <div ref={root} className={cx(css.root, flush && css.flush, className)}>
+      {unknown ? [table(0, "folded"), table(Infinity, "whole")] : table(width, kept.current)}
       <VisuallyHidden role="status">{message}</VisuallyHidden>
     </div>
   );
@@ -410,6 +422,8 @@ function Check({ mark, label, onChange, tabbable = false }: { mark: Mark; label:
         aria-label={label}
         tabIndex={tabbable ? 0 : -1}
         checked={mark === "on"}
+        // HTML has no word for half checked, so the style sheet reads it here until the script has set it.
+        data-mixed={mark === "mixed" || undefined}
         ref={node => { if (node) node.indeterminate = mark === "mixed"; }}
         onChange={onChange}
       />

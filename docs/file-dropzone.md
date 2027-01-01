@@ -70,23 +70,21 @@ import { useEffect, useState } from "react";
 import { FileDropzone, type FileDropzoneUpload } from "@/components/uiframe/FileDropzone";
 import css from "./FileDropzone.module.css";
 
-export default function FileDropzoneDemo() {
-  const [files, setFiles] = useState<File[]>([]);
-  const [uploads, setUploads] = useState<ReadonlyMap<File, FileDropzoneUpload>>(new Map());
-  const [contract, setContract] = useState<File[]>([]);
+/** Three files as someone would have picked them, so the list has something real to show from the start. */
+const samples = () => [
+  new File([new Uint8Array(248_000)], "train-berlin-hamburg.pdf", { type: "application/pdf" }),
+  new File([new Uint8Array(96_000)], "taxi-to-the-fair.pdf", { type: "application/pdf" }),
+  new File([new Uint8Array(1_420_000)], "hotel-receipt-2-nights-with-breakfast-and-city-tax.pdf", { type: "application/pdf" })
+];
 
-  // Sample files are made in the browser so the list has something real to show.
-  useEffect(() => {
-    const train = new File([new Uint8Array(248_000)], "train-berlin-hamburg.pdf", { type: "application/pdf" });
-    const taxi = new File([new Uint8Array(96_000)], "taxi-to-the-fair.pdf", { type: "application/pdf" });
-    const hotel = new File([new Uint8Array(1_420_000)], "hotel-receipt-2-nights-with-breakfast-and-city-tax.pdf", { type: "application/pdf" });
-    setFiles([train, taxi, hotel]);
-    setUploads(new Map<File, FileDropzoneUpload>([
-      [train, { state: "done" }],
-      [taxi, { state: "failed", reason: "The connection dropped." }],
-      [hotel, { state: "uploading", progress: 24 }]
-    ]));
-  }, []);
+export default function FileDropzoneDemo() {
+  const [files, setFiles] = useState<File[]>(samples);
+  const [uploads, setUploads] = useState<ReadonlyMap<File, FileDropzoneUpload>>(() => new Map<File, FileDropzoneUpload>([
+    [files[0], { state: "done" }],
+    [files[1], { state: "failed", reason: "The connection dropped." }],
+    [files[2], { state: "uploading", progress: 24 }]
+  ]));
+  const [contract, setContract] = useState<File[]>([]);
 
   // Stands in for your upload request: it moves every running file on until it is complete.
   const running = [...uploads.values()].some(upload => upload.state === "uploading");

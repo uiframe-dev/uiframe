@@ -405,10 +405,11 @@ export function Calendar(props: CalendarProps) {
           ))}
         </div>
         <div className={css.controls}>
-          {showToday && today && (
-            <Button variant="ghost" size="sm" className={css.today}
-              disabled={(!!lowest && today < lowest) || (!!highest && today > highest)}
-              onClick={() => { setCursor(today); if (!shows(today)) go(fit(today)); if (!range && !blocked(today)) pick(today); }}>
+          {/* The server does not know the reader's date: the button keeps its place, unseen, until the browser does. */}
+          {showToday && (
+            <Button variant="ghost" size="sm" className={cx(css.today, !today && css.later)}
+              disabled={!today || (!!lowest && today < lowest) || (!!highest && today > highest)}
+              onClick={() => { if (!today) return; setCursor(today); if (!shows(today)) go(fit(today)); if (!range && !blocked(today)) pick(today); }}>
               Today
             </Button>
           )}
@@ -420,6 +421,12 @@ export function Calendar(props: CalendarProps) {
         {moved ? visible.map(month => text.title.format(month)).join(", ") : ""}
       </VisuallyHidden>
       <div className={css.viewport} aria-busy={!leading || undefined}>
+        {/* Only the browser knows the month. The weekdays are the same in every one. */}
+        {!leading && (
+          <div className={css.pane} aria-hidden="true">
+            {Array.from({ length: months }, (_, index) => <div key={index} className={css.grid}><div className={css.week}>{text.weekdays.map(day => <span key={day.long} className={css.weekday}>{day.short}</span>)}</div></div>)}
+          </div>
+        )}
         <AnimatePresence initial={false} custom={direction}>
           {leading && (
             <motion.div key={toKey(leading)} className={css.slide} custom={direction}

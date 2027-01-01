@@ -1,5 +1,5 @@
 /* UIFrame. MIT licence. */
-.root { position: relative; gap: 0; }
+figure.root { position: relative; gap: 0; }
 .layer { transition: opacity var(--uf-considered) var(--uf-ease); }
 .layer[data-off] { opacity: 0; }
 .line { fill: none; stroke: var(--tone); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }

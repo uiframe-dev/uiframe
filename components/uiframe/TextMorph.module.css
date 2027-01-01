@@ -4,7 +4,7 @@
 
 /* The frame is what neighbours see: its width glides while the letters inside are already in their final layout.
    The padding is given back by the margin; it is room for blur and for the soft edge below. */
-.frame {
+span.frame {
   position: relative;
   display: inline-block;
   box-sizing: content-box;
@@ -13,7 +13,7 @@
   text-align: start;
 }
 /* While the width moves, letters past the edge fade out through it instead of covering what comes next. */
-.frame[data-moving] { mask-image: linear-gradient(90deg, var(--uf-ink) calc(100% - .5em), transparent); }
+span.frame[data-moving] { mask-image: linear-gradient(90deg, var(--uf-ink) calc(100% - .5em), transparent); }
 
 .track { position: relative; display: inline-block; width: max-content; }
 .letter, .ghost { display: inline-block; white-space: pre; }

@@ -1,7 +1,7 @@
 /* UIFrame. MIT licence. */
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
@@ -37,6 +37,9 @@ export type TabsProps = {
   tabIdPrefix?: string;
   className?: string;
 };
+
+/** An arrow goes away at the end of the strip, so a press on it must not take focus with it. */
+const keepFocus = (event: MouseEvent) => event.preventDefault();
 
 function Panel({ id, tab, direction, ref, children }: { id: string; tab: string; direction: number; ref?: Ref<HTMLDivElement>; children: ReactNode }) {
   const present = useIsPresent();
@@ -150,8 +153,8 @@ export function Tabs({
           </div>
         </motion.div>
         {/* Pointer shortcuts only: the keyboard already reaches every tab with the arrow keys. */}
-        {more.left && <button type="button" tabIndex={-1} aria-hidden="true" className={cx(css.more, css.left)} onClick={() => nudge(-1)}><HugeiconsIcon icon={ArrowLeft01Icon} {...glyph} /></button>}
-        {more.right && <button type="button" tabIndex={-1} aria-hidden="true" className={cx(css.more, css.right)} onClick={() => nudge(1)}><HugeiconsIcon icon={ArrowRight01Icon} {...glyph} /></button>}
+        {more.left && <button type="button" tabIndex={-1} aria-label="Scroll tabs left" className={cx(css.more, css.left)} onMouseDown={keepFocus} onClick={() => nudge(-1)}><HugeiconsIcon icon={ArrowLeft01Icon} {...glyph} /></button>}
+        {more.right && <button type="button" tabIndex={-1} aria-label="Scroll tabs right" className={cx(css.more, css.right)} onMouseDown={keepFocus} onClick={() => nudge(1)}><HugeiconsIcon icon={ArrowRight01Icon} {...glyph} /></button>}
       </div>
       {views && (
         <div ref={stage} className={css.stage}>

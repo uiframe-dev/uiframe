@@ -3,7 +3,7 @@
 
 import {
   useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState,
-  type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref
+  type KeyboardEvent, type PointerEvent, type ReactNode, type Ref
 } from "react";
 import { motion } from "motion/react";
 import { Delete02Icon, Download04Icon, Redo02Icon, Undo02Icon } from "@hugeicons/core-free-icons";
@@ -226,9 +226,14 @@ export function SignaturePad({
     const size = new ResizeObserver(repaint);
     if (canvas.current) size.observe(canvas.current);
     const theme = new MutationObserver(repaint);
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    // A host can scope the theme to a panel rather than the document.
+    for (let node = canvas.current?.parentElement; node; node = node.parentElement) {
+      theme.observe(node, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    }
+    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+    scheme.addEventListener("change", repaint);
     window.addEventListener("resize", repaint);
-    return () => { size.disconnect(); theme.disconnect(); window.removeEventListener("resize", repaint); };
+    return () => { size.disconnect(); theme.disconnect(); scheme.removeEventListener("change", repaint); window.removeEventListener("resize", repaint); };
   }, [repaint]);
 
   function place(event: { clientX: number; clientY: number }) {
@@ -358,7 +363,7 @@ export function SignaturePad({
           </Choice>
           {!typing && (
             <Choice label="Line width" value={width} options={["fine", "medium", "bold"] as const} disabled={disabled} onChange={setWidth}>
-              {option => <span className={css.nib} style={{ "--nib": nibs[option] * 1.7 + "px" } as CSSProperties} />}
+              {option => <svg className={css.nib} viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r={nibs[option] * .85} /></svg>}
             </Choice>
           )}
         </div>

@@ -119,7 +119,14 @@ export function LineChart({
     move(next);
   }
 
-  const names = thinLabels(data.map((datum, i) => ({ key: datum.key, text: datum.axisLabel, at: x(i) })), inner);
+  const labels = data.map((datum, i) => ({ key: datum.key, text: datum.axisLabel, at: x(i) })).filter(item => item.text);
+  // Keep a regular cadence when clamping the final label would only drop its neighbour.
+  let names = thinLabels(labels, inner, 12);
+  for (let step = 2; names.length < labels.length && step <= labels.length; step++) {
+    const spaced = labels.filter((_, i) => (labels.length - 1 - i) % step === 0);
+    names = thinLabels(spaced, inner, 12);
+    if (names.length === spaced.length) break;
+  }
 
   const read = (item: LineChartSeries, datum: LineChartDatum) => {
     const value = datum.values[item.key];

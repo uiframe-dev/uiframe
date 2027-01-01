@@ -28,7 +28,7 @@ export default function BottomSheetDemo() {
           ))}
         </ol>
       </BottomSheet>
-      <BottomSheet trigger={<Button variant="ghost">Single height</Button>} title="Share route" snapPoints={[.4]}>
+      <BottomSheet trigger={<Button variant="ghost">Share route</Button>} title="Share route" snapPoints="content">
         {close => (
           <div className={css.actions}>
             <Button variant="secondary" onClick={close}>Copy link</Button>

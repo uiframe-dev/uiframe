@@ -1,5 +1,5 @@
 .demo { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; }
 .demo > :first-child { max-width: 440px; }
 .stage { display: grid; align-content: center; gap: 12px; min-height: 150px; text-align: center; }
-.title { max-width: 18ch; margin-inline: auto; font-size: clamp(28px, 6vw, 38px); letter-spacing: -.03em; }
+h3.title { max-width: 18ch; margin-inline: auto; font-size: clamp(28px, 6vw, 38px); letter-spacing: -.03em; }
 .copy { color: var(--uf-ink-2); font-size: var(--uf-text-sm); }

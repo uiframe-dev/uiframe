@@ -98,7 +98,7 @@ button.name:disabled { cursor: default; }
 .fault { display: flex; gap: 6px; margin: 8px 0 0; color: var(--uf-red); font-size: var(--uf-text-xs); }
 .fault span { min-width: 0; overflow-wrap: anywhere; }
 .fault svg { flex: none; margin-top: 2px; }
-.action { margin: 12px 0 2px; }
+button.action { margin: 12px 0 2px; }
 
 .toggle {
   appearance: none;

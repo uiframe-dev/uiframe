@@ -1,5 +1,5 @@
 /* UIFrame. MIT licence. */
-.root:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+button.root:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
 
 /* Both faces stay mounted in one cell, so a second press turns the swap around midway. */
 .faces { display: inline-grid; flex: none; place-items: center; width: 18px; height: 18px; color: var(--uf-accent); }
@@ -23,7 +23,7 @@
 .shift *:not(.face) { transition: none; }
 
 @media (pointer: coarse) {
-  .root { min-height: var(--uf-tap); }
+  button.root { min-height: var(--uf-tap); }
 }
 @media (prefers-reduced-motion: reduce) {
   .face { transition: none; }

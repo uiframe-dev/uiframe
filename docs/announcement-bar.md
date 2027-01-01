@@ -74,8 +74,7 @@ export default function AnnouncementBarDemo() {
   const bar = useRef<HTMLElement>(null), back = useRef(false);
   // The button that brings the bar back leaves with that press, so focus moves into the bar.
   useEffect(() => { if (open && back.current) { back.current = false; bar.current?.querySelector("button")?.focus({ preventScroll: true }); } }, [open]);
-  const [end, setEnd] = useState(NaN);
-  useEffect(() => setEnd(Date.now() + 2 * 864e5 + 5 * 36e5), []);
+  const [end] = useState(() => Date.now() + 2 * 864e5 + 5 * 36e5);
   return (
     <div className={css.demo}>
       <div className={css.page}>

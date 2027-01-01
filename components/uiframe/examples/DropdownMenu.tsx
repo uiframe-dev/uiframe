@@ -12,7 +12,7 @@ const icon = (mark: typeof Copy01Icon) => <HugeiconsIcon icon={mark} size={16} s
 const folders = ["Finance", "Planning", "Archive 2025"];
 
 export default function DropdownMenuDemo() {
-  const [last, setLast] = useState("Edited 12 minutes ago");
+  const [last, setLast] = useState("Edited 12 min ago");
   const [owner, setOwner] = useState(true);
   const [updated, setUpdated] = useState(true);
   const [budget, setBudget] = useState(false);

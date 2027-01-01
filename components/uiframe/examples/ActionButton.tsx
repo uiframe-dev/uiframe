@@ -7,7 +7,7 @@ import css from "./ActionButton.module.css";
 const wait = (ms: number) => new Promise(done => setTimeout(done, ms));
 
 export default function ActionButtonDemo() {
-  const [note, setNote] = useState("Autumn menu, 14 dishes. Last published 2 May.");
+  const [note, setNote] = useState("Autumn menu, 14\u00a0dishes. Last published 2\u00a0May.");
   const [tries, setTries] = useState(0);
   return (
     <div className={css.card}>

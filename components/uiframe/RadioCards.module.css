@@ -13,7 +13,7 @@
 .hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .cards { position: relative; display: grid; gap: 8px; }
-.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column)), 1fr)); gap: 12px; }
+.grid { grid-template-columns: var(--radio-cards-columns, repeat(auto-fit, minmax(min(100%, var(--column)), 1fr))); gap: var(--radio-cards-gap, 12px); }
 
 .card {
   position: relative;
@@ -32,7 +32,7 @@
     box-shadow var(--uf-fast) var(--uf-ease);
 }
 /* The body row takes the spare height, so figures share one baseline even when one description wraps further. */
-.grid .card { grid-template: "body mark" 1fr "meta meta" auto / minmax(0, 1fr) auto; }
+.grid .card { grid-template: var(--radio-card-areas, "body mark" 1fr "meta meta" auto / minmax(0, 1fr) auto); align-items: var(--radio-card-align, normal); padding-block: var(--radio-card-pad, 15px); }
 .list .card { grid-template: "mark body meta" auto / auto minmax(0, 1fr) auto; align-items: center; padding-block: 13px; }
 
 /* A second hairline inside the edge gives the chosen card weight without moving anything. */
@@ -99,11 +99,11 @@
 .detail { color: var(--uf-ink-2); font-size: var(--uf-text-xs); text-wrap: pretty; overflow-wrap: anywhere; }
 .card[data-disabled] .detail { color: inherit; }
 .meta { grid-area: meta; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.grid .meta { margin-top: 10px; font-size: var(--uf-text-lg); letter-spacing: -.01em; }
+.grid .meta { margin-top: var(--radio-card-meta-gap, 10px); font-size: var(--radio-card-meta-size, var(--uf-text-lg)); letter-spacing: var(--radio-card-meta-tracking, -.01em); }
 .list .meta { text-align: end; }
 
-.message { display: flex; gap: 6px; margin: 0; padding-top: 8px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
-.message[data-invalid] { color: var(--uf-red); }
+p.message.message { display: flex; gap: 6px; margin: 0; padding-top: 8px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+p.message[data-invalid] { color: var(--uf-red); }
 .message svg { flex: none; margin-top: calc((1.45em - 14px) / 2); }
 .message span { min-width: 0; overflow-wrap: anywhere; }
 

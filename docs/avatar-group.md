@@ -81,7 +81,7 @@ export default function AvatarGroupDemo() {
   return (
     <div className={css.card}>
       <div className={css.row}>
-        <div className={css.text}><p>Spring price list</p><small>{count} {count === 1 ? "editor" : "editors"}</small></div>
+        <div className={css.text}><p>Spring prices</p><small>{count} {count === 1 ? "editor" : "editors"}</small></div>
         <AvatarGroup members={everyone.slice(0, count)} label="Editors" />
       </div>
       <div className={css.row}>

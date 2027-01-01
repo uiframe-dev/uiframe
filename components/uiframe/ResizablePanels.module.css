@@ -11,6 +11,10 @@
 .group[data-held] .content { pointer-events: none; }
 .content { flex: 1 0 100%; min-width: 0; min-height: 0; transition: opacity var(--uf-standard) var(--uf-ease); }
 /* A folding panel is clipped, not squeezed. */
+/* The limits hold from the first HTML; once measured they are part of the shares. */
+.group[data-unmeasured] .panel { transition: none; }
+.horizontal[data-unmeasured] .panel:not([data-shut]) { min-width: var(--least); max-width: var(--most, none); }
+.vertical[data-unmeasured] .panel:not([data-shut]) { min-height: var(--least); max-height: var(--most, none); }
 .horizontal .panel[data-shut] .content { flex-basis: auto; min-width: var(--least); }
 .vertical .panel[data-shut] .content { min-height: var(--least); }
 .panel[data-shut] .content { opacity: 0; }

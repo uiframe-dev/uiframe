@@ -4,7 +4,7 @@
 // The shared core of the kit. Every component builds on these instead of re-solving the same problem,
 // so class names, controlled values, layers, focus and positioning behave the same everywhere.
 import {
-  useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore,
+  Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore,
   type CSSProperties, type KeyboardEvent, type ReactNode, type Ref, type RefObject
 } from "react";
 import { createPortal } from "react-dom";
@@ -12,6 +12,11 @@ import { createPortal } from "react-dom";
 /** Joins class names, skipping anything falsy: cx(css.root, active && css.active, className). */
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(" ");
+}
+
+/** Lets a long address or file name break after a slash, an @ or a dash and before a dot, so that it never breaks inside a word. */
+export function breakable(text: string): ReactNode {
+  return text.split(/(?<=[/@_-])|(?=\.)/).map((part, at) => <Fragment key={at}>{at > 0 && <wbr />}{part}</Fragment>);
 }
 
 /** Standard icon drawing for the kit: 16px, 1.6 stroke, hidden from assistive tech. Spread onto HugeiconsIcon. */
@@ -67,6 +72,12 @@ export function useMediaQuery(query: string): boolean {
 /** True when the reader asked for less motion. Use this, not the one in motion/react, which breaks hydration. */
 export function useReducedMotion(): boolean {
   return useMediaQuery("(prefers-reduced-motion: reduce)");
+}
+
+const stays = () => () => {};
+/** True in the page's first HTML and while React takes it over, false for anything added later. What a visitor already sees must not play its entrance. */
+export function useFirstHtml(): boolean {
+  return useSyncExternalStore(stays, () => false, () => true);
 }
 
 /** Renders children at the end of <body>, so a floating layer is never clipped by its parent. Client only. */

@@ -99,8 +99,8 @@
 .swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--uf-ink); }
 .swatch[data-ink="blue"] { background: var(--uf-accent); }
 /* The dot is drawn a little larger than the line, so the three widths are easy to tell apart. */
-.nib { width: var(--nib); height: var(--nib); border-radius: 50%; background: var(--uf-ink-2); }
-.option[aria-checked="true"] .nib { background: var(--uf-accent); }
+.nib { display: block; width: 16px; height: 16px; fill: var(--uf-ink-2); }
+.option[aria-checked="true"] .nib { fill: var(--uf-accent); }
 .tools .tool[aria-disabled] { color: color-mix(in oklab, var(--uf-ink) 34%, var(--uf-surface)); cursor: not-allowed; }
 
 @media (hover: hover) and (pointer: fine) {

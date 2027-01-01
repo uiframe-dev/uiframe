@@ -1,12 +1,15 @@
 /* UIFrame. MIT licence. */
 /* The trigger shrinks inside a narrow toolbar and cuts its text, instead of pushing the row wider. */
-.trigger.trigger { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+button.trigger { flex: 0 1 auto; min-width: 0; max-width: 100%; }
 .trigger > span, .trigger > span > span { min-width: 0; max-width: 100%; }
-.trigger[aria-expanded="true"] { background: var(--uf-muted); }
-.trigger:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+button.trigger[aria-expanded="true"] { background: var(--uf-muted); }
+/* A filled trigger keeps its fill while the menu is open, one step stronger, and its icons keep the colour of its text. */
+.filled.filled[aria-expanded="true"] { border-color: color-mix(in oklab, var(--uf-fill) calc(100% - var(--uf-step-amount)), var(--uf-step)); background: color-mix(in oklab, var(--uf-fill) calc(100% - var(--uf-step-amount)), var(--uf-step)); }
+.filled.filled :is(.icon, .chevron) { color: inherit; }
+button.trigger:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
 .icon { display: inline-grid; flex: none; place-items: center; }
 .icon svg { display: block; width: 16px; height: 16px; }
 .text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .chevron { margin-inline: -2px -4px; color: var(--uf-ink-3); transition: rotate var(--uf-standard) var(--uf-ease); }
 .trigger[aria-expanded="true"] .chevron { rotate: 180deg; }
-@media (pointer: coarse) { .trigger { min-width: var(--uf-tap); } }
+@media (pointer: coarse) { button.trigger { min-width: var(--uf-tap); } }

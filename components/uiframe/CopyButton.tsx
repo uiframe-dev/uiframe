@@ -18,6 +18,8 @@ export type CopyButtonProps = {
   copiedLabel?: string;
   failedLabel?: string;
   iconOnly?: boolean;
+  /** Drops the word when the nearest size container is 420px wide or less. */
+  fold?: boolean;
   variant?: "secondary" | "ghost";
   size?: "sm" | "md" | "lg";
   disabled?: boolean;
@@ -28,7 +30,7 @@ export type CopyButtonProps = {
 
 /** Copies a value and confirms it on the spot, without changing width: it keeps room for the longer of the two words, and icon and word stand centred in it. Only a failure may widen it. */
 export function CopyButton({
-  value, label = "Copy", copiedLabel = "Copied", failedLabel = "Not copied", iconOnly = false,
+  value, label = "Copy", copiedLabel = "Copied", failedLabel = "Not copied", iconOnly = false, fold = false,
   variant = "secondary", size = "md", disabled, onCopied, className, ref
 }: CopyButtonProps) {
   const [result, setResult] = useState<"copied" | "failed" | null>(null);
@@ -56,7 +58,7 @@ export function CopyButton({
   const button = (
     <Button
       ref={ref} variant={variant} size={size} iconOnly={iconOnly} disabled={disabled} onClick={copy}
-      className={cx(css.button, className)} aria-label={label}
+      className={cx(css.button, fold && css.fold, className)} aria-label={label}
     >
       {iconOnly ? sign : (
         <span className={css.face}>

@@ -31,8 +31,8 @@
 .handle { touch-action: none; user-select: none; -webkit-user-select: none; }
 .layer:is([data-side="top"], [data-side="bottom"]) .handle { cursor: grab; }
 .grip { position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--uf-line-strong); }
-.title { margin: 0; font-size: var(--uf-text-lg); font-weight: 500; line-height: var(--uf-leading); letter-spacing: -.01em; }
-.text { margin: 4px 0 0; color: var(--uf-ink-2); text-wrap: pretty; }
+h2.title.title { margin: 0; font-size: var(--uf-text-lg); font-weight: 500; line-height: var(--uf-leading); letter-spacing: -.01em; }
+p.text.text { margin: 4px 0 0; color: var(--uf-ink-2); text-wrap: pretty; }
 .body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 20px 24px; }
 .foot {
   display: flex;
@@ -43,9 +43,9 @@
   padding: 16px 24px max(16px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--uf-line);
 }
-.close { position: absolute; top: 14px; right: 16px; }
+button.close { position: absolute; top: 14px; right: 16px; }
 
-@media (pointer: coarse) { .close { top: 9px; right: 8px; } }
+@media (pointer: coarse) { button.close { top: 9px; right: 8px; } }
 @media (max-width: 640px) {
   .head { padding-left: 20px; }
   .body { padding: 16px 20px; }

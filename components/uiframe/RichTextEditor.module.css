@@ -206,7 +206,9 @@
 }
 @media (pointer: coarse) {
   .tool { width: var(--uf-tap); height: var(--uf-tap); }
-  /* Finger-sized tools wrap one by one, so a phone gets two full rows instead of a ragged third. */
+  /* Even columns of finger-sized tools, so a phone gets two full rows instead of a ragged third. */
+  .bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)); }
+  .bar .tool { width: 100%; }
   .bar .group { display: contents; }
   .bar .group + .group::before { display: none; }
   .address, .item { height: var(--uf-tap); }

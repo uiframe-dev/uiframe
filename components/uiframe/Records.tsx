@@ -47,6 +47,8 @@ export type RecordsProps<T> = {
   defaultSelectedKeys?: string[];
   selectedKeys?: string[];
   onSelectionChange?: (selection: string[]) => void;
+  /** Total matching rows across pages. Selection and Select all still apply to the visible page. */
+  total?: number;
   itemName?: { one: string; other: string };
 };
 
@@ -84,7 +86,7 @@ function Mark({ label, checked, partial = false, change }: {
 }) {
   return (
     <label className={css.control} onClick={event => event.stopPropagation()}>
-      <input type="checkbox" aria-label={label} data-mark="" checked={checked}
+      <input type="checkbox" aria-label={label} data-mark="" checked={checked} data-mixed={partial || undefined}
         ref={node => { if (node) node.indeterminate = partial; }}
         onKeyDown={event => {
           if (event.key === "Enter") {
@@ -104,7 +106,7 @@ export function Records<T extends object>({
   columns, rows, rowKey, defaultSort, sort: givenSort, manualSort = false, onSortChange, onRowOpen, activeKey,
   loading = false, busy = false, placeholder, footer, flush = false, selectable = false,
   selectedKeys, defaultSelectedKeys = [], onSelectionChange, caption = "Data table",
-  emptyMessage = "No rows to show", itemName = { one: "row", other: "rows" }
+  emptyMessage = "No rows to show", total = rows.length, itemName = { one: "row", other: "rows" }
 }: RecordsProps<T>) {
   const [localSort, setSort] = useState(defaultSort);
   const sort = givenSort ?? localSort;
@@ -167,7 +169,8 @@ export function Records<T extends object>({
     anchor.current = last;
     if (selectedKeys === undefined) setLocalKeys(keys);
     onSelectionChange?.(keys);
-    announce(keys.length ? `${keys.length} of ${rows.length} selected` : "Selection cleared");
+    const selected = ordered.filter(({ id }) => keys.includes(id)).length;
+    announce(selected ? `${selected} of ${rows.length} selected` : "Selection cleared");
   }
 
   function toggle(index: number, range: boolean) {
@@ -304,7 +307,7 @@ export function Records<T extends object>({
       {selectable && <div className={css.summary}>
         <motion.span key={count} initial={started.current && { opacity: .25, y: reduced ? 0 : 6 }}
           animate={{ opacity: 1, y: 0 }} transition={{ duration: .16 }}>
-          <b>{count || rows.length}</b>{count ? "selected" : rows.length === 1 ? itemName.one : itemName.other}
+          <b>{count || total}</b>{count ? "selected" : total === 1 ? itemName.one : itemName.other}
         </motion.span>
         {count > 0 && <motion.button type="button" data-clear="" onClick={event => clear(event.detail === 0)}
           initial={started.current && { opacity: 0, filter: reduced ? "blur(0px)" : "blur(2px)" }} animate={{ opacity: 1, filter: "blur(0px)" }}

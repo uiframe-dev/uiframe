@@ -50,9 +50,18 @@ export function ExpandableText({
     return () => watch.disconnect();
   }, [lines]);
 
-  const long = size === null || size.full > size.short + 1;
+  // Until it is measured, a few words are taken for short text, so the toggle does not appear and leave again.
+  const few = typeof children === "string" && children.length < lines * 32;
+  const long = size === null ? !few : size.full > size.short + 1;
   const moves = previous.current !== shown && !calm;
   useEffect(() => { previous.current = shown; }, [shown]);
+  // The measured height is written one frame later, so the limit from the stylesheet holds until then.
+  const [held, setHeld] = useState(true);
+  useEffect(() => {
+    if (!size || !held) return;
+    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => setHeld(false)); });
+    return () => cancelAnimationFrame(frame);
+  }, [size, held]);
 
   function toggle() {
     // Closing from far down would leave the reader below the text, so its start comes back into view.
@@ -73,7 +82,7 @@ export function ExpandableText({
   return (
     <div ref={root} className={cx(css.root, className)} style={{ "--lines": lines } as CSSProperties}>
       <motion.div
-        ref={box} id={id} className={css.box} data-clamped={(long && !shown) || undefined} data-measured={size ? "" : undefined} onFocus={reveal}
+        ref={box} id={id} className={css.box} data-clamped={(long && !shown) || undefined} data-held={held || undefined} onFocus={reveal}
         initial={false} animate={{ height: size ? (long && !shown ? size.short : size.full) : "auto" }}
         transition={moves ? { duration: shown ? .32 : .24, ease: [.22, 1, .36, 1] } : { duration: 0 }}
       >

@@ -106,9 +106,9 @@
 .foot { display: grid; gap: 16px; padding-top: 12px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.wide { width: 100%; }
+:is(a, button).wide { width: 100%; }
 
-@container compare (min-width: 521px) { .root[data-unmeasured] .wide { display: none; } }
+@container compare (min-width: 521px) { .root[data-unmeasured] :is(a, button).wide { display: none; } }
 @container compare (max-width: 520px) {
   .head h2 { font-size: 24px; }
   .name { font-size: var(--uf-text-sm); }

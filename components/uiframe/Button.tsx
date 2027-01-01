@@ -1,7 +1,7 @@
 /* UIFrame. MIT licence. */
 "use client";
 
-import { useLayoutEffect, useRef, type ButtonHTMLAttributes, type ReactNode, type Ref } from "react";
+import { useEffect, useLayoutEffect, useRef, type ButtonHTMLAttributes, type ReactNode, type Ref } from "react";
 import css from "./Button.module.css";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -31,14 +31,18 @@ export function Button({
   const label = useRef<HTMLSpanElement>(null);
   const previous = useRef<number | null>(null);
   const shown = useRef<HTMLSpanElement | null>(null);
+  const settled = useRef(false), square = useRef(iconOnly);
   const text = signature(children);
+  useEffect(() => { const wait = setTimeout(() => { settled.current = true; }, 200); return () => clearTimeout(wait); }, []);
+  // A layout that finds its width, or a word that gives way to an icon, is not a change worth showing.
+  const plain = () => !settled.current || square.current !== iconOnly;
 
   // The label that just left stays for a moment as a picture of itself, fading out where it stood.
   // It is a copy, not a second render, so nothing inside it runs twice.
   useLayoutEffect(() => {
     const box = slot.current, old = shown.current;
     shown.current = label.current;
-    if (!box || !old || old === label.current || !box.animate) return;
+    if (!box || !old || old === label.current || !box.animate || plain()) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Behind a spinner the old label was already out of sight.
     if (Number(getComputedStyle(box).opacity) < .5) return;
@@ -59,7 +63,7 @@ export function Button({
     const next = inner.getBoundingClientRect().width;
     const from = previous.current;
     previous.current = next;
-    if (from === null || Math.abs(from - next) < .5) return;
+    if (from === null || Math.abs(from - next) < .5 || plain()) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (calm || !box.animate) return;
     const glide = box.animate(
@@ -68,6 +72,7 @@ export function Button({
     );
     return () => glide.cancel();
   }, [text]);
+  useLayoutEffect(() => { square.current = iconOnly; });
 
   return (
     <button

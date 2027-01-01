@@ -48,8 +48,23 @@ function floors(panels: readonly ResizablePanelsPanel[], sizes: number[], room: 
   return panels.map(panel => least(panel) * scale / room * 100);
 }
 
-/** Lifts panels to their minimum and takes the difference from those with room to spare. */
-function fit(panels: readonly ResizablePanelsPanel[], sizes: number[], room: number) {
+/** Holds panels to their maximum and hands the rest to those that may still grow. With no such panel the space stays filled. */
+function capped(panels: readonly ResizablePanelsPanel[], sizes: number[], room: number) {
+  const most = panels.map((panel, index) => panel.maxSize ? Math.max(panel.maxSize, least(panel)) / room * 100 : sizes[index] === 0 ? 0 : Infinity);
+  let next = sizes;
+  for (let turn = 0; turn < panels.length; turn++) {
+    const over = next.reduce((sum, size, index) => sum + Math.max(0, size - most[index]), 0);
+    if (over <= .01) break;
+    const open = next.map((size, index) => size > 0 && size < most[index] ? size : 0), total = open.reduce((a, b) => a + b, 0);
+    if (!total) break;
+    next = next.map((size, index) => Math.min(size, most[index]) + over * open[index] / total);
+  }
+  return next;
+}
+
+/** Keeps panels within their limits: first the maximum, then the minimum, taken from those with room to spare. */
+function fit(panels: readonly ResizablePanelsPanel[], given: number[], room: number) {
+  const sizes = capped(panels, given, room);
   const low = floors(panels, sizes, room);
   const next = sizes.map((size, index) => size === 0 ? 0 : Math.max(size, low[index]));
   const excess = next.reduce((a, b) => a + b, 0) - 100;
@@ -71,11 +86,13 @@ export function ResizablePanels({ panels, label, orientation = "horizontal", onC
   const live = useRef(sizes);
   const drag = useRef<{ at: number; sizes: number[]; settled: number[]; last: number; time: number; speed: number } | null>(null);
   const [glide, setGlide] = useState(false);
+  const [settled, setSettled] = useState(false);
   const gliding = useRef<ReturnType<typeof setTimeout>>(undefined);
   const before = useRef<Record<string, number>>({});
   const id = useId();
   const across = orientation === "horizontal";
   useEffect(() => () => clearTimeout(gliding.current), []);
+  useEffect(() => { const frame = requestAnimationFrame(() => setSettled(true)); return () => cancelAnimationFrame(frame); }, []);
 
   function apply(next: number[]) { live.current = next; setSizes(next); }
   function commit(next: number[]) { apply(next); onChange?.(next.map(size => Math.round(size * 10) / 10)); }
@@ -190,7 +207,7 @@ export function ResizablePanels({ panels, label, orientation = "horizontal", onC
   }
 
   return (
-    <div ref={group} role="group" aria-label={label} className={cx(css.group, css[orientation], className)} data-held={held !== null || undefined} data-glide={glide || undefined}>
+    <div ref={group} role="group" aria-label={label} className={cx(css.group, css[orientation], className)} data-held={held !== null || undefined} data-glide={glide || undefined} data-unmeasured={!settled || undefined}>
       {panels.map((panel, index) => {
         const size = sizes[index] ?? 0, next = panels[index + 1], after = sizes[index + 1] ?? 0;
         const shut = next && (size === 0 ? panel : after === 0 ? next : null);
@@ -202,7 +219,7 @@ export function ResizablePanels({ panels, label, orientation = "horizontal", onC
           <Fragment key={panel.id}>
             <div
               id={`${id}-${panel.id}`} className={css.panel} inert={size === 0} data-shut={size === 0 || undefined}
-              style={{ flexGrow: size, "--least": least(panel) + "px" } as CSSProperties}
+              style={{ flexGrow: size, "--least": least(panel) + "px", "--most": panel.maxSize ? Math.max(panel.maxSize, least(panel)) + "px" : undefined } as CSSProperties}
             ><div className={css.content} style={held === null || under === undefined ? undefined : { opacity: under }}>{panel.content}</div></div>
             {next && (
               <div

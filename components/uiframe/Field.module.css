@@ -24,7 +24,7 @@
 .slot { flex: 1; min-width: 0; }
 .flow { position: relative; display: flow-root; }
 /* The gap lives inside the clipped slot, so a closed message takes no space at all. */
-.message {
+p.message.message {
   display: flex;
   gap: 6px;
   margin: 0;
@@ -32,12 +32,12 @@
   color: var(--uf-ink-3);
   font-size: var(--uf-text-xs);
 }
-.message[data-invalid] { color: var(--uf-red); }
-.message[data-tone="success"] { color: var(--uf-green); }
+p.message[data-invalid] { color: var(--uf-red); }
+p.message[data-tone="success"] { color: var(--uf-green); }
 .message svg { flex: none; margin-top: calc((1.45em - 14px) / 2); }
 .message span { min-width: 0; overflow-wrap: anywhere; }
 .roll { position: relative; display: inline-block; max-width: 100%; vertical-align: bottom; }
-.word { display: block; }
+.word { display: block; white-space: nowrap; }
 .leaving { position: absolute; top: 0; left: 0; width: max-content; pointer-events: none; }
 
 .count {
@@ -113,8 +113,19 @@
   background: var(--uf-muted);
 }
 .segments::-webkit-scrollbar { display: none; }
+/* Choices that do not fit scroll sideways. They fade at the edge they go on behind, and only there. */
+.segments { scroll-padding-inline: 32px; }
+.segments::before, .segments::after { content: ""; position: sticky; z-index: 1; flex: none; width: 32px; opacity: 0; pointer-events: none; }
+.segments::before { left: 0; margin-right: -34px; background: linear-gradient(to right, var(--uf-muted), transparent); }
+.segments::after { right: 0; margin-left: -34px; background: linear-gradient(to left, var(--uf-muted), transparent); }
+@supports (animation-timeline: scroll(nearest inline)) {
+  .segments::before { animation: goes-on linear both; animation-timeline: scroll(nearest inline); animation-range: 0 32px; }
+  .segments::after { animation: goes-on linear reverse both; animation-timeline: scroll(nearest inline); animation-range: calc(100% - 32px) 100%; }
+}
+@keyframes goes-on { from { opacity: 0; } to { opacity: 1; } }
 .segments[aria-invalid="true"] { border-color: var(--uf-red); }
 .snug { width: max-content; max-width: 100%; }
+.snug .segment { padding-inline: 12px; }
 .segment {
   display: inline-flex;
   align-items: center;
@@ -124,7 +135,7 @@
   flex: 1 1 0;
   min-width: max-content;
   min-height: 30px;
-  padding: 0 12px;
+  padding: 0 10px;
   border: 0;
   border-radius: 10px;
   background: none;
@@ -150,7 +161,7 @@
   inset: 0;
   box-sizing: border-box;
   border: 1px solid var(--uf-line);
-  background: var(--uf-surface);
+  background: light-dark(var(--uf-surface), color-mix(in oklab, var(--uf-ink) 12%, var(--uf-muted)));
 }
 /* A locked choice stays marked, but no longer looks like something to press. */
 .segments[aria-disabled="true"] .highlight { border-color: transparent; background: color-mix(in oklab, var(--uf-ink) 9%, var(--uf-surface)); }

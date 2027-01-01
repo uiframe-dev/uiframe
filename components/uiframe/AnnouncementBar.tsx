@@ -71,9 +71,10 @@ function Timer({ to, label, onEnd }: { to: Date | number | string; label?: strin
   return (
     <span className={css.timer} role="timer" data-pending={now === null || undefined}>
       {label && <span>{label} </span>}
-      <VisuallyHidden>{total ? words : "Ended"}</VisuallyHidden>
+      <VisuallyHidden>{now === null ? "" : total ? words : "Ended"}</VisuallyHidden>
       <span className={css.time} aria-hidden="true">
-        {days > 0 && <CountdownDigits value={`${days}d `} direction="down" />}
+        {/* Before the clock is read the days keep their room, so the line does not move when they come. */}
+        {(days > 0 || now === null) && <CountdownDigits value={`${days}d `} direction="down" />}
         <CountdownDigits value={two(hours)} direction="down" tens={3} />:
         <CountdownDigits value={two(minutes)} direction="down" tens={6} />:
         <CountdownDigits value={two(total % 60)} direction="down" tens={6} />
@@ -106,7 +107,7 @@ function Face({ message, way, calm, position, onHeight, onCountdownEnd }: {
   const { action, countdown } = message;
   const copy = action && <>{action.label}<HugeiconsIcon icon={ArrowRight02Icon} {...glyph} size={14} /></>;
   return (
-    <motion.div ref={node} className={css.face} custom={calm ? 0 : way} variants={faces} initial="enter" animate="rest" exit="leave"
+    <motion.div ref={node} className={css.face} data-leaving={!present || undefined} custom={calm ? 0 : way} variants={faces} initial="enter" animate="rest" exit="leave"
       transition={{ y: springs.settle, opacity: { duration: calm ? 0 : .18 } }}
       role={position ? "group" : undefined} aria-roledescription={position ? "slide" : undefined} aria-label={position} inert={!present || undefined}>
       <span className={css.message}>{message.message}</span>

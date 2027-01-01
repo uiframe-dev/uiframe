@@ -2,15 +2,15 @@
 .root {
   isolation: isolate;
   --box: 36px;
-  --lap: 7px;
+  --lap: 5px;
   position: relative;
   display: inline-flex;
   height: var(--box);
   align-items: center;
   padding-left: var(--lap);
 }
-.sm { --box: 28px; --lap: 6px; }
-.lg { --box: 48px; --lap: 10px; }
+.sm { --box: 28px; --lap: 4px; }
+.lg { --box: 48px; --lap: 8px; }
 
 /* A slot is the visible part of one avatar. Opening or closing it slides everyone after it. Earlier people lie on
    top (z-index in AvatarGroup.tsx), so a neighbour never covers a status mark. */
@@ -84,7 +84,7 @@
   outline: none;
 }
 .panel:focus-visible { border-color: var(--uf-line-strong); }
-.title { display: flex; justify-content: space-between; margin: 0; padding: 6px 8px 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
+p.title.title { display: flex; justify-content: space-between; margin: 0; padding: 6px 8px 4px; color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
 .total { font-variant-numeric: tabular-nums; }
 .list { max-height: 264px; margin: 0; padding: 0; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
 .person { display: flex; min-height: 40px; align-items: center; gap: 10px; padding: 0 8px; }

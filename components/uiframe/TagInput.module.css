@@ -1,7 +1,7 @@
 /* UIFrame. MIT licence. */
 .field { min-width: 0; }
 .root { position: relative; display: block; min-width: 0; }
-.shell {
+span.shell {
   display: block;
   box-sizing: content-box;
   overflow: hidden;
@@ -14,10 +14,10 @@
   letter-spacing: var(--uf-tracking);
   transition: border-color var(--uf-fast) var(--uf-ease), background-color var(--uf-fast) var(--uf-ease);
 }
-.shell:has(.input:focus) { border-color: var(--uf-accent); }
-.shell[data-invalid], .shell[data-invalid]:has(.input:focus) { border-color: var(--uf-red); }
-.shell[data-invalid]:has(.input:focus) { box-shadow: inset 0 0 0 1px var(--uf-red); }
-.shell[data-disabled] { background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
+span.shell:has(.input:focus) { border-color: var(--uf-accent); }
+span.shell[data-invalid], span.shell[data-invalid]:has(.input:focus) { border-color: var(--uf-red); }
+span.shell[data-invalid]:has(.input:focus) { box-shadow: inset 0 0 0 1px var(--uf-red); }
+span.shell[data-disabled] { background: var(--uf-muted); color: var(--uf-ink-3); cursor: not-allowed; }
 /* One row fills the 38px control exactly, so tags hold their line when a second row opens. */
 .rows { position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px; min-height: calc(var(--uf-h-md) - 2px); padding: 5px; cursor: text; }
 
@@ -83,7 +83,7 @@
 .tag ~ .input:disabled { flex-basis: 0; min-width: 0; width: 0; padding: 0; }
 
 @media (hover: hover) and (pointer: fine) {
-  .shell:hover:not(:has(.input:focus), [data-disabled], [data-invalid]) {
+  span.shell:hover:not(:has(.input:focus), [data-disabled], [data-invalid]) {
     border-color: color-mix(in oklab, var(--uf-ink-3) 60%, var(--uf-line-strong));
   }
   .remove:hover:not(:disabled) { background: var(--uf-hover); color: var(--uf-ink); }
@@ -96,4 +96,4 @@
   .remove { width: var(--uf-tap); height: var(--uf-tap); margin-block: -1px; }
   .input { height: var(--uf-tap); }
 }
-@media (prefers-reduced-motion: reduce) { .shell, .tag, .remove { transition: none; } }
+@media (prefers-reduced-motion: reduce) { span.shell, .tag, .remove { transition: none; } }

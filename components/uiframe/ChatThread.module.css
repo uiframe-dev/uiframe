@@ -24,6 +24,9 @@
 
 .view { position: relative; display: flex; min-height: 0; flex: 1; }
 .scroll { position: relative; flex: 1; min-width: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+/* Before the script runs the thread is laid from its end, so it opens at the newest message and not at the oldest. */
+.scroll:not([data-ready]) { display: flex; flex-direction: column-reverse; }
+.scroll:not([data-ready]) .content { flex: none; margin-bottom: auto; }
 .scroll:focus-visible { outline: var(--uf-focus); outline-offset: -3px; border-radius: var(--uf-r-panel); }
 .content { padding: 12px 16px 16px; }
 .empty { margin: 0; padding: 48px 0; color: var(--uf-ink-3); text-align: center; }
@@ -51,7 +54,7 @@
 .row[data-mine] .bubble[data-status="failed"] { background: color-mix(in oklab, var(--uf-red) var(--uf-tint), var(--uf-surface)); color: var(--uf-ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--uf-red) 32%, var(--uf-surface)); }
 
 .face { display: grid; width: 28px; height: 28px; overflow: hidden; place-items: center; border: 1px solid var(--uf-line); border-radius: 50%; background: var(--uf-muted); color: var(--uf-ink-2); font-size: 10px; font-weight: 500; letter-spacing: 0; }
-.face[data-size="sm"] { width: 18px; height: 18px; font-size: 8px; }
+.face[data-size="sm"] { width: 18px; height: 18px; font-size: 10px; }
 .face img { width: 100%; height: 100%; object-fit: cover; }
 
 .file { display: flex; min-width: 0; max-width: 100%; align-items: center; gap: 10px; padding: 9px 14px 9px 12px; border: 1px solid var(--uf-line); border-radius: 16px; background: var(--uf-surface); color: var(--uf-ink-2); text-decoration: none; transition: background-color var(--uf-fast) var(--uf-ease); }

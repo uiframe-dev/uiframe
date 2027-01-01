@@ -1,5 +1,5 @@
 /* UIFrame. MIT licence. */
-.root { position: relative; gap: 12px; }
+figure.root { position: relative; gap: 12px; }
 .ridge { transition: opacity var(--uf-standard) var(--uf-ease); }
 .ridge[data-dim] { opacity: .4; }
 /* Its lifted copy stands in for it. The base fades as the copy rises, and is back at once when the copy goes. */

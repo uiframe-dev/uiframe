@@ -69,6 +69,10 @@
   --uf-scroll-thumb: color-mix(in oklab, var(--uf-ink) 22%, transparent);
   scrollbar-color: var(--uf-scroll-thumb) transparent;
 
+  /* Line ends: no single word is left alone on the last line. text-wrap-style inherits too. Text that is being
+     typed or written live sets it back to auto, because its lines must not change while they grow. */
+  text-wrap-style: pretty;
+
   /* Layers */
   /* Modal layers sit above app chrome; floating layers (menus, popovers, tooltips) sit above modals. */
   --uf-z-scrim: 1000;

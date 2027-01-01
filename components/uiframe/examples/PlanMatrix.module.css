@@ -1,5 +1,5 @@
 /* The height of this site's own sticky header. Part of it scrolls away on a phone. */
 .frame { --site-header: 65px; width: 100%; max-width: 760px; }
-.pick { width: 104px; }
-.note { margin: 12px 0 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); text-align: center; }
+button.pick { width: 104px; }
+.note { margin: 12px 0 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); text-align: center; text-wrap: balance; }
 @media (max-width: 760px) { .frame { --site-header: 45px; } }

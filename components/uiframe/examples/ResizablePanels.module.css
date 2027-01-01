@@ -9,5 +9,6 @@
 .case { padding: 16px 20px; overflow-wrap: anywhere; }
 .case h3 { margin: 0; font-size: var(--uf-text-md); font-weight: 500; }
 .case p { margin: 12px 0 0; color: var(--uf-ink-2); }
-.hint { margin: 12px 0 0; color: var(--uf-ink-2); font-size: var(--uf-text-xs); text-align: center; }
+@media (max-width: 640px) { .list { padding: 6px; } .list button { padding-inline: 8px; } .case { padding: 14px 16px; } }
+.hint { margin: 12px 0 0; color: var(--uf-ink-2); font-size: var(--uf-text-xs); text-align: center; text-wrap: balance; }
 @media (hover: hover) and (pointer: fine) { .list button:hover:not([aria-current]) { background: var(--uf-hover); } }

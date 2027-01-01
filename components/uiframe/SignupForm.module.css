@@ -29,7 +29,8 @@
 .legal { margin: 16px 0 0; color: var(--uf-ink-3); font-size: var(--uf-text-xs); text-wrap: pretty; }
 .legal a { color: var(--uf-ink-2); text-underline-offset: 3px; }
 .legal a:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); border-radius: 4px; }
-.switch { display: flex; align-items: center; justify-content: center; gap: 2px; margin: 12px 0 -12px; color: var(--uf-ink-2); }
+.switch { display: flex; align-items: center; justify-content: center; gap: 0; margin: 12px 0 -12px; padding-inline-start: 12px; color: var(--uf-ink-2); }
+.switch > button { padding-inline-start: 6px; }
 
 @container (max-width: 380px) { .providers { grid-auto-flow: row; } }
 @media (pointer: coarse) { .body .wide, .providers > button { min-height: var(--uf-tap); } }

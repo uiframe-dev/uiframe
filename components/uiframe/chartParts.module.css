@@ -5,6 +5,8 @@
 .plot:focus { outline: none; }
 .plot:focus-visible { outline: var(--uf-focus); outline-offset: 6px; }
 .svg { display: block; overflow: visible; }
+.room, .room i { display: block; }
+.room { container-type: inline-size; }
 
 /* Lines and axis text */
 .grid { stroke: var(--uf-line); stroke-width: 1; shape-rendering: crispEdges; }
@@ -30,5 +32,5 @@
 @media (hover: hover) and (pointer: fine) { .toggle:hover { background: var(--uf-hover); color: var(--uf-ink); } }
 @media (pointer: coarse) { .toggle { min-width: var(--uf-tap); min-height: var(--uf-tap); } }
 
-.message { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--uf-ink-3); font-size: var(--uf-text-sm); text-align: center; pointer-events: none; }
+p.message { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--uf-ink-3); font-size: var(--uf-text-sm); text-align: center; pointer-events: none; }
 .hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

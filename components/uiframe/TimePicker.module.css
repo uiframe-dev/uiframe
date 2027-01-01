@@ -35,10 +35,10 @@
 .option[data-active] { background: color-mix(in oklab, var(--uf-ink) 6%, transparent); }
 .option[aria-selected="true"] { background: var(--uf-accent-soft); color: var(--uf-accent); font-weight: 500; }
 /* The moving highlight stays visible on the chosen row too. */
-.option[aria-selected="true"][data-active] { background: color-mix(in oklab, var(--uf-accent) 16%, var(--uf-raised)); }
+.option[aria-selected="true"][data-active] { background: color-mix(in oklab, var(--uf-accent) 16%, var(--uf-raised)); color: color-mix(in oklab, var(--uf-accent) 85%, var(--uf-ink)); }
 .option[aria-disabled="true"] { color: var(--uf-ink-3); cursor: not-allowed; text-decoration: line-through; opacity: .7; }
 /* Focus stays on the trigger; the list never shows a ring of its own. */
 .layer:focus-visible { outline: none; }
-.empty { margin: 0; padding: 10px 12px; color: var(--uf-ink-3); }
+p.empty { margin: 0; padding: 10px 12px; color: var(--uf-ink-3); }
 
 @media (pointer: coarse) { .option { min-height: var(--uf-tap); } }

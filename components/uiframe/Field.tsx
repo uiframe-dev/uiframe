@@ -176,6 +176,13 @@ function Count({ id, length, max }: { id: string; length: number; max: number })
   );
 }
 
+/** How much the control starts with, as far as its props say. Once it is on the page its own value is read. */
+function written(control: ReactNode): number {
+  if (!isValidElement<{ value?: unknown; defaultValue?: unknown }>(control)) return 0;
+  const text = control.props.value ?? control.props.defaultValue;
+  return typeof text === "string" || typeof text === "number" ? String(text).length : 0;
+}
+
 /** Wrapper props (`className`, `style`, `data-*`…) go to the root element. */
 export type FieldProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
   label: ReactNode;
@@ -206,7 +213,7 @@ export function Field({
   const controlId = htmlFor ?? generated;
   const root = useRef<HTMLDivElement>(null);
   const refs = useMemo(() => mergeRefs(root, ref), [ref]);
-  const [typed, setTyped] = useState(0);
+  const [typed, setTyped] = useState(() => written(children));
   const counting = maxLength !== undefined && count === undefined;
 
   // Read from the control itself, so it is right for controlled values, native defaults and values set from outside.
@@ -356,7 +363,11 @@ export function Segmented({
           data-autofocus={autofocus !== undefined && autofocus !== false && index === stop ? "" : undefined}
           onPointerEnter={() => intend(choice)} onFocus={() => intend(choice)}
           onPointerLeave={() => onOptionIntentEnd?.()} onBlur={() => onOptionIntentEnd?.()}
-          onClick={() => { if (!disabled && index !== selected) onChange(choice.value); }}>
+          onClick={event => {
+            if (disabled) return;
+            event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+            if (index !== selected) onChange(choice.value);
+          }}>
           {index === selected && (
             <motion.span className={css.highlight} layoutId={highlight} layoutDependency={value}
               style={{ borderRadius: 10 }}

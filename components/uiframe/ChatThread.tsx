@@ -79,7 +79,7 @@ const names = (list: string[]) => list.length < 3 ? list.join(" and ") : `${list
 function Face({ person, size = "md" }: { person: ChatThreadPerson; size?: "sm" | "md" }) {
   return (
     <span className={css.face} data-size={size} aria-hidden="true">
-      {person.avatar ? <img src={person.avatar} alt="" /> : initials(person.name)}
+      {person.avatar ? <img src={person.avatar} alt="" /> : size === "sm" ? [...initials(person.name)][0] : initials(person.name)}
     </span>
   );
 }
@@ -142,7 +142,7 @@ export function ChatThread({
   useLayoutEffect(() => {
     const before = count.current, added = messages.length - (before ?? 0);
     count.current = messages.length;
-    if (before === null) toEnd(false);
+    if (before === null) { scroller.current!.dataset.ready = ""; toEnd(false); }
     else if (added > 0) {
       const own = messages[messages.length - 1].author === viewer;
       if (own || pinned.current) toEnd(true);

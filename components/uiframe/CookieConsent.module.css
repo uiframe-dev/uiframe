@@ -67,7 +67,7 @@
 .always { flex: none; color: var(--uf-ink-2); font-size: var(--uf-text-xs); font-weight: 400; }
 .hint { color: var(--uf-ink-3); font-size: var(--uf-text-xs); }
 .foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px 0; border-top: 1px solid var(--uf-line-soft); }
-.foot > * { flex: 1 1 auto; }
+.foot > button { flex: 1 1 auto; }
 .save { min-width: 40%; }
 
 .chip {
@@ -93,7 +93,7 @@
 @media (pointer: coarse) {
   .close { width: var(--uf-tap); height: var(--uf-tap); margin: -10px -6px -10px 0; }
   .actions, .foot { row-gap: 12px; }
-  .actions > *, .foot > * { min-height: var(--uf-tap); }
+  .actions > button, .foot > button { min-height: var(--uf-tap); }
   .row { padding-block: 4px; }
   .fixed { padding-block: 10px; }
 }

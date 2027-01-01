@@ -36,7 +36,7 @@ export default function FieldDemo() {
         error={tried || values.name.trim() ? errors.name : undefined} success={values.name.trim().length > 2 && "This name is free"}>
         <TextInput autoComplete="off" value={values.name} onChange={set("name")} />
       </Field>
-      <Field label="Team size" htmlFor="field-plan" required marked reserved error={tried ? errors.plan : undefined}>
+      <Field label="Team size" htmlFor="field-plan" required marked hint="Count everyone who will sign in." error={tried ? errors.plan : undefined}>
         <Select placeholder="Choose a size" value={values.plan} onChange={set("plan")} options={["Just me", "2 to 10", "11 to 50", "More than 50"]} />
       </Field>
       <Field label="Who can join?" hint={values.access === "invite" ? "Only people you invite." : "Anyone with your email domain."}>

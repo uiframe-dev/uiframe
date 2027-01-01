@@ -57,3 +57,14 @@
 @media (pointer: coarse) {
   .nav { --cell: var(--uf-tap); --between: 0px; }
 }
+
+/* Until the script knows the width every length is in the page, and only the one that fits has any room. The sums are the ones the script makes. */
+.nav[data-unmeasured] { container-type: inline-size; }
+.lengths { display: grid; align-items: center; }
+.length {
+  --wide: calc(max(var(--cell), 12px + var(--digits) * 8px) + var(--between));
+  --free: calc(100cqi - 2 * var(--cell) - var(--between));
+  grid-area: 1 / 1;
+  max-width: min(clamp(0px, (var(--free) - var(--slots) * var(--wide) + .5px) * 9999, 100cqi), clamp(0px, (var(--more) * var(--wide) - var(--free) - .5px) * 9999, 100cqi));
+  overflow: hidden;
+}

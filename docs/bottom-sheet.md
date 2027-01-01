@@ -35,8 +35,8 @@ type BottomSheetProps = {
   description?: ReactNode;
   /** Content, or a function that receives `close`. */
   children?: ReactNode | ((close: () => void) => ReactNode);
-  /** Resting heights as fractions of the viewport, for example [0.45, 0.9]. */
-  snapPoints?: readonly number[];
+  /** Resting heights as fractions of the viewport, for example [0.45, 0.9], or "content" for one height that fits what is inside. */
+  snapPoints?: readonly number[] | "content";
   /** Index of the snap point it opens at, counted from the smallest. */
   defaultSnap?: number;
   onSnapChange?: (index: number) => void;
@@ -78,7 +78,7 @@ export default function BottomSheetDemo() {
           ))}
         </ol>
       </BottomSheet>
-      <BottomSheet trigger={<Button variant="ghost">Single height</Button>} title="Share route" snapPoints={[.4]}>
+      <BottomSheet trigger={<Button variant="ghost">Share route</Button>} title="Share route" snapPoints="content">
         {close => (
           <div className={css.actions}>
             <Button variant="secondary" onClick={close}>Copy link</Button>

@@ -1,23 +1,23 @@
 /* UIFrame. MIT licence. */
 .group { display: inline-flex; max-width: 100%; }
 .pair { display: inline-flex; min-width: 0; }
-.group .main { border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
+.group button.main { border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
 .group .more { width: calc(var(--size) - 2px); padding: 0; border-start-start-radius: 0; border-end-start-radius: 0; border-inline-start: 0; }
 /* The rule between the halves stops short of the edges, so the pair reads as one button. */
 .group .more::before { content: ""; position: absolute; inset: 9px auto 9px 0; width: 1px; background: var(--uf-line-strong); }
 .group[data-variant="primary"] .more::before { background: color-mix(in oklab, var(--uf-on-fill) 32%, transparent); }
 /* The menu opens from the pair, so neither half may shift under it. */
-.group .main:active { scale: 1; }
+.group button.main:active { scale: 1; }
 .group :is(.main, .more):focus-visible { z-index: 1; outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
 /* While the action runs the chevron waits with it: the pair stays one solid button and only the mark goes quiet. */
 .group[data-waiting] .more:disabled { opacity: 1; cursor: progress; }
 .group[data-waiting][data-variant="secondary"] .more:disabled { --face: var(--uf-surface); --edge: color-mix(in oklab, var(--uf-line) 65%, var(--uf-surface)); }
-.group[data-waiting][data-variant="primary"] .main { --face: var(--uf-fill); --edge: var(--uf-fill); }
-.group[data-waiting][data-variant="secondary"] .main { --face: var(--uf-surface); --edge: color-mix(in oklab, var(--uf-line) 65%, var(--uf-surface)); }
+.group[data-waiting][data-variant="primary"] button.main { --face: var(--uf-fill); --edge: var(--uf-fill); }
+.group[data-waiting][data-variant="secondary"] button.main { --face: var(--uf-surface); --edge: color-mix(in oklab, var(--uf-line) 65%, var(--uf-surface)); }
 .group[data-waiting] .chevron { opacity: .5; }
 .chevron { transition: rotate var(--uf-standard) var(--uf-ease); }
 .more[aria-expanded="true"] .chevron { rotate: 180deg; }
 @media (pointer: coarse) {
-  .group .main { min-height: var(--uf-tap); }
+  .group button.main { min-height: var(--uf-tap); }
   .group .more { width: var(--uf-tap); min-height: var(--uf-tap); }
 }

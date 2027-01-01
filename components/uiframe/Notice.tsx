@@ -9,7 +9,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Alert02Icon, AlertCircleIcon, Cancel01Icon, CheckmarkCircle02Icon, InformationCircleIcon
 } from "@hugeicons/core-free-icons";
-import { cx, tabStops, useReducedMotion } from "./core";
+import { cx, tabStops, useFirstHtml, useReducedMotion } from "./core";
 import css from "./Notice.module.css";
 
 export type NoticeTone = "info" | "success" | "warning" | "danger";
@@ -117,6 +117,7 @@ function Banner({
   role = tone === "danger" ? "alert" : "status", className, open: _open, defaultOpen: _defaultOpen, ...rest
 }: NoticeProps) {
   const reduced = useReducedMotion();
+  const first = useFirstHtml();
   const uid = useId();
   const { frame, flow } = useHeightGlide();
   const present = useIsPresent();
@@ -131,7 +132,7 @@ function Banner({
   const closed = { height: 0, opacity: 0 };
   return (
     <motion.div {...rest} className={cx(css.reveal, className)}
-      initial={closed} animate={{ height: "auto", opacity: 1 }} exit={closed}
+      initial={first ? false : closed} animate={{ height: "auto", opacity: 1 }} exit={closed}
       transition={{ duration: reduced ? 0 : .28, ease: [.22, 1, .36, 1] }}>
       <div ref={card} className={cx(css.notice, css[tone])} onFocus={event => { held.current = event.target; }} onBlur={() => { held.current = null; }}>
         <span className={css.icon} aria-hidden="true">

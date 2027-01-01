@@ -63,6 +63,7 @@ Runs as it is after `add popover --example`, which also brings its stylesheet an
 ```tsx
 import { useState } from "react";
 import { Button } from "@/components/uiframe/Button";
+import { Checkbox } from "@/components/uiframe/Checkbox";
 import { Field, Select, TextInput } from "@/components/uiframe/Field";
 import { Popover } from "@/components/uiframe/Popover";
 import css from "./Popover.module.css";
@@ -77,13 +78,10 @@ export default function PopoverDemo() {
       <Popover trigger={<Button variant="secondary">Columns ({columns.length})</Button>} title="Visible columns">
         <div className={css.list}>
           {all.map(name => (
-            <label key={name}>
-              <input
-                type="checkbox" checked={columns.includes(name)} disabled={name === "Name"}
-                onChange={event => setColumns(event.target.checked ? [...columns, name] : columns.filter(other => other !== name))}
-              />
-              {name}
-            </label>
+            <Checkbox
+              key={name} label={name} checked={columns.includes(name)} disabled={name === "Name"}
+              onChange={on => setColumns(on ? [...columns, name] : columns.filter(other => other !== name))}
+            />
           ))}
         </div>
       </Popover>

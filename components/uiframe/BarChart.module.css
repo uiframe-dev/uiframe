@@ -1,5 +1,5 @@
 /* UIFrame. MIT licence. */
-.root { position: relative; gap: 20px; }
+figure.root { position: relative; gap: 20px; }
 /* The headline is the readout: the average at rest, the bar under the cursor while reading. Lines keep their height, so nothing below moves. */
 .head { display: grid; gap: 2px; min-width: 0; }
 .kind { color: var(--uf-ink-2); }
@@ -13,7 +13,7 @@
 [data-reading] .bar { fill: color-mix(in oklab, var(--tone) 28%, var(--uf-surface)); }
 [data-reading] .bar[data-active] { fill: var(--tone); }
 .mean { stroke: var(--uf-ink-2); stroke-width: 1; stroke-dasharray: 3 3; shape-rendering: crispEdges; }
-.meanText { fill: var(--uf-ink); font-weight: 500; }
+text.meanText { fill: var(--uf-ink); font-weight: 500; }
 .name[data-active] { fill: var(--uf-ink); }
 @keyframes grow { from { scale: 1 0; } }
 @media (prefers-reduced-motion: reduce) { .bar, .bars[data-seen] .bar { scale: none; animation: none; transition: none; } }

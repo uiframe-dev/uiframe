@@ -8,7 +8,7 @@ const wait = (ms: number) => new Promise(done => setTimeout(done, ms));
 
 export default function InlineEditDemo() {
   const [name, setName] = useState("Autumn supplier review");
-  const [about, setAbout] = useState("Compare delivery times and return rates for the six packaging suppliers before the contracts renew in November.");
+  const [about, setAbout] = useState("Compare delivery times, prices and return rates for the six packaging suppliers before we renew the contracts in November.");
   const [code, setCode] = useState("PRJ-0148");
   const tries = useRef(0);
   return (

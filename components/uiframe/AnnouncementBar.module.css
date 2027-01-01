@@ -27,11 +27,9 @@
 }
 /* On a wide bar the controls float at the end, so the message is centred on the page and not on what is left of it. */
 .view { position: relative; flex: 1; min-width: 0; min-height: 32px; overflow: hidden; }
+/* The message in view gives the bar its height, also before it is measured. The one that leaves lies over it. */
 .face {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   box-sizing: border-box;
@@ -42,6 +40,7 @@
   padding: 4px 132px 4px 124px;
   text-align: center;
 }
+.face[data-leaving] { position: absolute; top: 0; right: 0; left: 0; }
 .controls { position: absolute; top: 50%; right: 8px; display: flex; gap: 2px; translate: 0 -50%; }
 .message { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
 .timer { display: inline-flex; gap: 6px; color: var(--quiet); white-space: nowrap; }

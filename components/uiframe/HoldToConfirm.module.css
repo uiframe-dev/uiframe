@@ -1,11 +1,11 @@
 /* UIFrame. MIT licence. */
-.button.button { --solid: var(--uf-red); --on-solid: var(--uf-surface); max-width: 100%; border-radius: var(--uf-r-control); -webkit-touch-callout: none; }
+button.button { --solid: var(--uf-red); --on-solid: var(--uf-surface); max-width: 100%; border-radius: var(--uf-r-control); -webkit-touch-callout: none; }
 /* Outweighs the hover edge of a secondary button, so the red edge stays under the pointer. */
-.button.button.button[data-tone="danger"]:not(:disabled) { --text: var(--uf-red); --edge: color-mix(in oklab, var(--uf-red) calc(var(--uf-edge) * 1.6), var(--uf-surface)); }
-.button.button[data-tone="neutral"] { --solid: var(--uf-fill); --on-solid: var(--uf-on-fill); }
-.button:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
-.button:disabled { --text: var(--uf-ink-3); --edge: var(--uf-line); }
-.button[aria-disabled="true"] { cursor: default; }
+button.button.button.button[data-tone="danger"]:not(:disabled) { --text: var(--uf-red); --edge: color-mix(in oklab, var(--uf-red) calc(var(--uf-edge) * 1.6), var(--uf-surface)); }
+button.button[data-tone="neutral"] { --solid: var(--uf-fill); --on-solid: var(--uf-on-fill); }
+button.button:focus-visible { outline: var(--uf-focus); outline-offset: var(--uf-focus-offset); }
+button.button:disabled { --text: var(--uf-ink-3); --edge: var(--uf-line); }
+button.button[aria-disabled="true"] { cursor: default; }
 /* The label must not become the frame of the fill, which covers the whole button and its border. */
 .button.button > span { position: static; }
 .fill {
@@ -19,4 +19,4 @@
   color: var(--on-solid);
   pointer-events: none;
 }
-@media (pointer: coarse) { .button { min-height: var(--uf-tap); } }
+@media (pointer: coarse) { button.button { min-height: var(--uf-tap); } }

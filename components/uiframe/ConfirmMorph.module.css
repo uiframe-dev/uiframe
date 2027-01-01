@@ -8,22 +8,22 @@
 .face { display: flex; box-sizing: border-box; width: max-content; max-width: 100%; height: 100%; align-items: center; white-space: nowrap; }
 .face[inert] { position: absolute; inset: 0 auto auto 0; max-width: none; pointer-events: none; }
 
-.face .rest { min-height: 100%; border: 0; border-radius: var(--round); color: var(--uf-ink); }
-.face .rest:active { scale: 1; }
-.face .rest:disabled { color: var(--uf-ink-3); }
-.face .rest:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.face button.rest { min-height: 100%; border: 0; border-radius: var(--round); color: var(--uf-ink); }
+.face button.rest:active { scale: 1; }
+.face button.rest:disabled { color: var(--uf-ink-3); }
+.face button.rest:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
 .icon { display: inline-grid; place-items: center; color: var(--uf-ink-2); }
 .icon svg { display: block; width: 16px; height: 16px; }
 
 .prompt { min-width: 0; flex: 0 1 auto; max-width: 280px; overflow: hidden; padding-inline: 14px 8px; font-weight: 500; text-overflow: ellipsis; }
-.face .answer { min-height: calc(var(--tall) - 6px); margin-inline-end: 3px; padding-inline: 11px; border: 0; border-radius: calc(var(--round) - 3px); }
-.face .answer:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
+.face button.answer { min-height: calc(var(--tall) - 6px); margin-inline-end: 3px; padding-inline: 11px; border: 0; border-radius: calc(var(--round) - 3px); }
+.face button.answer:focus-visible { outline: var(--uf-focus); outline-offset: -2px; }
 .face .confirm { background: color-mix(in oklab, var(--uf-red) calc(var(--uf-tint) + 2%), var(--uf-surface)); color: var(--uf-red); }
 .root[data-tone="neutral"] .face .confirm { background: var(--uf-accent-soft); color: var(--uf-accent); }
 .face .back { color: var(--uf-ink); background: var(--uf-muted); }
 .hold { display: inline-flex; }
-.hold .answer { background: color-mix(in oklab, var(--uf-red) calc(var(--uf-tint) + 2%), var(--uf-surface)); overflow: clip; touch-action: none; }
-.root[data-tone="neutral"] .hold .answer { background: var(--uf-accent-soft); color: var(--uf-accent); }
+.hold button.answer { background: color-mix(in oklab, var(--uf-red) calc(var(--uf-tint) + 2%), var(--uf-surface)); overflow: clip; touch-action: none; }
+.root[data-tone="neutral"] .hold button.answer { background: var(--uf-accent-soft); color: var(--uf-accent); }
 
 .status { display: inline-flex; min-width: 0; align-items: center; gap: 8px; padding-inline: 13px; font-weight: 500; }
 .status:not(:last-child) { padding-inline-end: 9px; }

@@ -264,7 +264,7 @@ export function JsonViewer({
       <div className={css.toolbar}>
         {searchable && (
           <div ref={searchBox} className={css.search} onKeyDown={searchKey}>
-            <SearchField value={query} onChange={search} label={`Search ${label}`} placeholder="Search keys and values" />
+            <SearchField value={query} onChange={search} label={`Search ${label}`} placeholder="Search" />
           </div>
         )}
         {term !== "" && (
